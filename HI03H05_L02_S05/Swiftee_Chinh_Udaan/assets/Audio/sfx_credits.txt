@@ -1,0 +1,18 @@
+Recorded sound sources for Swiftee की पहाड़ी डाक
+
+Car Horn by 15HPanska_Ruttner_Jan (CC0 1.0)
+https://commons.wikimedia.org/wiki/File:Car_Horn.wav
+https://creativecommons.org/publicdomain/zero/1.0/
+Two original honks trimmed, filtered, and re-spaced.
+
+Open Corsa E model 2014 engine startup sound by MKFI (public domain)
+https://commons.wikimedia.org/wiki/File:Open_Corsa_E_model_2014_engine_startup_sound.ogg
+Trimmed and filtered for the startup cue and a looped motor layer.
+
+Assorted gravel rock and stones by stephan (public domain)
+https://commons.wikimedia.org/wiki/File:Assorted_gravel_rock_and_stones.ogg
+Trimmed and filtered for the road loop, footsteps, and brake and mud effects.
+
+Herd of goats bleating by stephan (public domain)
+https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg
+Two calls trimmed, filtered, and mixed into a short cue.

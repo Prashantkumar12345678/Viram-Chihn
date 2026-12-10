@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiftee की चिह्न-उड़ान · शहर</title>
+  <link rel="stylesheet" href="flight.css">
+  <script src="art.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="flight.js" defer></script>
+</head>
+<body>
+  <main id="flight" class="flight">
+    <section id="view" class="view" aria-label="शहर का उड़ान दृश्य">
+      <canvas id="world" aria-label="शहर के ऊपर Swiftee का हेलिकॉप्टर"></canvas>
+      <header class="hud">
+        <div class="title"><h1>Swiftee की चिह्न-उड़ान</h1><p id="instruction" aria-live="polite">शहर में उड़िए और वाक्य खोजिए।</p></div>
+        <output id="progress" aria-label="सुधारे गए वाक्य">0 / 2</output>
+      </header>
+      <div id="boards" class="boards" aria-hidden="true"></div>
+      <div id="carried" class="carried" aria-hidden="true" hidden></div>
+      <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+      <section id="exercise" class="exercise" aria-label="वाक्य सुधारिए" hidden>
+        <div class="exercise-head">
+          <button id="listen" class="quiet" type="button">सुनिए</button>
+          <button id="leave" class="quiet" type="button">उड़ान पर लौटें</button>
+        </div>
+        <p class="sentence"><span id="words"></span><span id="mark"></span></p>
+        <div class="exercise-actions">
+          <div id="choices" class="choices" aria-label="चिह्न चुनिए" hidden>
+            <button type="button" data-mark="।" aria-label="पूर्ण विराम">।</button>
+            <button type="button" data-mark="?" aria-label="प्रश्नवाचक चिह्न">?</button>
+            <button type="button" data-mark="," aria-label="अल्प विराम">,</button>
+          </div>
+          <button id="action" type="button">उठाइए ↑</button>
+        </div>
+      </section>
+      <div class="touch-controls" aria-label="उड़ान नियंत्रण">
+        <div class="steering">
+          <button type="button" data-hold="ArrowLeft" aria-label="बाएँ उड़िए">◀</button>
+          <button type="button" data-hold="ArrowUp" aria-label="आगे उड़िए">▲</button>
+          <button type="button" data-hold="ArrowDown" aria-label="पीछे उड़िए">▼</button>
+          <button type="button" data-hold="ArrowRight" aria-label="दाएँ उड़िए">▶</button>
+        </div>
+        <div class="steering altitude">
+          <button type="button" data-hold="KeyR" aria-label="ऊपर उड़िए">↑</button>
+          <button type="button" data-hold="KeyF" aria-label="नीचे उड़िए">↓</button>
+        </div>
+      </div>
+    </section>
+    <footer class="controls">
+      <span><kbd>WASD</kbd> / <kbd>तीर</kbd> उड़ाइए</span>
+      <span><kbd>R</kbd> <kbd>F</kbd> ऊँचाई</span>
+      <span><kbd>Q</kbd> <kbd>E</kbd> या खींचिए · कैमरा घुमाइए</span>
+    </footer>
+  </main>
+</body>
+</html>
