@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=b5d8aa7840c9f2a29177bd8b") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=dc5a3da8fa9ef2a29177bd8b") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=b5d8aa7840c9f2a29177bd8b") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=dc5a3da8fa9ef2a29177bd8b") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5426,7 +5426,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 .cf-tapmode .cf-m.cf-spot{ cursor:pointer; padding:0 9px; margin:0 1px; border-radius:14px; background:#EEF5FD; border:3px solid transparent;
   transition:background .2s, border-color .2s, transform .15s; }
 .cf-tapmode .cf-m.cf-spot:hover{ border-color:var(--ch-rim); transform:translateY(-2px); }
-.cf-showwrong .cf-m.cf-wrongmark{ color:var(--ch-mark); }
+.cf-showwrong .cf-m.cf-wrongmark{ color:inherit; }   /* no purple: the wrong mark looks like every other mark, so the colour does not give the answer away (asked 2026-12-15) */
 .cf-dot{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:58px; margin:0 1px; cursor:pointer; border-radius:12px;
   border:3px solid transparent; transition:background .2s; }
 .cf-dot i{ display:block; width:10px; height:10px; border-radius:50%; background:#B8CFEA; }
@@ -5449,11 +5449,14 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 .cf-tray{ display:flex; gap:22px; justify-content:center; }
 .cf-tile{ width:112px; height:96px; border-radius:18px; background:#fff; border:3px solid var(--ch-rim); box-shadow:0 4px 0 rgba(11,61,140,.12);
   display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; user-select:none; padding:0; font:inherit;
-  transition:transform .18s ease, opacity .25s ease, box-shadow .2s, border-color .2s; animation:vhPop .45s cubic-bezier(.34,1.56,.64,1) both; }
+  transition:transform .18s ease, opacity .25s ease, box-shadow .2s, border-color .2s; animation:vhPop .45s cubic-bezier(.34,1.56,.64,1) backwards; }
+/* «backwards», not «both»: a held pop animation kept its transform after it ended and overrode the drag's transform,
+   so the tile did not follow the finger (asked 2026-12-15 «drag sahi se nahi ho raha»). */
 .cf-tile span{ font-family:var(--font-hi); font-weight:800; font-size:62px; line-height:1; color:var(--ch-navy); pointer-events:none; }
 .cf-tile:nth-child(2){ animation-delay:.1s; } .cf-tile:nth-child(3){ animation-delay:.2s; }
 .cf-tile:hover{ transform:translateY(-3px); }
-.cf-tile.is-drag{ position:relative; z-index:50; cursor:grabbing; transition:none; box-shadow:0 16px 30px rgba(11,61,140,.25); }
+.cf-tile.is-drag{ position:relative; z-index:50; cursor:grabbing; transition:none; animation:none; will-change:transform; box-shadow:0 16px 30px rgba(11,61,140,.25); }
+.cf-tile.is-back{ position:relative; z-index:50; transition:transform .26s cubic-bezier(.2,.8,.3,1.1); }
 .cf-tile.is-sel{ border-color:#386AF6; box-shadow:0 0 0 5px rgba(56,106,246,.22); transform:translateY(-5px); }
 .cf-tile.is-used{ opacity:.28; pointer-events:none; }
 .cf-tile.ch-shake{ animation:vhShake .48s ease; }
@@ -5504,11 +5507,11 @@ body:has(#stage.vh-jeep) .stage-wrap{
 
 /* Courtyard cover, with the birds anchored to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=b5d8aa7840c9f2a29177bd8b") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=dc5a3da8fa9ef2a29177bd8b") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
-#startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:46px; font-size:68px !important; }
-#startGate.vh-lesson-cover .sg-btn{ bottom:19px; width:140px; height:140px; }   /* 140 = बिन्दु (asked 2026-12-15) */
+#startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:40px; font-size:88px !important; }   /* 68 -> 88 (asked 2026-12-15) */
+#startGate.vh-lesson-cover .sg-btn{ bottom:12px; width:140px; height:140px; }   /* 140 = बिन्दु (asked 2026-12-15) */
 #startGate.vh-lesson-cover #sgHero:not(.vh-landing){ visibility:hidden; }
 #startGate.vh-lesson-cover #sgHero.vh-landing{
   position:absolute; inset:0; display:block; margin:0; pointer-events:none;
@@ -5519,20 +5522,20 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
   --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
-  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=b5d8aa7840c9f2a29177bd8b");
-  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=dc5a3da8fa9ef2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=dc5a3da8fa9ef2a29177bd8b");
   --tag-ink:#56297b; --tag-edge:#c09ae3;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
   --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
-  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=b5d8aa7840c9f2a29177bd8b");
-  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=dc5a3da8fa9ef2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=dc5a3da8fa9ef2a29177bd8b");
   --tag-ink:#095665; --tag-edge:#85c9ca;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
   --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
-  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=b5d8aa7840c9f2a29177bd8b");
-  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=dc5a3da8fa9ef2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=dc5a3da8fa9ef2a29177bd8b");
   --tag-ink:#713e05; --tag-edge:#e9b765;
 }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
@@ -5550,21 +5553,21 @@ body:has(#stage.vh-jeep) .stage-wrap{
   inset:0 -23px; opacity:0; background:var(--bird-flight) left bottom / 200% 100% no-repeat;
 }
 #sgHero.vh-landing .vh-ld-tag{
-  position:absolute; top:53px; left:-98px; width:196px; min-height:95px;
+  position:absolute; top:40px; left:-113px; width:226px; min-height:100px;   /* bigger name boxes (asked 2026-12-15) */
   display:grid; justify-items:center; align-content:center; gap:2px;
   border-radius:19px; border:3px solid var(--tag-edge);
   color:var(--tag-ink); background:linear-gradient(#fffbee,#fff0ce);
   box-shadow:0 5px 9px #55442135,inset 0 0 0 2px #fffbee;
-  transform-origin:50% -25px;
+  transform-origin:50% -18px;
 }
 #sgHero.vh-landing .vh-ld-tag::before{
-  content:""; position:absolute; top:-44px; left:calc(50% - 4px); width:8px; height:43px;
+  content:""; position:absolute; top:-31px; left:calc(50% - 4px); width:8px; height:30px;
   border-radius:8px;
   background:repeating-linear-gradient(132deg,#8f6136 0 3px,#ca9a5d 3px 6px);
   box-shadow:1px 1px 2px #4d2d2380;
 }
-#sgHero.vh-landing .vh-ld-glyph{ font:800 54px/.92 var(--font-hi); }
-#sgHero.vh-landing .vh-ld-word{ font:800 23px/1.2 var(--font-hi); white-space:nowrap; }
+#sgHero.vh-landing .vh-ld-glyph{ font:800 60px/.9 var(--font-hi); }
+#sgHero.vh-landing .vh-ld-word{ font:800 31px/1.15 var(--font-hi); white-space:nowrap; }   /* 23 -> 31 (asked 2026-12-15) */
 #sgHero.vh-landing .vh-say .vh-ld-tag{ background:#fff4cf; box-shadow:0 0 0 4px #fff1b5c0,0 5px 9px #55442135; }
 #sgHero.vh-landing .vh-in .vh-ld-bird{ animation:vhGlideToBranch .6s both; }
 #sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:vhShowPerched .6s steps(1,end) both; }
@@ -5658,14 +5661,72 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
 body:has(#stage.vh-jeep){ background:#8FD0F0 !important; }
 /* [CHINH] the guided screens' quiet background (#stage.vh-sky, above) is drawn on the PAGE as बिन्दु does with its sky,
    so it reaches every edge of any window with no seam round the 16:9 stage */
-body:has(#stage.vh-sky){ background:#edf7ff linear-gradient(180deg,#e2f1ff 0%,#f5faff 82%,#edf7ff 100%) fixed !important; }
+/* the G screens' background = the विशेषण reference's guided screens (github Visheshan-grade-3 @da680c1): the soft sky
+   startnew_bg_plain under a 50% white veil (asked 2026-12-15) */
+body:has(#stage.vh-sky){
+  background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)),
+             url("assets/UI/startnew_bg_plain.webp?v=dc5a3da8fa9ef2a29177bd8b") center 70% / cover no-repeat fixed !important; }
 #stage.vh-sky{ background:transparent !important; }
 /* [CHINH] Play stays out of sight while the mark names after the greeting are said (see releasePlay) */
 body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; animation:none !important; }
 
+/* ================================================================ every CHINH_FIX screen with a picture (G1 G1B G2 T2 G3 G3B G3C G5):
+   the picture on the left, the sentence on the right (with the mark tiles under it on the drag screens) - the layout of
+   the विशेषण G1/G2 screens, so the page looks full (asked 2026-12-15). The picture has a fixed width so a long sentence
+   (G2, G5) can never squeeze it. */
+.cf-stage.cf-has-scene:not(.cf-rows){
+  display:grid; grid-template-columns:492px auto; grid-template-rows:auto auto; justify-content:center; align-items:center;
+  column-gap:44px; row-gap:34px; max-width:1240px; margin:64px auto 0;   /* moved up (asked 2026-12-15 «layout thoda uppar») */ padding:0 20px; box-sizing:border-box; }
+.cf-stage.cf-has-scene:not(.cf-rows) .cf-scene{ grid-column:1; grid-row:1 / span 2; width:492px; }   /* 484 + its 2x4px border = the T screens' picture (272 px high, 16:9) */
+.cf-stage.cf-has-scene:not(.cf-rows) .cf-simg{ width:100%; height:auto; }
+.cf-stage.cf-has-scene:not(.cf-rows) .cf-body{ grid-column:2; grid-row:1 / span 2; align-self:center; }
+.cf-stage.cf-dragmode.cf-has-scene:not(.cf-rows) .cf-body{ grid-row:1; align-self:end; }
+.cf-stage.cf-dragmode.cf-has-scene:not(.cf-rows) .cf-tray{ grid-column:2; grid-row:2; align-self:start; }
+/* long lines: a smaller picture, and the sentence may wrap inside its card */
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows){ grid-template-columns:300px auto; column-gap:26px; margin-top:60px; }
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows) .cf-scene{ width:300px; }
+
+/* a tappable mark keeps a clear gap from the word before it, so its highlight box never covers that word
+   (asked 2026-12-15 «purn viram highlight ... hai wala shabd cover ho raha hai») */
+.cf-line .cf-tok .cf-m.cf-spot, .cf-tapmode .cf-line .cf-m.cf-spot{ margin-left:14px; }
+
+
+/* T2 demo: the hand's tap shows on the mark and on the chosen option */
+.cf-m.cf-pressed, .cf-opt.cf-pressed{ transform:scale(.88) !important; transition:transform .12s ease; }
+
+/* G2 (a long single line): the same picture size as the other screens, the sentence on two lines
+   (asked 2026-12-15 «image size same and text ko do line mai la aao») */
+.cf-stage.cf-has-scene.cf-longline:not(.cf-para):not(.cf-rows) .cf-line{ flex-wrap:nowrap; }   /* G2: two lines from the {br} in its content */
+
+/* tap screens (T2 G3 G3B G3C): the sentence sits level with the TOP of the picture, not its middle
+   (asked 2026-12-15 «iska uppar karo text ko»); the choice box then opens under it with room to spare */
+.cf-stage.cf-tapmode.cf-has-scene:not(.cf-para):not(.cf-rows) .cf-body{ align-self:start; margin-top:16px; }
+
+/* the instruction line in the header: 36px on every screen, as in the विशेषण reference (asked 2026-12-15) */
+.prompt-text{ font-size:36px !important; line-height:1.25 !important; }
+
+/* the question mark: a plain ? with a round top and a medium stroke, the shape the user sent (Helvetica Neue / Roboto Medium; asked 2026-12-15). Only U+003F
+   comes from a system sans font; every Hindi letter and the other marks stay in Baloo 2. Declared after Baloo, so it wins for ?. */
+@font-face{ font-family:"ChinhQ"; font-style:normal; font-weight:100 900; font-display:swap; unicode-range:U+003F;
+  src:local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Noto Sans Bold"), local("NotoSans-Bold"), local("Arial Bold"), local("Arial-BoldMT"); }
+/* ChinhQ goes FIRST in the lesson's Hindi font list, so the ? always comes from it (a second "Baloo 2" face lost to the
+   Baloo face declared later in the page); every other character is not in ChinhQ and falls through to Baloo 2 */
+:root{ --font-hi:"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif !important; }
+body, button, input{ font-family:var(--font-hi); }
+/* the ? on the title screen's first name box sat against the box's top edge (its font sits higher than Baloo):
+   give it its own line box and a little room above (asked 2026-12-15 «ya bahut upar chipka hua hai») */
+#sgHero.vh-landing .sg-acell:nth-child(1) .vh-ld-glyph{ font-size:54px; line-height:1.05; padding-top:10px; }
+
+/* G5: the picture the same size as every other screen (asked 2026-12-15 «is screen ki image sahi nahi kari»);
+   the paragraph a little smaller so picture + card still fit side by side */
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows){ grid-template-columns:440px auto !important; column-gap:30px !important; }
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows) .cf-scene{ width:440px !important; }
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows) .cf-line{ font-size:42px; line-height:1.5; }
+.cf-stage.cf-has-scene.cf-para:not(.cf-rows) .cf-card{ padding:14px 24px; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-tree.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-tree.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet-flight.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal-flight.webp?v=dc5a3da8fa9ef2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold-flight.webp?v=dc5a3da8fa9ef2a29177bd8b"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6023,21 +6084,21 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_g1_hint1": "फिर से पढ़िए। क्या यह बात पूरी हो गई है, या कुछ पूछा गया है?",
    "vo_g1_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
    "vo_g1_line": "सूरज पूरब में उगता है।",
-   "vo_g1_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
-   "vo_g1b_e1_hint2": "इस वाक्य में क्या शब्द है। यह वाक्य कुछ पूछ रहा है। पूछने वाले वाक्य के अंत में कौन-सा चिह्न लगता है?",
+   "vo_g1_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
+   "vo_g1b_e1_hint2": "इस वाक्य में कहाँ शब्द है। यह वाक्य कुछ पूछ रहा है। पूछने वाले वाक्य के अंत में कौन-सा चिह्न लगता है?",
    "vo_g1b_e1_ok": "शाबाश! प्रश्न पूछने वाले वाक्य के अंत में प्रश्नवाचक चिह्न लगता है।",
    "vo_g1b_e1_reveal": "कुछ पूछने पर प्रश्नवाचक चिह्न लगता है। प्रश्नवाचक चिह्न को खाली जगह में लगाइए।",
    "vo_g1b_hint1": "फिर से पढ़िए। क्या यह वाक्य कुछ पूछ रहा है?",
    "vo_g1b_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
-   "vo_g1b_line": "आपका नाम क्या है?",
-   "vo_g1b_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
+   "vo_g1b_line": "आप कहाँ रहते हो?",
+   "vo_g1b_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g2_e1_hint2": "खिलौने के बाद एक और चीज़ का नाम आया है, मिठाइयाँ। नामों के बीच कौन-सा चिह्न लगता है?",
    "vo_g2_e1_ok": "शाबाश! चीज़ों के नामों के बीच अल्प विराम लगता है।",
    "vo_g2_e1_reveal": "चीज़ों के नामों के बीच अल्प विराम लगता है। अल्प विराम को खाली जगह में लगाइए।",
    "vo_g2_hint1": "फिर से पढ़िए। खाली जगह के आस-पास कौन-से शब्द हैं?",
    "vo_g2_hint2": "सोचिए, खाली जगह में कौन-सा चिह्न आएगा?",
    "vo_g2_line": "मेले में झूले, खिलौने, मिठाइयाँ और गुब्बारे थे।",
-   "vo_g2_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
+   "vo_g2_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g3_e1_hint2": "यह वाक्य क्या से शुरू होता है। यह कुछ पूछ रहा है। इसके अंत में कौन-सा चिह्न आएगा?",
    "vo_g3_e1_ok": "शाबाश! प्रश्न पूछने वाले वाक्य के अंत में प्रश्नवाचक चिह्न आता है।",
    "vo_g3_e1_reveal": "यह वाक्य प्रश्न पूछ रहा है। अंत के पूर्ण विराम पर टैप कीजिए, और प्रश्नवाचक चिह्न चुनिए।",
@@ -6112,10 +6173,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
   "image": {
    "obj_sabziyaan": "assets/Images/obj_sabziyaan.webp",
    "scn_dost": "assets/Images/scn_dost.webp",
+   "scn_kahan_ja_rahe": "assets/Images/scn_kahan_ja_rahe.webp",
+   "scn_kahan_rehte": "assets/Images/scn_kahan_rehte.webp",
    "scn_khelna": "assets/Images/scn_khelna.webp",
-   "scn_ladka_raasta": "assets/Images/scn_ladka_raasta.webp",
    "scn_mela": "assets/Images/scn_mela.webp",
-   "scn_naam_baat": "assets/Images/scn_naam_baat.webp",
    "scn_naam_poochna": "assets/Images/scn_naam_poochna.webp",
    "scn_ravi_mela": "assets/Images/scn_ravi_mela.webp",
    "scn_reena_school": "assets/Images/scn_reena_school.webp",
@@ -6209,7 +6270,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
@@ -6251,6 +6312,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_suraj_ugta",
     "emoji": "🌅",
     "hint3_hand": true,
+    "tap_only": true,
     "auto_next": true,
     "img_motion": "scn_suraj_ugta_motion"
    }
@@ -6260,7 +6322,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g1b_prompt",
     "hint1": "vo_g1b_hint1",
@@ -6269,23 +6331,23 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "data": {
     "units": [
      {
-      "w": "आपका"
+      "w": "आप"
      },
      {
-      "w": "नाम"
-     },
-     {
-      "w": "क्या",
+      "w": "कहाँ",
       "cue": true
      },
      {
-      "w": "है"
+      "w": "रहते"
+     },
+     {
+      "w": "हो"
      },
      {
       "err": "missing",
       "want": "?",
       "cues": [
-       2
+       1
       ],
       "hint2": "vo_g1b_e1_hint2",
       "reveal": "vo_g1b_e1_reveal",
@@ -6297,13 +6359,13 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "compare": true,
     "para": false,
     "erase": false,
-    "before": "आपका नाम क्या है",
+    "before": "आप कहाँ रहते हो",
     "line_audio": "vo_g1b_line",
-    "img": "scn_naam_baat",
-    "emoji": "🙋",
+    "img": "scn_kahan_rehte",
+    "emoji": "🏠",
     "hint3_hand": true,
-    "auto_next": true,
-    "img_motion": "scn_naam_baat_motion"
+    "tap_only": true,
+    "auto_next": true
    }
   },
   {
@@ -6311,7 +6373,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
@@ -6339,11 +6401,14 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "want": ",",
       "cues": [
        4,
-       6
+       7
       ],
       "hint2": "vo_g2_e1_hint2",
       "reveal": "vo_g2_e1_reveal",
       "praise": "vo_g2_e1_ok"
+     },
+     {
+      "br": true
      },
      {
       "w": "मिठाइयाँ"
@@ -6371,6 +6436,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_mela",
     "emoji": "🎡",
     "hint3_hand": true,
+    "tap_only": true,
     "auto_next": true,
     "img_motion": "scn_mela_motion"
    }
@@ -6541,10 +6607,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "erase": false,
     "before": "आप कहाँ जा रहे हैं।",
     "line_audio": "vo_t2_line",
-    "img": "scn_ladka_raasta",
-    "emoji": "🎒",
-    "auto_next": true,
-    "img_motion": "scn_ladka_raasta_motion"
+    "img": "scn_kahan_ja_rahe",
+    "emoji": "🎒"
    }
   },
   {
@@ -6696,6 +6760,9 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "w": "कोमल"
      },
      {
+      "br": true
+     },
+     {
       "w": "मेरे"
      },
      {
@@ -6720,8 +6787,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true,
-    "img_motion": "scn_dost_motion"
+    "no_motion": true,
+    "auto_next": true
    }
   },
   {
@@ -6854,7 +6921,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=de0a17832203",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=592c71d2bbc0",
     "auto_next": true
    }
   },
@@ -7439,11 +7506,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "f3e1f1bad100";
+var __AUDIO_V = "0ec5c82f7736";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "b5d8aa7840c9f2a29177bd8b";
+var __IMG_V = "dc5a3da8fa9ef2a29177bd8b";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20160,7 +20227,7 @@ if(document.fonts && document.fonts.load){
      through the engine's audio context. The engine's sfxPopSoft / sfxSparkle / sfxFile live inside a closure this file
      cannot see, so those calls were silent here; the five names below SHADOW the engine's for every screen in this file. */
   const K_SFX = ["sfx_k_grow", "sfx_k_leaf", "sfx_k_tap", "sfx_k_pop", "sfx_k_correct", "sfx_k_wrong", "sfx_k_sparkle", "sfx_k_step", "sfx_k_fall",
-                 "sfx_k_land", "sfx_k_bloom", "sfx_k_zip", "sfx_k_join", "sfx_k_fanfare", "sfx_k_whoosh"];
+                 "sfx_k_land", "sfx_k_bloom", "sfx_k_zip", "sfx_k_join", "sfx_k_fanfare", "sfx_k_whoosh", "sfx_k_flap"];
   const kUrl = (n)=> (typeof _av === "function" ? _av("assets/Audio/" + n + "." + AUDIO_EXT) : "assets/Audio/" + n + ".ogg");
   function kWarm(){ K_SFX.forEach(n => { try{ _loadVoiceBuffer(kUrl(n)).catch(()=>{}); }catch(e){} }); }
   function kPlay(n, vol){
@@ -20430,7 +20497,7 @@ if(document.fonts && document.fonts.load){
     }, 60));
     say(src, ()=>{ off(); if(cb) cb(); });
   }
-  function chScene(d, frameClass, imgClass, emojiClass){
+  function chScene(d, frameClass, imgClass, emojiClass, deferred){
     const frame = chEl("div", frameClass, imgOrEmoji(d.img, d.emoji, imgClass, emojiClass));
     if(!d.img_motion || matchMedia("(prefers-reduced-motion: reduce)").matches) return frame;
     const still = frame.querySelector("img");
@@ -20448,9 +20515,12 @@ if(document.fonts && document.fonts.load){
     motion.muted = true;
     motion.playsInline = true;
     motion.setAttribute("aria-hidden", "true");
-    motion.addEventListener("loadeddata", ()=>{
-      if(frame.isConnected) motion.play().catch(()=>motion.remove());
-    }, {once:true});
+    /* deferred (T1-T1C): the picture stays still until frame.playMotion() - called as the VO reads the example
+       sentence, so Reena walks when «रीना रोज़ स्कूल जाती है» is heard (asked 2026-12-15) */
+    let wanted = !deferred, loaded = false;
+    const go = ()=>{ if(frame.isConnected) motion.play().catch(()=>motion.remove()); };
+    motion.addEventListener("loadeddata", ()=>{ loaded = true; if(wanted) go(); }, {once:true});
+    frame.playMotion = ()=>{ if(wanted && !deferred) return; wanted = true; deferred = false; if(loaded) go(); };
     motion.addEventListener("playing", ()=>motion.classList.add("ch-playing"), {once:true});
     motion.addEventListener("error", ()=>motion.remove(), {once:true});
     frame.appendChild(motion);
@@ -20458,27 +20528,42 @@ if(document.fonts && document.fonts.load){
     return frame;
   }
   /* drag the element itself (transform), or a tap if it never moved */
-  function chDrag(el, can, onDrop, onTap){
+  function chDrag(el, can, onDrop, onTap, tapOnly){
+    /* smooth drag (asked 2026-12-15): the pointer is captured (a finger that leaves the tile keeps dragging it), the move
+       is drawn once per frame, a cancelled touch is handled, and a tile dropped nowhere glides back instead of jumping */
     el.addEventListener("pointerdown", (e)=>{
-      if(!can()) return;
+      if(!can() || el._dragging) return;
       e.preventDefault();
-      const sx = e.clientX, sy = e.clientY, k = chK(el); let moved = false;
+      el._dragging = true;
+      try{ el.setPointerCapture(e.pointerId); }catch(_){}
+      const sx = e.clientX, sy = e.clientY, k = chK(el) || 1; let moved = false, dx = 0, dy = 0, raf = 0;
+      el.classList.remove("is-back");
+      const paint = ()=>{ raf = 0; el.style.transform = "translate(" + (dx / k) + "px," + (dy / k) + "px) scale(1.08)"; };
       const move = (ev)=>{
-        const dx = ev.clientX - sx, dy = ev.clientY - sy;
-        if(!moved && Math.hypot(dx, dy) < 9) return;
-        moved = true; el.classList.add("is-drag");
-        el.style.transform = "translate(" + (dx / k) + "px," + (dy / k) + "px) scale(1.06)";
+        if(ev.pointerId !== e.pointerId) return;
+        dx = ev.clientX - sx; dy = ev.clientY - sy;
+        if(tapOnly) return;             /* 2026-12-15 «drag nahi, only tap» (G1 G1B G2): the tile never follows the finger */
+        if(!moved && Math.hypot(dx, dy) < 6) return;
+        if(!moved){ moved = true; el.classList.add("is-drag"); }
+        if(!raf) raf = requestAnimationFrame(paint);
       };
-      const up = (ev)=>{
-        window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
-        el.classList.remove("is-drag"); el.style.transform = "";
-        if(!moved){ onTap(); return; }
-        el.style.pointerEvents = "none";
-        const hit = document.elementFromPoint(ev.clientX, ev.clientY);
-        el.style.pointerEvents = "";
-        onDrop(hit);
+      const end = (ev, cancelled)=>{
+        if(ev.pointerId !== e.pointerId) return;
+        el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", cancel);
+        if(raf){ cancelAnimationFrame(raf); raf = 0; }
+        try{ el.releasePointerCapture(e.pointerId); }catch(_){}
+        el._dragging = false;
+        if(!moved){ el.classList.remove("is-drag"); el.style.transform = ""; if(!cancelled) onTap(); return; }
+        let hit = null;
+        if(!cancelled){ el.style.visibility = "hidden"; hit = document.elementFromPoint(ev.clientX, ev.clientY); el.style.visibility = ""; }
+        /* glide home; a right drop moves the mark into the gap anyway, so the tile going back is what the child expects */
+        el.classList.remove("is-drag"); el.classList.add("is-back");
+        requestAnimationFrame(()=>{ el.style.transform = ""; });
+        setTimeout(()=> el.classList.remove("is-back"), 300);
+        if(!cancelled) onDrop(hit);
       };
-      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+      const up = (ev)=> end(ev, false), cancel = (ev)=> end(ev, true);
+      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", cancel);
     });
   }
 
@@ -20492,7 +20577,7 @@ if(document.fonts && document.fonts.load){
       const d = slide.data, mine = state.idx;
       const wrap = chEl("div", "cm-stage");
       const name = chEl("div", "cm-name cm-hide", '<span class="cm-nmark">' + d.mark + '</span><span class="cm-ntxt">' + d.name + "</span>");
-      const pic = chScene(d, "cm-pic", "cm-img", "cm-emoji");
+      const pic = chScene(d, "cm-pic", "cm-img", "cm-emoji", true);
       const eg = chEl("div", "cm-eg" + (d.example.length > 26 ? " cm-long" : ""));
       const words = [], mks = [];
       d.example.split(" ").forEach(tok => {
@@ -20517,7 +20602,7 @@ if(document.fonts && document.fonts.load){
         if(finished || state.idx !== mine) return; finished = true;
         state.demoRunning = false;
         name.classList.remove("cm-hide"); mks.forEach(m => m.classList.remove("cm-wait"));
-        pic.classList.remove("is-on");
+        pic.classList.remove("is-on"); if(pic.playMotion) pic.playMotion();
         state.replayAudio = ()=> sayAll(all, ()=>{});
         navOn(slide, ()=> completeSlide(true));
       };
@@ -20528,6 +20613,7 @@ if(document.fonts && document.fonts.load){
           pic.classList.add("is-on");
           say(clip(d.when_audio), ()=>{ if(!alive()) return;
             pic.classList.remove("is-on");
+            if(pic.playMotion) pic.playMotion();
             sayWords(clip(d.example_audio), words, ()=>{ if(!alive()) return;
               let k = 0;
               const drop = ()=>{
@@ -20680,18 +20766,33 @@ if(document.fonts && document.fonts.load){
           const e = errs[k++];
           cueOn(e); e.spot.classList.add("cf-glow");
           if(typeof pointNudgeAt === "function") pointNudgeAt(e.spot, true);
+          /* a slow, readable demo (asked 2026-12-15 «abhi bahut tez ho raha hai»): the hand rests on the wrong mark,
+             taps it, the same choice box as on G3 opens under the sentence, the hand moves down onto the right mark,
+             rests there, taps it - and only then is the mark changed */
+          const later = (ms, fn)=> setTimeout(()=>{ if(alive()) fn(); }, ms);
           say(clip(e.u.demo_a), ()=>{
             if(!alive()) return;
-            cueOff();
-            openPal(e.spot);
-            const b = pal.querySelector('[data-m="' + wantOf(e) + '"]');
-            if(b){ b.classList.add("cf-glow"); if(typeof pointNudgeAt === "function") pointNudgeAt(b, true); }
-            setTimeout(()=>{
-              if(!alive()) return;
-              if(typeof stopNudge === "function") stopNudge();
-              closePal(); applyFix(e);
-              say(clip(e.u.demo_b), ()=> setTimeout(step, 450));
-            }, 1300);
+            later(600, ()=>{
+              cueOff();
+              e.spot.classList.add("cf-pressed"); sfxTap();
+              later(220, ()=>{
+                e.spot.classList.remove("cf-pressed");
+                openPal(e.spot);
+                if(typeof stopNudge === "function") stopNudge();
+                const b = pal.querySelector('[data-m="' + wantOf(e) + '"]');
+                later(1100, ()=>{
+                  if(b){ b.classList.add("cf-glow"); if(typeof pointNudgeAt === "function") pointNudgeAt(b, true); }
+                  later(2300, ()=>{
+                    if(b){ b.classList.add("cf-pressed"); sfxTap(); }
+                    later(450, ()=>{
+                      if(typeof stopNudge === "function") stopNudge();
+                      closePal(); applyFix(e);
+                      later(700, ()=> say(clip(e.u.demo_b), ()=> setTimeout(step, 600)));
+                    });
+                  });
+                });
+              });
+            });
           });
         };
         say(A(slide, "prompt"), step);
@@ -20724,7 +20825,8 @@ if(document.fonts && document.fonts.load){
           } else {
             const t2 = tiles.find(x => x.dataset.m === e.want && !x.classList.contains("is-used"));
             if(t2){ t2.classList.remove("is-frozen"); t2.classList.add("cf-glow");
-                    if(!(slide.data && slide.data.hint3_hand === false) && typeof travelNudge === "function") travelNudge(t2, e.spot, slide); }
+                    if(slide.data && slide.data.tap_only) revealHand(t2, slide);   /* tap only: point at the tile, no drag hand */
+                    else if(!(slide.data && slide.data.hint3_hand === false) && typeof travelNudge === "function") travelNudge(t2, e.spot, slide); }
           }
           say(clip(e.u.reveal) || A(slide, "hint3"), done);
         },
@@ -20781,7 +20883,7 @@ if(document.fonts && document.fonts.load){
           ()=>{ sfxTap();
                 const o = open();
                 if(o.length === 1 && !(reveal && reveal !== o[0])){ selTile(null); attempt(o[0], t.dataset.m, t); return; }
-                hints.touch(); selTile(sel === t ? null : t); }));
+                hints.touch(); selTile(sel === t ? null : t); }, !!slide.data.tap_only));
         spots.forEach(s => s.addEventListener("click", ()=>{
           if(busy() || finished || !s._err || s._err.fixed) return;
           if(sel){ const t = sel; selTile(null); attempt(s._err, t.dataset.m, t); }
@@ -20861,7 +20963,12 @@ if(document.fonts && document.fonts.load){
     el.classList.add("vh-landing");
     const gate = document.getElementById("startGate"), vo = document.getElementById("sgVo");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isLanding = ()=>gate && !gate.classList.contains("hidden");
+    /* once Play is pressed the birds are done: the cover may still be fading out (and a sound on the way out lit the
+       speaker), but nothing may fly in again (asked 2026-12-15 «play button tap karne par wapas bird and sfx start») */
+    let started = false;
+    const sgb = document.getElementById("sgBtn");
+    if(sgb) ["pointerdown", "click", "keydown"].forEach(ev => sgb.addEventListener(ev, ()=>{ started = true; queuedReplay = false; }, true));
+    const isLanding = ()=>!started && gate && !gate.classList.contains("hidden") && document.body.classList.contains("is-start");
     let greetingPlayed = false, running = false, reciting = false, queuedReplay = false, namesFailsafe = 0;
     /* Play may come up now: drop the hold and nudge the button so the engine's «Play appears» watcher (and its pop) runs */
     const releasePlay = ()=>{ clearTimeout(namesFailsafe);
@@ -20879,6 +20986,10 @@ if(document.fonts && document.fonts.load){
       if(running){ if(withVoice) queuedReplay = true; return; }
       running = true;
       reciting = withVoice;
+      /* each bird flies in on its own name: a spoken round starts with an empty branch (asked 2026-12-15
+         «jab bola prashnavachak chihn tabhi uska pehla aaye chidiya udta hua, ek ek karke») */
+      if(withVoice && hero.cells.some(x => x.audio)){ el.classList.remove("vh-complete");
+        cells.forEach(cell => cell.classList.remove("vh-in", "vh-say")); void el.offsetWidth; }
       function step(i){
         if(i === cells.length || !isLanding()){
           cells.forEach(cell => { cell.classList.add("vh-in"); cell.classList.remove("vh-say"); });
@@ -20892,6 +21003,8 @@ if(document.fonts && document.fonts.load){
         const cell = cells[i];
         cells.forEach(item=>item.classList.remove("vh-say"));
         cell.classList.add("vh-in");
+        /* the wing beats as the bird flies onto the branch (asked 2026-12-15 «birds aaye to udne ki sfx aani chahiye») */
+        kPlay("sfx_k_flap", .32);   // soft (asked 2026-12-15 «bahut tez hai, soft sa udne ka kids friendly»)
         if(!withVoice){
           setTimeout(()=>step(i + 1), reducedMotion ? 160 : 960);
           return;
@@ -20924,9 +21037,12 @@ if(document.fonts && document.fonts.load){
 
     const waitLoaded = (n)=>{
       if(document.body.classList.contains("loaded") || n > 60){
+        /* the birds wait for their names (the greeting is followed by run(true)); only if no voice has started
+           at all - sound blocked - do they come in silently, so the branch is never left empty */
+        const silentAfter = hero.cells.some(x => x.audio) ? 15000 : 900;
         setTimeout(()=>{
-          if(!cells[0].classList.contains("vh-in")) run(false);
-        }, 900);
+          if(!running && !greetingPlayed && !cells[0].classList.contains("vh-in")) run(false);
+        }, silentAfter);
       } else setTimeout(()=>waitLoaded(n + 1), 100);
     };
     waitLoaded(0);

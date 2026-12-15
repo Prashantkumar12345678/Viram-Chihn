@@ -7,9 +7,11 @@
 <title>Swiftee की उड़ान</title>
 <style>
 @font-face{font-family:"Baloo 2";src:url("assets/Font/Baloo2-Devanagari-800.woff2") format("woff2");font-weight:800;font-display:swap}
+/* a plain ? (only U+003F; asked 2026-12-15), the same as the lesson */
+@font-face{font-family:"ChinhQ";font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+003F;src:local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Noto Sans Bold"), local("NotoSans-Bold"), local("Arial Bold"), local("Arial-BoldMT")}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#8FD0F0;-webkit-user-select:none;user-select:none;touch-action:none}
-body{display:grid;place-items:center;font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;color:#0B3D8C}
+body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;color:#0B3D8C}
 #game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:size;overflow:hidden;background:#8fd0f0}
 #flight-scene{position:absolute;inset:0;overflow:hidden}
 #cv,#flight-world{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -86,7 +88,8 @@ body{display:grid;place-items:center;font-family:"Baloo 2","Noto Sans Devanagari
   #game.opening #readout{display:none}
 }
 /* The title shares the opening flight's scene. */
-#flight-title{position:absolute;inset:12% 6% auto;margin:0;text-align:center;font-size:4.1cqw;line-height:1.16;
+#flight-title{position:absolute;inset:4% 6% auto;   /* 2026-12-15 «title thoda upar» (was 12%) */
+  margin:0;text-align:center;font-size:4.1cqw;line-height:1.16;
   pointer-events:none;opacity:0;transform:translateY(2.4cqh) scale(.97);
   transition:opacity .55s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
 #flight-title img{display:block;width:min(32cqw,100%);height:auto;margin:auto;filter:drop-shadow(0 .6cqw .8cqw #1f4f7838)}
@@ -554,7 +557,7 @@ const NAME = { "।": "purn", "?": "prashn", ",": "alp" };
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
 const VW = 1600, VH = 900;
-const FONT = '"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif';
+const FONT = '"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif';   // ChinhQ: only the ? (asked 2026-12-15)
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, k) => a + (b - a) * clamp(k, 0, 1);
 const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -565,6 +568,7 @@ function voNext(){
   if(voCur || !voQ.length) return;
   const it = voQ.shift(), a = new Audio('assets/Audio/vo_gm_' + it.key + '.ogg');
   voCur = a; $('spk').classList.add('playing');
+  if(it.key === 'intro') introClip = a;
   setAmbience();
   const done = (played = false) => {
     if(voCur !== a) return;
@@ -649,7 +653,7 @@ function musicOn(on){
 function rotorOn(on){
   const c = acx(); if(!c) return;
   if(AUDIO_FILES.includes('sfx_gm_rotor')){                 // a recorded rotor loop replaces the made-up one
-    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; rotor = { a }; setAmbience(); a.play().catch(() => {}); }
+    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; a.preservesPitch = false; rotor = { a }; setAmbience(); a.play().catch(() => {}); }
     else if(!on && rotor && rotor.a){ rotor.a.pause(); rotor = null; }
     return;
   }
@@ -676,7 +680,7 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
 const artNames = new Set(ART_FILES);
@@ -693,6 +697,27 @@ function art(name){
   const image = loadArt(name);
   return image?.complete && image.naturalWidth ? image : null;
 }
+const villageHouseSilhouettes = new Path2D(
+  'M6 259 L24 231 L58 208 L192 217 L249 273 L232 275 L232 326 L193 335 L57 344 L32 326 L33 267 Z ' +
+  'M231 270 L255 232 L352 241 L401 278 L378 279 L378 317 L335 326 L244 323 L237 275 Z'
+);
+let villagePanorama;
+function unifiedVillage(source){
+  if(villagePanorama) return villagePanorama;
+  const layer = document.createElement('canvas');
+  layer.width = source.naturalWidth; layer.height = source.naturalHeight;
+  const paint = layer.getContext('2d');
+  paint.drawImage(source,0,0);
+  paint.save();
+  paint.scale(layer.width/1250,layer.height/417);
+  paint.clip(villageHouseSilhouettes);
+  paint.globalAlpha = .86;
+  paint.filter = 'grayscale(1) sepia(.75) hue-rotate(80deg) saturate(.83)';
+  paint.drawImage(source,0,0,1250,417);
+  paint.restore();
+  villagePanorama = layer;
+  return villagePanorama;
+}
 /* a sprite standing on (cx, baseY), h tall, keeping its own shape */
 function put(n, cx, baseY, h, flip){
   const im = art(n); if(!im) return false;
@@ -700,26 +725,50 @@ function put(n, cx, baseY, h, flip){
   ctx.save(); ctx.translate(cx, baseY); if(flip) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
   return true;
 }
+function putFrame(name, columns, rows, frame, cx, baseY, height){
+  const image = art(name);
+  if(!image) return false;
+  const sw = Math.floor(image.naturalWidth / columns), sh = Math.floor(image.naturalHeight / rows);
+  const width = height*sw/sh;
+  ctx.drawImage(image,frame%columns*sw,Math.floor(frame/columns)*sh,sw,sh,
+    cx-width/2,baseY-height,width,height);
+  return true;
+}
 const meadowBackdrop = new Image();
 meadowBackdrop.src = '../assets/UI/landing-quiet-meadow.webp';
 const swHead = new Image(); swHead.src = 'assets/Art/swiftee_head.webp';
 const swifteeIdle = new Image(); swifteeIdle.src = 'assets/Art/swiftee_wave.webp';
+/* 2026-12-15 «Visheshan ke game jaisa Swiftee»: the same talking strip as the jeep game's cover - 15 frames of 380 x 410,
+   3 gestures x 5 mouths. The mouth follows the intro VO (INTRO_MOUTH: one digit per 50 ms, made from the clip at build) */
+const swifteeTalk = new Image(); swifteeTalk.src = 'assets/Art/swiftee_talk_strip.webp';
+const INTRO_MOUTH = "00002334422443100000000000433333200000224443103424430003102443420142221000000000";
+const TALK_H = 290;                 // 2026-12-15 «Swiftee thoda chhota» (the jeep game's 345 looked too big beside the helicopter)                 // the jeep game's cover: 20% of the frame wide = 345 of 900 tall
+let introClip = null;
+function talkFrame(){
+  const a = introClip;
+  if(reducedMotion || !a) return 0;
+  const t = a.currentTime || 0, d = a.duration || INTRO_MOUTH.length * .05 || 12;
+  const pose = a.ended ? 10 : t < d * .32 ? 0 : t < d * .66 ? 5 : 10;
+  const mouth = !a.paused && !a.ended ? Number(INTRO_MOUTH[Math.floor(t / .05)] ?? 0) : 0;
+  return pose + mouth;
+}
 
 /* ---------- the two maps ---------- */
 function makeBoards(list, city){
   return list.map((s, i) => ({ n: s.n, words: s.words, gapAt: s.gapAt, want: s.want, shown: s.shown || null,
     x: s.x, y: s.y, z: i % 2 ? 4.7 : -4.7, w: 0, h: 92, filled: false, open: !city, removed: false, city, shake: 0, flash: 0 }));
 }
-const INTRO_PAD = {x:1050, y:726, width:465};
-const INTRO_HELI_SCALE = 1.6;
+/* 2026-12-15 «helicopter thoda bada»: 1.6 -> 1.95, the pad grows with it */
+const INTRO_PAD = {x:1060, y:730, width:565};
+const INTRO_HELI_SCALE = 1.95;
 const PARKED_Y = INTRO_PAD.y - 78 * INTRO_HELI_SCALE;
 const WALK_TIME = 2.65, CLIMB_TIME = .72, CLOSE_TIME = .62;
 const MAPS = {
-  village: { W: 3600, background: 'countryside_route', ground: 640, pad: INTRO_PAD.x, boards: makeBoards(VILLAGE, false) },
-  city: { W: 3100, background: 'arcade_city', ground: 650, pad: 150, boards: makeBoards(CITY, true) },
+  village: { W: 3600, background: 'village_delivery_route', ground: 640, pad: INTRO_PAD.x, boards: makeBoards(VILLAGE, false) },
+  city: { W: 3100, background: 'city_delivery_route', ground: 650, pad: 150, boards: makeBoards(CITY, true) },
 };
 const SIDE_ROUTES = {
-  village: { width: 4150, boardX: [630, 1150, 1590, 2890, 3300, 3860] },
+  village: { width: 4150, boardX: [630, 1080, 1430, 2880, 3300, 3860] },
   city: { width: 3500, boardX: [610, 1270, 1960, 2730] },
 };
 function useSideRoutes(){
@@ -1074,6 +1123,7 @@ function beginIntro(){
   introStarted = true;
   $('game').classList.add('title-visible');
   say('intro', played => {
+    introClip = null;
     const board = () => { mode = 'boarding'; };
     if(played) board();
     else setTimeout(board, 2100);
@@ -1098,14 +1148,19 @@ function update(dt){
     reaction.time += dt;
     if(reaction.time >= 2.6) reaction = null;
   }
-  heli.rotor += dt * (heli.landed ? (awaitingPilot() ? 0 : 6) : 38);
+  /* 2026-12-15 «helicopter ke udne ki awaaz»: once Swiftee sits the blades spin up and the rotor sound starts */
+  const spinUp = mode === 'boarding' ? clamp((boardingTime - WALK_TIME - CLIMB_TIME) / CLOSE_TIME,0,1) : 0;
+  if(spinUp > 0 && !rotor) rotorOn(true);
+  if(rotor?.a){ const lift = mode === 'boarding' ? spinUp : mode === 'takeoff' ? 1 : null;
+    if(lift !== null){ rotor.a.playbackRate = .55 + .45*lift; rotor.a.volume = .12 + .3*lift; } }
+  heli.rotor += dt * (heli.landed ? (awaitingPilot() ? 34*spinUp*spinUp : 6) : 38);
   if(mode === 'boarding'){
     boardingTime += reducedMotion ? WALK_TIME + CLIMB_TIME + CLOSE_TIME : dt;
     if(boardingTime >= WALK_TIME + CLIMB_TIME + CLOSE_TIME){
       $('game').classList.add('title-exit');
       mode = 'takeoff'; heli.landed = false;
       musicOn(true);
-      if(navigator.userActivation?.hasBeenActive) rotorOn(true);
+      rotorOn(true); sfx('whoosh', .35);
     }
   } else if(mode === 'takeoff'){
     liftOff = reducedMotion ? 1 : clamp(liftOff + dt / 1.7,0,1);
@@ -1214,17 +1269,18 @@ function drawScenicLevel(){
   const entrance = boardEntrance();
   const landscape = art(map.background);
   const opening = entrance < 1 ? art('meadow_takeoff') : null;
-  let painted = false;
-  if(entrance > 0){
-    if(landscape){
-      const pixelsPerUnit = landscape.naturalWidth / map.W;
-      ctx.drawImage(landscape,camX*pixelsPerUnit,0,VW*pixelsPerUnit,landscape.naturalHeight,0,0,VW,VH);
-    }
-    painted = !!landscape;
+  const painted = !!landscape && entrance > 0;
+  if(painted){
+    const backdrop = part === 'village' ? unifiedVillage(landscape) : landscape;
+    ctx.drawImage(backdrop,0,0,map.W,VH);
+  } else if(!opening){
+    ctx.save(); ctx.translate(camX,0);
+    drawSkyAndFar();
+    ctx.restore();
   }
   if(opening){
     ctx.save(); ctx.globalAlpha = painted ? 1-entrance : 1;
-    ctx.drawImage(opening,0,0,VW,VH);
+    ctx.drawImage(opening,camX,0,VW,VH);
     ctx.restore();
   }
   return !!opening || painted;
@@ -1288,15 +1344,30 @@ function drawVillage(painted){
 
   const entrance = boardEntrance();
   ctx.save(); ctx.globalAlpha *= entrance;
-  ell(385,728,61,8,'#4a662835');
-  put('cow',385,731,112);
-  ell(1120,683,103,9,'#4a66283a');
-  put('house_1',1120,685,181);
-  put('boat',2075+deliveryMovement(3,-125),798+Math.sin(sceneTime*2)*2,113);
-  put('duck',2625,768+Math.sin(sceneTime*2.3)*2,47);
-  put('flight_pond_cues',2715,799,76);
+  if(painted && !reducedMotion && entrance > 0) drawRiverCurrent(time);
+  ell(375,817,61,8,'#4a662835');
+  const grazeFrame = Math.floor(time * 8) % 30;
+  if(reducedMotion || !putFrame('cow_sheet',4,4,Math.min(grazeFrame,30-grazeFrame),375,844,147)){
+    put('cow',375,820,112);
+  }
+  if(!painted) put('house_1',1120,685,181);
+  const boatX = 2075;
+  const boatY = 798 + (reducedMotion ? 0 : Math.sin(time*2)*2);
+  if(!reducedMotion) drawBoatWake(boatX,boatY,time);
+  if(reducedMotion || !putFrame('boat_sheet',4,4,Math.floor(time*9)%16,boatX,boatY,121)){
+    put('boat',boatX,boatY,113);
+  }
+  const duckY = 801 + (reducedMotion ? 0 : Math.sin(time*2.3)*2);
+  ctx.save();
+  ctx.strokeStyle = '#c8f4ff99'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(2335,duckY-2,28,5,0,0,Math.PI*2); ctx.stroke();
+  ctx.restore();
+  put('duck',2335,duckY,47);
+  put('flight_pond_cues',2470,825,76);
   ell(3070,754,84,8,'#4a662836');
-  put('flight_playing_children',3070,755,145);
+  if(reducedMotion || !putFrame('flight_children_catch_sheet',4,2,Math.floor(time*5)%8,3070,755,150)){
+    put('flight_playing_children',3070,755,145);
+  }
   put('flight_sports_gear',3825,780,85);
   ctx.restore();
   const padA = padAlpha();
@@ -1313,13 +1384,49 @@ function drawVillage(painted){
     ctx.restore();
   }
 }
+const villageWater = new Path2D(
+  'M1950 703 Q2140 691 2360 700 Q2440 735 2500 752 ' +
+  'Q2600 775 2670 812 Q2710 845 2675 900 H1135 ' +
+  'Q1185 847 1268 815 Q1335 790 1405 777 Q1515 755 1610 749 Q1695 733 1780 730 Z'
+);
+function drawRiverCurrent(clock){
+  if(camX > 2720 || camX + VW < 1120) return;
+  ctx.save();
+  ctx.clip(villageWater);
+  ctx.lineCap = 'round';
+  for(let i=0;i<32;i++){
+    const phase = (clock*.19+i*.317)%1;
+    const x = 1030+(i*337)%1910+phase*105;
+    const y = 708+(i*73)%185+phase*30;
+    const width = 26+(i*11)%73;
+    const opacity = Math.sin(phase*Math.PI)*.42;
+    ctx.strokeStyle = 'rgba(213,250,255,'+opacity+')';
+    ctx.lineWidth = 1.2+width*.023;
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.quadraticCurveTo(x+width*.42,y-3.5,x+width,y-.8);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawBoatWake(x,y,clock){
+  for(let i=0;i<3;i++){
+    const phase = (clock*.8 + i/3)%1;
+    ctx.strokeStyle = 'rgba(212,247,255,'+ ((1-phase)*.53) +')';
+    ctx.lineWidth = 2;
+    const left = x-76-phase*76;
+    ctx.beginPath();
+    ctx.moveTo(left,y-12-phase*4); ctx.quadraticCurveTo(left+24,y-5,left+49,y-13);
+    ctx.stroke();
+  }
+}
 function drawRiverFallback(G){
   const river=ctx.createLinearGradient(0,G+20,0,VH);
   river.addColorStop(0,'#a2dfed'); river.addColorStop(1,'#509fc8');
   ctx.fillStyle=river; ctx.beginPath(); ctx.moveTo(1340,VH);
   ctx.bezierCurveTo(1420,G+60,1500,G+30,1700,G+30);
   ctx.lineTo(2100,G+30);
-  ctx.bezierCurveTo(2290,G+30,2380,G+80,2420,VH);
+  ctx.bezierCurveTo(2490,G+30,2480,G+120,2800,VH);
   ctx.closePath(); ctx.fill();
   ctx.save(); ctx.clip();
   ctx.strokeStyle='#e4f1d6a6'; ctx.lineWidth=22; ctx.stroke();
@@ -1335,43 +1442,28 @@ function drawCity(painted){
     ctx.fillStyle='#d8e2dc'; ctx.fillRect(0,G+105,map.W,5);
     ctx.fillStyle='#f2f4ee';
     for(let x=25;x<map.W;x+=158) ctx.fillRect(x,G+137,62,4);
+    put('bus_stop',390,689,129);
+    put('building_2',1170,683,245);
+    put('building_1',1345,690,205);
+    put('shop',2140,690,185);
+    put('station',3010,691,159);
   }
-
-  const sidewalk = ctx.createLinearGradient(0,656,0,698);
-  sidewalk.addColorStop(0,'#dcc9a3');
-  sidewalk.addColorStop(1,'#b9a483');
-  ctx.fillStyle = sidewalk; ctx.fillRect(0,656,map.W,42);
-  ctx.fillStyle = '#fff0d1'; ctx.fillRect(0,691,map.W,4);
-  ctx.fillStyle = '#978c70'; ctx.fillRect(0,695,map.W,3);
-  for(let x=Math.max(0,Math.floor(camX/88)*88);x<camX+VW;x+=88){
-    ctx.fillStyle = '#aa967a'; ctx.fillRect(x,677,1.4,14);
-  }
-  put('bus_stop',390,689,129);
-  put('bus',798,819,100);
-  put('building_2',1170,683,245);
-  put('building_1',1345,690,205);
-  put('shop',2140,690,185);
-  put('station',3010,691,159);
+  put('bus',650,859,91);
   drawRailBed();
-  put('train',2710+deliveryMovement(10,290),703,72);
+  put('train',2720,762,69);
   const padA = padAlpha();
   if(padA > 0){ ctx.save(); ctx.globalAlpha *= padA; helipad(map.pad,cityPadY()); ctx.restore(); }
 }
 function drawRailBed(){
-  const start = 2290, end = map.W;
-  ctx.fillStyle = '#b59f7f';
-  ctx.beginPath(); ctx.moveTo(start+48,691); ctx.lineTo(end,691);
-  ctx.lineTo(end,739); ctx.lineTo(start,731); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#775e4c';
-  for(let x=start+54;x<end;x+=30) ctx.fillRect(x,695,11,37);
-  for(const y of [703,722]){
-    ctx.fillStyle = '#505965'; ctx.fillRect(start+40,y,end-start-40,6);
-    ctx.fillStyle = '#d4dce0'; ctx.fillRect(start+40,y,end-start-40,2);
+  const start = 2220, end = map.W;
+  ctx.fillStyle = '#ad906d';
+  ctx.fillRect(start,754,end-start,33);
+  ctx.fillStyle = '#725c4a';
+  for(let x=start+12;x<end;x+=30) ctx.fillRect(x,754,11,31);
+  for(const y of [761,776]){
+    ctx.fillStyle = '#505965'; ctx.fillRect(start,y,end-start,5);
+    ctx.fillStyle = '#bbbfc4'; ctx.fillRect(start,y,end-start,1.5);
   }
-}
-function deliveryMovement(boardId,distance){
-  if(reducedMotion || !map.boards.some(board=>board.n===boardId && board.filled)) return 0;
-  return reaction?.board === boardId ? ease(reaction.time/2.5)*distance : distance;
 }
 /* the helipad is only there for take-off and the landing home: once the helicopter is up and the sentences are in play
    it fades away (asked 2026-12-10 «ya nhi chachiya jab game start ho jaya»), and fades back in for the landing at the end */
@@ -1401,7 +1493,7 @@ function drawBoard(b,target,drawPost=true){
   const r=boardRect(b);
   const sh=b.shake ? Math.sin(b.shake*40)*10*b.shake : 0;
   ctx.save(); ctx.translate(sh,0);
-  if(drawPost) boardPosts(r,part === 'city' ? 652 : 675);
+  if(drawPost) boardPosts(r,part === 'city' ? 704 : b.n === 3 ? 693 : 720);
 
   const frame=ctx.createLinearGradient(0,r.y,0,r.y+r.h);
   frame.addColorStop(0,'#c78e50');
@@ -1476,6 +1568,7 @@ function drawTailRotor(x,y,size){
 }
 
 const cabinWindow = new Path2D('M260 221 C243 173 250 129 275 105 C298 78 326 70 358 78 C403 87 439 135 450 190 C437 204 430 221 419 237 Q412 251 392 251 H292 Q269 254 260 221 Z');
+const occupiedHeliClip = new Path2D('M0 0 H480 V337 H0 Z M218 292 L234 293 H327 L336 312 H209 Z');
 function drawCabin(hasEmptyCabin){
   const opening = ease(clamp((boardingTime - WALK_TIME + .52) / .52,0,1));
   const closing = ease(clamp((boardingTime - WALK_TIME - CLIMB_TIME) / CLOSE_TIME,0,1));
@@ -1543,6 +1636,7 @@ function drawIllustratedHeli(body){
   ctx.save();
   ctx.clip(new Path2D('M0 0 H480 V337 H0 V256 H151 C146 238 139 227 132 217 C123 209 114 207 107 206 L107 189 H142 C141 174 143 151 151 130 L151 0 Z'));
   const empty = !pilotSeated() && art('heli_intro_empty');
+  if(!empty) ctx.clip(occupiedHeliClip,'evenodd');
   ctx.drawImage(empty || body,0,0,480,337);
   ctx.restore();
   if(awaitingPilot()) drawCabin(!!empty);
@@ -1557,15 +1651,19 @@ function drawOpeningSwiftie(){
   const approach = INTRO_PAD.x + 77*INTRO_HELI_SCALE;
   const x = lerp(lerp(315,approach,walk),INTRO_PAD.x + 61*INTRO_HELI_SCALE,climb);
   const ground = INTRO_PAD.y + 39;
-  const feet = lerp(ground,heli.y + 28*INTRO_HELI_SCALE,climb);
+  /* 2026-12-15 «jeep jaisa khud kar baithe»: a hop up in an arc into the seat, not a slide */
+  const feet = lerp(ground,heli.y + 28*INTRO_HELI_SCALE,climb) - Math.sin(Math.PI*climb)*150;
   const walking = mode === 'boarding';
   const sheet = walking && art('swiftee_intro_walk');
-  const sprite = sheet || swifteeIdle;
+  const talk = !sheet && swifteeTalk.naturalWidth ? swifteeTalk : null;
+  const sprite = sheet || talk || swifteeIdle;
   if(!sprite.naturalWidth) return;
   const stride = Math.min(boardingTime,WALK_TIME);
-  const step = sheet ? (Math.floor(stride*9) % 4) : 0;
-  const frameW = sprite.naturalWidth / (sheet ? 4 : 1), frameH = sprite.naturalHeight;
-  const height = lerp(221,100*INTRO_HELI_SCALE,climb), width = height*frameW/frameH;
+  const step = sheet ? (Math.floor(stride*9) % 4) : talk ? talkFrame() : 0;
+  const cols = sheet ? 4 : talk ? 15 : 1;
+  const frameW = sprite.naturalWidth / cols, frameH = sprite.naturalHeight;
+  /* the walk sheet's Swiftee fills less of its frame (.935 vs .976): 360 keeps him the same size as the talking one */
+  const height = lerp(sheet ? 303 : talk ? TALK_H : 221,100*INTRO_HELI_SCALE,climb), width = height*frameW/frameH;
   ctx.save();
   ell(x,ground-3,36,8,'rgba(46,56,31,' + .2*(1-climb) + ')');
   ctx.globalAlpha = 1-clamp((climb-.64)/.36,0,1);
@@ -1575,12 +1673,15 @@ function drawOpeningSwiftie(){
 
 function drawHeli(){
   const x = heli.x, y = heli.y;
+  const scale = helicopterScale(), body = art('heli_swiftee');
+  const bounce = heli.cheer > 0 ? -5*Math.sin((1.6-heli.cheer)*10) : 0;
   /* the rope and its mark */
   let ropeLen = 118, hx = ropeX(), hy = y + 40 + ropeLen;
   if(hookAnim){ const b = hookAnim.b, k = hookAnim.t < .5 ? ease(hookAnim.t * 2) : 1 - ease((hookAnim.t - .5) * 2);
     hx = lerp(hx, b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, k); hy = lerp(hy, b.y + 40, k); }
   if(!awaitingPilot() && mode !== 'takeoff' && !heli.landed){
-    ctx.beginPath(); ctx.moveTo(x, y + 36); ctx.lineTo(hx, hy - 30);
+    const mount = (bounce + scale*(body ? 84 : 52));
+    ctx.beginPath(); ctx.moveTo(x - Math.sin(heli.tilt)*mount, y + Math.cos(heli.tilt)*mount); ctx.lineTo(hx, hy - 30);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5; ctx.stroke();
     ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7; ctx.stroke();
     if(fall?.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(gapCenter(b), hx, k), lerp(b.y + 46, hy, k), fall.m); }
@@ -1589,9 +1690,8 @@ function drawHeli(){
     if(hookAnim && hookAnim.took){ markTile(hx, hy + 6, hookAnim.b.shown, .8); }
   }
   ctx.save(); ctx.translate(x, y); ctx.rotate(heli.tilt);
-  const scale = helicopterScale(); ctx.scale(scale,scale);
-  const body = art('heli_swiftee');
-  if (heli.cheer > 0) ctx.translate(0,-5*Math.sin((1.6-heli.cheer)*10));
+  ctx.scale(scale,scale);
+  ctx.translate(0,bounce);
   if(body){
     drawIllustratedHeli(body);
   } else {
@@ -1679,9 +1779,8 @@ function drawDeliveryCheck(board){
 function draw(dt){
   if (worldView && !awaitingPilot() && mode !== 'takeoff') { drawPerspective(dt); return; }
   const s = cv.width / VW; ctx.setTransform(s, 0, 0, s, 0, 0);
-  const painted = drawScenicLevel();
-  if(!painted) drawSkyAndFar();
   ctx.save(); ctx.translate(-camX, 0);
+  const painted = drawScenicLevel();
   if(part === 'village') drawVillage(painted); else drawCity(painted);
   const under = mode === 'play' ? boardUnder() : null;
   const completed = reaction && reaction.time < 1.7 && map.boards.find(b=>b.n===reaction.board);

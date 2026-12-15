@@ -225,21 +225,21 @@
    "vo_g1_hint1": "फिर से पढ़िए। क्या यह बात पूरी हो गई है, या कुछ पूछा गया है?",
    "vo_g1_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
    "vo_g1_line": "सूरज पूरब में उगता है।",
-   "vo_g1_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
-   "vo_g1b_e1_hint2": "इस वाक्य में क्या शब्द है। यह वाक्य कुछ पूछ रहा है। पूछने वाले वाक्य के अंत में कौन-सा चिह्न लगता है?",
+   "vo_g1_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
+   "vo_g1b_e1_hint2": "इस वाक्य में कहाँ शब्द है। यह वाक्य कुछ पूछ रहा है। पूछने वाले वाक्य के अंत में कौन-सा चिह्न लगता है?",
    "vo_g1b_e1_ok": "शाबाश! प्रश्न पूछने वाले वाक्य के अंत में प्रश्नवाचक चिह्न लगता है।",
    "vo_g1b_e1_reveal": "कुछ पूछने पर प्रश्नवाचक चिह्न लगता है। प्रश्नवाचक चिह्न को खाली जगह में लगाइए।",
    "vo_g1b_hint1": "फिर से पढ़िए। क्या यह वाक्य कुछ पूछ रहा है?",
    "vo_g1b_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
-   "vo_g1b_line": "आपका नाम क्या है?",
-   "vo_g1b_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
+   "vo_g1b_line": "आप कहाँ रहते हो?",
+   "vo_g1b_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g2_e1_hint2": "खिलौने के बाद एक और चीज़ का नाम आया है, मिठाइयाँ। नामों के बीच कौन-सा चिह्न लगता है?",
    "vo_g2_e1_ok": "शाबाश! चीज़ों के नामों के बीच अल्प विराम लगता है।",
    "vo_g2_e1_reveal": "चीज़ों के नामों के बीच अल्प विराम लगता है। अल्प विराम को खाली जगह में लगाइए।",
    "vo_g2_hint1": "फिर से पढ़िए। खाली जगह के आस-पास कौन-से शब्द हैं?",
    "vo_g2_hint2": "सोचिए, खाली जगह में कौन-सा चिह्न आएगा?",
    "vo_g2_line": "मेले में झूले, खिलौने, मिठाइयाँ और गुब्बारे थे।",
-   "vo_g2_prompt": "वाक्य पढ़िए। सही चिह्न को खींचकर खाली जगह में लगाइए।",
+   "vo_g2_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g3_e1_hint2": "यह वाक्य क्या से शुरू होता है। यह कुछ पूछ रहा है। इसके अंत में कौन-सा चिह्न आएगा?",
    "vo_g3_e1_ok": "शाबाश! प्रश्न पूछने वाले वाक्य के अंत में प्रश्नवाचक चिह्न आता है।",
    "vo_g3_e1_reveal": "यह वाक्य प्रश्न पूछ रहा है। अंत के पूर्ण विराम पर टैप कीजिए, और प्रश्नवाचक चिह्न चुनिए।",
@@ -314,10 +314,10 @@
   "image": {
    "obj_sabziyaan": "assets/Images/obj_sabziyaan.webp",
    "scn_dost": "assets/Images/scn_dost.webp",
+   "scn_kahan_ja_rahe": "assets/Images/scn_kahan_ja_rahe.webp",
+   "scn_kahan_rehte": "assets/Images/scn_kahan_rehte.webp",
    "scn_khelna": "assets/Images/scn_khelna.webp",
-   "scn_ladka_raasta": "assets/Images/scn_ladka_raasta.webp",
    "scn_mela": "assets/Images/scn_mela.webp",
-   "scn_naam_baat": "assets/Images/scn_naam_baat.webp",
    "scn_naam_poochna": "assets/Images/scn_naam_poochna.webp",
    "scn_ravi_mela": "assets/Images/scn_ravi_mela.webp",
    "scn_reena_school": "assets/Images/scn_reena_school.webp",
@@ -411,7 +411,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
@@ -453,6 +453,7 @@
     "img": "scn_suraj_ugta",
     "emoji": "🌅",
     "hint3_hand": true,
+    "tap_only": true,
     "auto_next": true,
     "img_motion": "scn_suraj_ugta_motion"
    }
@@ -462,7 +463,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g1b_prompt",
     "hint1": "vo_g1b_hint1",
@@ -471,23 +472,23 @@
    "data": {
     "units": [
      {
-      "w": "आपका"
+      "w": "आप"
      },
      {
-      "w": "नाम"
-     },
-     {
-      "w": "क्या",
+      "w": "कहाँ",
       "cue": true
      },
      {
-      "w": "है"
+      "w": "रहते"
+     },
+     {
+      "w": "हो"
      },
      {
       "err": "missing",
       "want": "?",
       "cues": [
-       2
+       1
       ],
       "hint2": "vo_g1b_e1_hint2",
       "reveal": "vo_g1b_e1_reveal",
@@ -499,13 +500,13 @@
     "compare": true,
     "para": false,
     "erase": false,
-    "before": "आपका नाम क्या है",
+    "before": "आप कहाँ रहते हो",
     "line_audio": "vo_g1b_line",
-    "img": "scn_naam_baat",
-    "emoji": "🙋",
+    "img": "scn_kahan_rehte",
+    "emoji": "🏠",
     "hint3_hand": true,
-    "auto_next": true,
-    "img_motion": "scn_naam_baat_motion"
+    "tap_only": true,
+    "auto_next": true
    }
   },
   {
@@ -513,7 +514,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "सही चिह्न खींचकर खाली जगह में लगाइए।",
+   "prompt_hi": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "audio": {
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
@@ -541,11 +542,14 @@
       "want": ",",
       "cues": [
        4,
-       6
+       7
       ],
       "hint2": "vo_g2_e1_hint2",
       "reveal": "vo_g2_e1_reveal",
       "praise": "vo_g2_e1_ok"
+     },
+     {
+      "br": true
      },
      {
       "w": "मिठाइयाँ"
@@ -573,6 +577,7 @@
     "img": "scn_mela",
     "emoji": "🎡",
     "hint3_hand": true,
+    "tap_only": true,
     "auto_next": true,
     "img_motion": "scn_mela_motion"
    }
@@ -743,10 +748,8 @@
     "erase": false,
     "before": "आप कहाँ जा रहे हैं।",
     "line_audio": "vo_t2_line",
-    "img": "scn_ladka_raasta",
-    "emoji": "🎒",
-    "auto_next": true,
-    "img_motion": "scn_ladka_raasta_motion"
+    "img": "scn_kahan_ja_rahe",
+    "emoji": "🎒"
    }
   },
   {
@@ -898,6 +901,9 @@
       "w": "कोमल"
      },
      {
+      "br": true
+     },
+     {
       "w": "मेरे"
      },
      {
@@ -922,8 +928,8 @@
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true,
-    "img_motion": "scn_dost_motion"
+    "no_motion": true,
+    "auto_next": true
    }
   },
   {
@@ -1056,7 +1062,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=de0a17832203",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=592c71d2bbc0",
     "auto_next": true
    }
   },
