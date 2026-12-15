@@ -35,10 +35,6 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 #controls{position:absolute;z-index:2;inset:auto 16px 13px;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
 #pad{display:grid;grid-template-columns:repeat(3,max(44px,4.65cqw));gap:6px}
 #up{grid-column:2;grid-row:1}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
-#game.guided #up,#game.guided #down{visibility:hidden}
-#game.guided #left,#game.guided #right{grid-row:1}
-#game.guided #pad{grid-template-columns:repeat(2,max(44px,4.65cqw))}
-#game.guided #right{grid-column:2}
 #view-controls{display:none;gap:6px;margin-inline-end:auto}
 .world-view #view-controls{display:flex}
 .btn{pointer-events:auto;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #b7cddb;
@@ -680,7 +676,7 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
 const artNames = new Set(ART_FILES);
@@ -697,27 +693,6 @@ function art(name){
   const image = loadArt(name);
   return image?.complete && image.naturalWidth ? image : null;
 }
-const villageHouseSilhouettes = new Path2D(
-  'M6 259 L24 231 L58 208 L192 217 L249 273 L232 275 L232 326 L193 335 L57 344 L32 326 L33 267 Z ' +
-  'M231 270 L255 232 L352 241 L401 278 L378 279 L378 317 L335 326 L244 323 L237 275 Z'
-);
-let villagePanorama;
-function unifiedVillage(source){
-  if(villagePanorama) return villagePanorama;
-  const layer = document.createElement('canvas');
-  layer.width = source.naturalWidth; layer.height = source.naturalHeight;
-  const paint = layer.getContext('2d');
-  paint.drawImage(source,0,0);
-  paint.save();
-  paint.scale(layer.width/1250,layer.height/417);
-  paint.clip(villageHouseSilhouettes);
-  paint.globalAlpha = .86;
-  paint.filter = 'grayscale(1) sepia(.75) hue-rotate(80deg) saturate(.83)';
-  paint.drawImage(source,0,0,1250,417);
-  paint.restore();
-  villagePanorama = layer;
-  return villagePanorama;
-}
 /* a sprite standing on (cx, baseY), h tall, keeping its own shape */
 function put(n, cx, baseY, h, flip){
   const im = art(n); if(!im) return false;
@@ -725,13 +700,17 @@ function put(n, cx, baseY, h, flip){
   ctx.save(); ctx.translate(cx, baseY); if(flip) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
   return true;
 }
-function putFrame(name, columns, rows, frame, cx, baseY, height){
+function putFrame(name, columns, rows, frame, cx, baseY, height, flip=false){
   const image = art(name);
   if(!image) return false;
   const sw = Math.floor(image.naturalWidth / columns), sh = Math.floor(image.naturalHeight / rows);
   const width = height*sw/sh;
+  ctx.save();
+  ctx.translate(cx,baseY);
+  if(flip) ctx.scale(-1,1);
   ctx.drawImage(image,frame%columns*sw,Math.floor(frame/columns)*sh,sw,sh,
-    cx-width/2,baseY-height,width,height);
+    -width/2,-height,width,height);
+  ctx.restore();
   return true;
 }
 const meadowBackdrop = new Image();
@@ -764,12 +743,12 @@ const INTRO_HELI_SCALE = 1.95;
 const PARKED_Y = INTRO_PAD.y - 78 * INTRO_HELI_SCALE;
 const WALK_TIME = 2.65, CLIMB_TIME = .72, CLOSE_TIME = .62;
 const MAPS = {
-  village: { W: 3600, background: 'village_delivery_route', ground: 640, pad: INTRO_PAD.x, boards: makeBoards(VILLAGE, false) },
-  city: { W: 3100, background: 'city_delivery_route', ground: 650, pad: 150, boards: makeBoards(CITY, true) },
+  village: { W: 3600, background: 'village_flight_panorama', ground: 640, pad: INTRO_PAD.x, boards: makeBoards(VILLAGE, false) },
+  city: { W: 3100, background: 'city_flight_panorama', ground: 650, pad: 150, boards: makeBoards(CITY, true) },
 };
 const SIDE_ROUTES = {
-  village: { width: 4150, boardX: [630, 1080, 1430, 2880, 3300, 3860] },
-  city: { width: 3500, boardX: [610, 1270, 1960, 2730] },
+  village: { width: 4150, boardX: [630, 1010, 1430, 2880, 3300, 3860] },
+  city: { width: 3500, boardX: [575, 1110, 1760, 2780] },
 };
 function useSideRoutes(){
   for(const [place, route] of Object.entries(MAPS)){
@@ -843,7 +822,18 @@ let rope = null;
 let misses = 0;
 let busy = false, fall = null, toss = null, hoverB = null, hoverT = 0;
 let reaction = null, firstBoardRead = false, hintedBoard = null;
-let camX = 0, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
+const MIN_FLIGHT_Y = 150, MAX_FLIGHT_Y = 330;
+const ZOOM_ANCHOR_Y = 535;
+let camX = 0, cameraZoom = 1, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
+function sideCamera(){
+  const width = VW/cameraZoom;
+  const left = clamp(camX+(VW-width)/2,0,map.W-width);
+  const top = (1-cameraZoom)*ZOOM_ANCHOR_Y;
+  return {left,width,top,zoom:cameraZoom};
+}
+function flightDrawY(){
+  return ZOOM_ANCHOR_Y+(heli.y-ZOOM_ANCHOR_Y)/cameraZoom;
+}
 function progress(){
   const count = map.boards.filter(board=>board.filled).length;
   const place = part === 'village' ? 'गाँव' : 'शहर';
@@ -939,10 +929,9 @@ function setButtons(){
   interfaceState = signature;
   readBoard = nextRead;
   const game = $('game');
-  game.classList.toggle('guided',guided);
   game.classList.toggle('playing-game',playing || mode === 'travel' || mode === 'finish');
   Object.keys(keys).forEach(id => {
-    const disabled = !ready || (guided && (id === 'up' || id === 'down'));
+    const disabled = !ready;
     $(id).disabled = disabled;
     $(id).classList.toggle('route-next',id === direction);
     if(disabled) { keys[id]=false; $(id).classList.remove('down'); }
@@ -1019,7 +1008,7 @@ function doDrop(){
   }
   busy = true; setButtons();
   const right = b.want === rope;
-  fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: heli.y + 150, sz: heli.z };
+  fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: flightDrawY()+158, sz: heli.z };
   sfx('drop', .5);
 }
 function landed(f){
@@ -1205,9 +1194,12 @@ function update(dt){
       const heading=Math.atan2(heli.vx/36,heli.vz);
       heli.heading+=Math.atan2(Math.sin(heading-heli.heading),Math.cos(heading-heli.heading))*Math.min(1,dt*6);
     }
-    if(mode !== 'travel') heli.x = clamp(heli.x, 120, map.W - 120);
-    heli.y = clamp(heli.y, 150, 330);
-    if(heli.y === 150 || heli.y === 330) heli.vy *= .5;
+    if(mode !== 'travel'){
+      const edge = worldView ? 120 : 165;
+      heli.x = clamp(heli.x,edge,map.W-edge);
+    }
+    if((heli.y <= MIN_FLIGHT_Y && heli.vy < 0) || (heli.y >= MAX_FLIGHT_Y && heli.vy > 0)) heli.vy = 0;
+    heli.y = clamp(heli.y,MIN_FLIGHT_Y,MAX_FLIGHT_Y);
   } else if(mode === 'finish' && heli.target){
     const T = heli.target, dx = T.x - heli.x;
     heli.z = lerp(heli.z, 0, dt * 1.6);
@@ -1228,6 +1220,9 @@ function update(dt){
     const aim = clamp(heli.x + lookAhead - VW / 2, 0, map.W - VW);
     camX = lerp(camX, aim * cameraFollow, dt * 5);
   }
+  const flightZoom = mode === 'play' && !worldView && !reducedMotion;
+  const zoomTarget = flightZoom ? 1+(heli.y-250)*(heli.y<250 ? .0022 : .00125) : 1;
+  cameraZoom = lerp(cameraZoom,zoomTarget,Math.min(1,dt*7));
 
   /* the mark falls into the gap */
   if(fall){
@@ -1265,22 +1260,30 @@ function update(dt){
 function rr(x, y, w, h, r, fill, stroke, lw){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.lineWidth = lw || 4; ctx.strokeStyle = stroke; ctx.stroke(); } }
 function ell(x, y, rx, ry, c){ ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); }
 function cloud(x, y, s){ if(put('cloud', x + 50 * s, y + 34 * s, 80 * s)) return; ctx.globalAlpha = .95; ell(x, y, 60 * s, 30 * s, '#fff'); ell(x + 50 * s, y - 14 * s, 50 * s, 34 * s, '#fff'); ell(x + 100 * s, y, 56 * s, 28 * s, '#fff'); ctx.globalAlpha = 1; }
-function drawScenicLevel(){
+function drawScenicLevel(view){
   const entrance = boardEntrance();
   const landscape = art(map.background);
   const opening = entrance < 1 ? art('meadow_takeoff') : null;
   const painted = !!landscape && entrance > 0;
   if(painted){
-    const backdrop = part === 'village' ? unifiedVillage(landscape) : landscape;
-    ctx.drawImage(backdrop,0,0,map.W,VH);
+    ctx.drawImage(landscape,0,0,map.W,VH);
+    if(view.zoom < 1){
+      const width = landscape.naturalWidth, height = landscape.naturalHeight;
+      const top = view.top/view.zoom + 1, bottom = (VH-view.top)/view.zoom - VH + 1;
+      ctx.drawImage(landscape,0,0,width,1,0,-top,map.W,top+1);
+      const strip = Math.ceil(bottom*height/VH);
+      ctx.save(); ctx.translate(0,2*VH); ctx.scale(1,-1);
+      ctx.drawImage(landscape,0,height-strip,width,strip,0,VH-bottom,map.W,bottom);
+      ctx.restore();
+    }
   } else if(!opening){
-    ctx.save(); ctx.translate(camX,0);
+    ctx.save(); ctx.translate(view.left,-view.top/view.zoom); ctx.scale(1/view.zoom,1/view.zoom);
     drawSkyAndFar();
     ctx.restore();
   }
   if(opening){
     ctx.save(); ctx.globalAlpha = painted ? 1-entrance : 1;
-    ctx.drawImage(opening,camX,0,VW,VH);
+    ctx.drawImage(opening,view.left,-view.top/view.zoom,VW/view.zoom,VH/view.zoom);
     ctx.restore();
   }
   return !!opening || painted;
@@ -1351,19 +1354,7 @@ function drawVillage(painted){
     put('cow',375,820,112);
   }
   if(!painted) put('house_1',1120,685,181);
-  const boatX = 2075;
-  const boatY = 798 + (reducedMotion ? 0 : Math.sin(time*2)*2);
-  if(!reducedMotion) drawBoatWake(boatX,boatY,time);
-  if(reducedMotion || !putFrame('boat_sheet',4,4,Math.floor(time*9)%16,boatX,boatY,121)){
-    put('boat',boatX,boatY,113);
-  }
-  const duckY = 801 + (reducedMotion ? 0 : Math.sin(time*2.3)*2);
-  ctx.save();
-  ctx.strokeStyle = '#c8f4ff99'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.ellipse(2335,duckY-2,28,5,0,0,Math.PI*2); ctx.stroke();
-  ctx.restore();
-  put('duck',2335,duckY,47);
-  put('flight_pond_cues',2470,825,76);
+  drawRiverActors();
   ell(3070,754,84,8,'#4a662836');
   if(reducedMotion || !putFrame('flight_children_catch_sheet',4,2,Math.floor(time*5)%8,3070,755,150)){
     put('flight_playing_children',3070,755,145);
@@ -1384,13 +1375,64 @@ function drawVillage(painted){
     ctx.restore();
   }
 }
+function drawRiverActors(){
+  const swimTime = reducedMotion ? 0 : time;
+  const boatPhase = swimTime*.71;
+  const boatX = 1955-104*Math.cos(boatPhase);
+  const boatY = 805 + (reducedMotion ? 0 : Math.sin(swimTime*2)*3);
+  const boatLeft = Math.sin(boatPhase)<0;
+  if(!reducedMotion) drawBoatWake(boatX,boatY,swimTime,boatLeft);
+  if(reducedMotion || !putFrame('boat_sheet',4,4,Math.floor(swimTime*9)%16,boatX,boatY,121,boatLeft)){
+    put('boat',boatX,boatY,113,boatLeft);
+  }
+
+  const duckPhase = swimTime*1.45;
+  const duckX = 2250-46*Math.cos(duckPhase);
+  const duckY = 813 + (reducedMotion ? 0 : Math.sin(swimTime*4)*2);
+  const duckLeft = Math.sin(duckPhase)<0;
+  drawRiverRipple(duckX,duckY-3,24,1);
+  if(reducedMotion || !putFrame('flight_duck_swim_sheet',4,2,Math.floor(swimTime*8)%8,duckX,duckY,51,duckLeft)){
+    put('duck',duckX,duckY,47,duckLeft);
+  }
+
+  if(reducedMotion || !art('flight_fish_jump_sheet') || !art('flight_frog_hop_sheet')){
+    put('flight_pond_cues',2470,825,76);
+    return;
+  }
+  const fishPhase = (swimTime%2.8)/2.8;
+  if(fishPhase < .72){
+    const leap = fishPhase/.72;
+    const fishX = 2355+75*leap;
+    const fishY = 903-111*Math.sin(Math.PI*leap);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(fishX-55,715,110,134); ctx.clip();
+    putFrame('flight_fish_jump_sheet',4,2,Math.min(7,Math.floor(leap*8)),fishX,fishY,54);
+    ctx.restore();
+  }
+  const ripplePhase = fishPhase<.16 ? fishPhase/.16 : fishPhase>=.65 ? (fishPhase-.65)/.35 : 1;
+  drawRiverRipple(fishPhase<.16 ? 2355 : 2428,849,16+22*ripplePhase,1-ripplePhase);
+  const frogPhase = ((swimTime+1.4)%3.6)/3.6;
+  const frogFrame = Math.min(7,Math.floor(frogPhase*14));
+  const frogX = 2530+8*Math.sin(swimTime*1.2);
+  const frogY = 830+1.8*Math.cos(swimTime*2.1);
+  drawRiverRipple(frogX,frogY-3,31,.8);
+  putFrame('flight_frog_hop_sheet',4,2,frogFrame,frogX,frogY,94);
+}
+function drawRiverRipple(x,y,width,strength){
+  if(strength<=0) return;
+  ctx.save(); ctx.globalAlpha *= strength;
+  ctx.strokeStyle = '#c8f4ff99'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(x,y,width,Math.min(7,width*.17),0,0,Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
 const villageWater = new Path2D(
   'M1950 703 Q2140 691 2360 700 Q2440 735 2500 752 ' +
   'Q2600 775 2670 812 Q2710 845 2675 900 H1135 ' +
   'Q1185 847 1268 815 Q1335 790 1405 777 Q1515 755 1610 749 Q1695 733 1780 730 Z'
 );
 function drawRiverCurrent(clock){
-  if(camX > 2720 || camX + VW < 1120) return;
+  const {left,width} = sideCamera();
+  if(left > 2720 || left+width < 1120) return;
   ctx.save();
   ctx.clip(villageWater);
   ctx.lineCap = 'round';
@@ -1409,16 +1451,19 @@ function drawRiverCurrent(clock){
   }
   ctx.restore();
 }
-function drawBoatWake(x,y,clock){
+function drawBoatWake(x,y,clock,facingLeft){
+  ctx.save();
+  ctx.translate(x,y); ctx.scale(facingLeft?-1:1,1);
   for(let i=0;i<3;i++){
     const phase = (clock*.8 + i/3)%1;
     ctx.strokeStyle = 'rgba(212,247,255,'+ ((1-phase)*.53) +')';
     ctx.lineWidth = 2;
-    const left = x-76-phase*76;
+    const left = -76-phase*76;
     ctx.beginPath();
-    ctx.moveTo(left,y-12-phase*4); ctx.quadraticCurveTo(left+24,y-5,left+49,y-13);
+    ctx.moveTo(left,-12-phase*4); ctx.quadraticCurveTo(left+24,-5,left+49,-13);
     ctx.stroke();
   }
+  ctx.restore();
 }
 function drawRiverFallback(G){
   const river=ctx.createLinearGradient(0,G+20,0,VH);
@@ -1455,7 +1500,7 @@ function drawCity(painted){
   if(padA > 0){ ctx.save(); ctx.globalAlpha *= padA; helipad(map.pad,cityPadY()); ctx.restore(); }
 }
 function drawRailBed(){
-  const start = 2220, end = map.W;
+  const start = 1910, end = map.W;
   ctx.fillStyle = '#ad906d';
   ctx.fillRect(start,754,end-start,33);
   ctx.fillStyle = '#725c4a';
@@ -1671,16 +1716,16 @@ function drawOpeningSwiftie(){
   ctx.restore();
 }
 
-function drawHeli(){
-  const x = heli.x, y = heli.y;
-  const scale = helicopterScale(), body = art('heli_swiftee');
+function drawHeli(zoom){
+  const x = heli.x, y = flightDrawY();
+  const scale = helicopterScale()/zoom, body = art('heli_swiftee');
   const bounce = heli.cheer > 0 ? -5*Math.sin((1.6-heli.cheer)*10) : 0;
   /* the rope and its mark */
   let ropeLen = 118, hx = ropeX(), hy = y + 40 + ropeLen;
   if(hookAnim){ const b = hookAnim.b, k = hookAnim.t < .5 ? ease(hookAnim.t * 2) : 1 - ease((hookAnim.t - .5) * 2);
     hx = lerp(hx, b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, k); hy = lerp(hy, b.y + 40, k); }
   if(!awaitingPilot() && mode !== 'takeoff' && !heli.landed){
-    const mount = (bounce + scale*(body ? 84 : 52));
+    const mount = scale*(bounce+(body ? 84 : 52));
     ctx.beginPath(); ctx.moveTo(x - Math.sin(heli.tilt)*mount, y + Math.cos(heli.tilt)*mount); ctx.lineTo(hx, hy - 30);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5; ctx.stroke();
     ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7; ctx.stroke();
@@ -1728,22 +1773,24 @@ function drawFall(){
   if(!fall || fall.back) return;
   const b = fall.b, k = ease(fall.t);
   const tx = b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, ty = b.y + 46;
-  markTile(lerp(fall.sx, tx, k), lerp(fall.sy - 30, ty, k), fall.m, lerp(1, .8, k));
+  markTile(lerp(fall.sx, tx, k), lerp(fall.sy, ty, k), fall.m, lerp(1, .8, k));
 }
 function drawGuide(target){
   if(!rope || mode !== 'play' || fall) return;
-  const hx = ropeX(), hy = heli.y + 40 + 118 + 36;
+  const hx = ropeX(), hy = flightDrawY() + 40 + 118 + 36;
   const toY = target ? target.y - 10 : map.ground;
   ctx.strokeStyle = target ? '#805021' : 'rgba(96,73,49,.45)'; ctx.lineWidth = 4; ctx.setLineDash([5, 10]);
   ctx.beginPath(); ctx.moveTo(hx, Math.min(hy,toY-8)); ctx.lineTo(target ? gapCenter(target) : hx, toY); ctx.stroke(); ctx.setLineDash([]);
 }
 function fitsSideView(b){
-  return b.x - b.w / 2 >= camX + 12 && b.x + b.w / 2 <= camX + VW - 12;
+  const {left,width} = sideCamera();
+  return b.x-b.w/2 >= left+12 && b.x+b.w/2 <= left+width-12;
 }
 function drawEdgeArrow(){
   const goal = routeGoal(fitsSideView);
   if(mode !== 'play' || busy || !goal || fitsSideView(goal)) return;
-  const right = goal.x > camX + VW / 2;
+  const view = sideCamera();
+  const right = goal.x > view.left + view.width/2;
   const x = right ? VW - 91 : 91, y = 450;
   rr(x-72,y-22,144,44,22,'#173f56','#ffffffc7',2);
   ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1779,8 +1826,10 @@ function drawDeliveryCheck(board){
 function draw(dt){
   if (worldView && !awaitingPilot() && mode !== 'takeoff') { drawPerspective(dt); return; }
   const s = cv.width / VW; ctx.setTransform(s, 0, 0, s, 0, 0);
-  ctx.save(); ctx.translate(-camX, 0);
-  const painted = drawScenicLevel();
+  const view = sideCamera();
+  ctx.save();
+  ctx.translate(0,view.top); ctx.scale(view.zoom,view.zoom); ctx.translate(-view.left,0);
+  const painted = drawScenicLevel(view);
   if(part === 'village') drawVillage(painted); else drawCity(painted);
   const under = mode === 'play' ? boardUnder() : null;
   const completed = reaction && reaction.time < 1.7 && map.boards.find(b=>b.n===reaction.board);
@@ -1789,7 +1838,7 @@ function draw(dt){
   const boards = mode === 'travel' || mode === 'finish' ? [] : activeBoards();
   if(completed && boards.length < 2) boards.push(completed);
   for(const board of boards){
-    if(board.x+board.w/2 < camX || board.x-board.w/2 > camX+VW) continue;
+    if(board.x+board.w/2 < view.left || board.x-board.w/2 > view.left+view.width) continue;
     ctx.save();
     ctx.globalAlpha = entrance * (board === completed ? clamp((1.7-reaction.time)*2.3,0,1) : 1);
     drawBoard(board,board===target || board===hintedBoard);
@@ -1797,7 +1846,7 @@ function draw(dt){
   }
   if(rope && canDrop(target)) drawGuide(target);
   if(completed) drawDeliveryCheck(completed);
-  drawHeli(); drawOpeningSwiftie(); drawFall();
+  drawHeli(view.zoom); drawOpeningSwiftie(); drawFall();
   if(toss) { ctx.save(); ctx.translate(toss.x, toss.y); ctx.rotate(toss.r); markTile(0, 0, toss.m, .8); ctx.restore(); }
   ctx.restore();
   drawEdgeArrow();

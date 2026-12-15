@@ -1048,6 +1048,7 @@
     "before": "रवि मेले में गया? उसने लाल। पीले और नीले गुब्बारे देखे। एक गुब्बारा कितने का है,",
     "line_audio": "vo_g5_line",
     "img": "scn_ravi_mela",
+    "loop_motion": true,
     "emoji": "🎈",
     "dots": false,
     "hint3_hand": true,
@@ -1065,7 +1066,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=f7319db24fd2",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=87fe62f2bade",
     "auto_next": true
    }
   },
