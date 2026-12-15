@@ -10,50 +10,81 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#8FD0F0;-webkit-user-select:none;user-select:none;touch-action:none}
 body{display:grid;place-items:center;font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;color:#0B3D8C}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:size;overflow:hidden;background:#8FD0F0}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:size;overflow:hidden;background:#8fd0f0}
+#flight-scene{position:absolute;inset:0;overflow:hidden}
 #cv,#flight-world{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flight-world{display:none;background:#9ed8ee url("assets/Art/bg_game_sky.webp") center/cover}
 .world-view #flight-world{display:block}
 .world-view #cv{cursor:grab}
 .world-view #cv:active{cursor:grabbing}
-#view-controls{display:none}
-.world-view #view-controls{display:grid;left:22cqw;grid-auto-flow:column;align-items:end}
-#view-controls .btn{width:4.4cqw;height:4.35cqw;font-size:2.25cqw;border-radius:1.15cqw}
-#acts .btn[hidden]{display:none}
-/* Brief feedback lives between the movement controls and the current action. */
-#feedback{position:absolute;left:50%;bottom:2.6cqh;translate:-50% 0;display:flex;align-items:center;gap:.65cqw;
-  width:max-content;max-width:50cqw;padding:.5cqw .85cqw;border-radius:1.1cqw;background:rgba(255,255,248,.94);
-  border:.15cqw solid #d6e4d7;box-shadow:0 .3cqw .8cqw #17426520;pointer-events:none}
-#feedback[hidden]{display:none}
-#msg{font-weight:800;font-size:max(12px,1.7cqw);line-height:1.25;color:#183e68}
-#spk{pointer-events:auto;width:max(28px,3.15cqw);height:max(28px,3.15cqw);flex:none;border-radius:50%;
-  border:0;background:#2b79be;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
-#spk svg{width:55%;height:55%}
-#spk.playing{background:#174e83}
-#progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* controls */
-.ctl{position:absolute;bottom:2.2cqh;display:grid;gap:.8cqw;pointer-events:none}
-#pad{left:1.6cqw;grid-template-columns:repeat(3, max(36px,5.7cqw));grid-template-rows:repeat(2,max(36px,5.7cqw))}
-.btn{pointer-events:auto;border:0;border-radius:1.8cqw;background:#fff;color:#0B3D8C;font:800 3.4cqw/1 "Baloo 2",system-ui,sans-serif;cursor:pointer;
-  box-shadow:0 .55cqw 0 #A9C6EA,0 .9cqw 1.6cqw rgba(11,61,140,.2);border:.3cqw solid #CFE3FA;display:grid;place-items:center;padding:0;
-  transition:transform .08s,box-shadow .08s,opacity .2s;touch-action:none}
-.btn.down,.btn:active{transform:translateY(.45cqw);box-shadow:0 .1cqw 0 #A9C6EA,0 .4cqw .8cqw rgba(11,61,140,.2)}
-.btn:disabled{opacity:.35;pointer-events:none}
+#hud,#controls{display:none}
+.playing-game #hud,.playing-game #controls{display:flex}
+#hud{position:absolute;z-index:2;top:15px;left:20px;right:20px;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+#instructions{display:flex;align-items:center;gap:10px;max-width:74%;padding:7px 14px 7px 8px;border-radius:16px;
+  color:#183e54;background:#fffaf0f5;box-shadow:0 3px 12px #214f5c24}
+#task,#msg{font-size:clamp(15px,1.6cqw,26px);line-height:1.22}
+#msg:not(:empty){color:#684828}
+#spk,#read-sentence{display:grid;place-items:center;border:0;padding:0;background:#256890;color:#fff;
+  width:44px;height:44px;border-radius:12px;flex:none;pointer-events:auto;cursor:pointer}
+#spk svg,#read-sentence svg{width:24px;height:24px}
+#spk.playing{background:#164872}
+#progress{padding:9px 16px;border-radius:14px;background:#fffaf0f5;color:#183e54;white-space:nowrap;
+  font-size:clamp(15px,1.65cqw,27px)}
+#controls{position:absolute;z-index:2;inset:auto 16px 13px;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+#pad{display:grid;grid-template-columns:repeat(3,max(44px,4.65cqw));gap:6px}
 #up{grid-column:2;grid-row:1}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
-#acts{right:1.6cqw;grid-auto-flow:column;align-items:end}
-#acts .big{width:14.5cqw;min-width:86px;height:7.1cqw;min-height:36px;font-size:max(16px,2.6cqw)}
-.big{width:17cqw;height:8.6cqw;font-size:3.1cqw;border-radius:2.4cqw;background:#FFC531;border-color:#FFE08A;box-shadow:0 .6cqw 0 #D99A00,0 1cqw 1.8cqw rgba(140,90,0,.25)}
-.big.down,.big:active{box-shadow:0 .1cqw 0 #D99A00}
-#lift{background:#8EE3B5;border-color:#C8F3DB;box-shadow:0 .6cqw 0 #2FA867,0 1cqw 1.8cqw rgba(20,100,60,.25)}
-#lift.down,#lift:active{box-shadow:0 .1cqw 0 #2FA867}
-#pick{position:absolute;right:1.6cqw;bottom:14.5cqh;display:none;gap:.9cqw;padding:.9cqw;border-radius:2cqw;background:rgba(255,255,255,.92);
-  box-shadow:0 .6cqw 1.6cqw rgba(11,61,140,.2)}
-#pick.show{display:flex}
-#pick .btn{width:max(36px,5.8cqw);height:max(36px,5.8cqw);font-size:max(24px,4.2cqw);color:#7A3FC0}
-#pick .btn.sel{border-color:#7A3FC0;background:#F6F2FF}
-.glow{animation:glow 1s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 .7cqw rgba(255,206,46,.85),0 0 2.6cqw rgba(252,188,24,.7)}}
-.locked{opacity:.35;pointer-events:none}
+#game.guided #up,#game.guided #down{visibility:hidden}
+#game.guided #left,#game.guided #right{grid-row:1}
+#game.guided #pad{grid-template-columns:repeat(2,max(44px,4.65cqw))}
+#game.guided #right{grid-column:2}
+#view-controls{display:none;gap:6px;margin-inline-end:auto}
+.world-view #view-controls{display:flex}
+.btn{pointer-events:auto;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #b7cddb;
+  border-radius:13px;color:#114666;background:#fffdf7;font:800 clamp(21px,2.2cqw,35px)/1 "Baloo 2",system-ui,sans-serif;
+  padding:0;cursor:pointer;box-shadow:0 3px 0 #6c95a770;touch-action:none;transition:transform .12s,opacity .2s}
+.btn.down,.btn:active{transform:translateY(2px)}
+.btn.route-next{color:#fff;background:#1c5f86;border-color:#bde3f5}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,#spk:focus-visible,#read-sentence:focus-visible{outline:3px solid #114666;outline-offset:3px}
+#acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#acts .big{width:clamp(120px,13cqw,208px);min-height:clamp(48px,5.15cqw,83px);
+  color:#463004;background:#ffd36a;border-color:#dfac43;font-size:clamp(20px,2.4cqw,37px)}
+#acts .big:disabled{background:#fff6dd;border-color:#e6cd93}
+#acts [hidden],#read-sentence[hidden]{display:none}
+#pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb}
+#pick .btn{width:clamp(44px,4.4cqw,70px);color:#5d2b79}
+#pick .btn.sel{border-color:#5d2b79;background:#f5e9fe}
+#pick .btn.glow{outline:3px solid #e59b25;outline-offset:1px}
+#readout{position:absolute;z-index:2;left:50%;bottom:17px;transform:translateX(-50%);pointer-events:none}
+#sentence{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#end[hidden]{display:none}
+@media(max-width:840px) and (orientation:landscape){
+  #hud{top:6px;left:8px;right:8px}
+  #instructions{padding:3px 8px 3px 4px}
+  #controls{left:7px;right:7px;bottom:6px}
+  #pad{gap:3px}
+  #readout{bottom:7px}
+}
+@media(orientation:portrait){
+  body{background:#e8f4f3}
+  #game{width:100%;height:100dvh;aspect-ratio:auto;background:#e8f4f3;display:flex;flex-direction:column;
+    justify-content:center;gap:10px;padding:0 9px}
+  #hud,#controls,#readout{position:relative;inset:auto;transform:none}
+  #hud{order:0;align-items:center;flex:none;gap:5px}
+  #progress{padding:8px}
+  #instructions{max-width:none;flex:1;min-width:0;gap:7px;padding:5px}
+  #task,#msg{font-size:clamp(15px,4vw,20px)}
+  #flight-scene{position:relative;inset:auto;order:1;width:100%;aspect-ratio:16/9;flex:none;border-radius:15px;background:#8fd0f0}
+  #readout{order:2;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;
+    min-height:66px;border-radius:15px;background:#fffaf0;color:#35291f}
+  #readout[hidden]{display:flex;visibility:hidden}
+  #sentence{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-weight:800;font-size:clamp(20px,6vw,32px);line-height:1.23}
+  #controls{order:3;align-items:flex-end;gap:7px}
+  #acts{gap:5px}
+  #pad{gap:3px}
+  .world-view #view-controls{flex-wrap:wrap}
+  #game.opening #readout{display:none}
+}
 /* The title shares the opening flight's scene. */
 #flight-title{position:absolute;inset:12% 6% auto;margin:0;text-align:center;font-size:4.1cqw;line-height:1.16;
   pointer-events:none;opacity:0;transform:translateY(2.4cqh) scale(.97);
@@ -61,10 +92,8 @@ body{display:grid;place-items:center;font-family:"Baloo 2","Noto Sans Devanagari
 #flight-title img{display:block;width:min(32cqw,100%);height:auto;margin:auto;filter:drop-shadow(0 .6cqw .8cqw #1f4f7838)}
 .title-visible #flight-title{opacity:1;transform:none}
 .title-exit #flight-title{opacity:0;transform:translateY(-4cqh) scale(1.025)}
-.opening .ctl{visibility:hidden;opacity:0}
-.ctl{transition:opacity .35s ease}
 @media(prefers-reduced-motion:reduce){
-  #flight-title,.ctl{transition:none}
+  #flight-title{transition:none}
   #flight-title,.title-exit #flight-title{transform:none}
 }
 .card{position:relative;width:62cqw;padding:3cqw 4cqw 3.4cqw 4cqw;border-radius:3cqw;background:#FFFDF6;text-align:center;
@@ -79,32 +108,42 @@ body{display:grid;place-items:center;font-family:"Baloo 2","Noto Sans Devanagari
 </head>
 <body>
 <div id="game" class="opening" tabindex="-1">
-  <canvas id="flight-world" aria-hidden="true"></canvas>
-  <canvas id="cv" aria-label="Swiftee की उड़ान का दृश्य"></canvas>
-  <div id="feedback" hidden>
-    <button id="spk" type="button" aria-label="फिर से सुनिए"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/><path d="M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
-    <div id="msg" role="status"></div>
+  <header id="hud">
+    <div id="instructions">
+      <button id="spk" type="button" aria-label="निर्देश फिर से सुनिए"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12-.5v7a4 4 0 0 0 0-7zm0-4v2a6 6 0 0 1 0 11v2a8 8 0 0 0 0-15z"/></svg></button>
+      <div><div id="task"></div><div id="msg" role="status"></div></div>
+    </div>
+    <span id="progress" role="status"></span>
+  </header>
+  <div id="flight-scene">
+    <canvas id="flight-world" aria-hidden="true"></canvas>
+    <canvas id="cv" aria-label="Swiftee की उड़ान का दृश्य"></canvas>
+    <div id="end"><div class="card"><h1 id="endTxt"></h1></div></div>
+    <h1 id="flight-title"></h1>
   </div>
-  <span id="progress" role="status"></span>
-  <div class="ctl" id="pad">
-    <button class="btn" id="up" type="button" aria-label="ऊपर">▲</button>
-    <button class="btn" id="left" type="button" aria-label="बाएँ">◀</button>
-    <button class="btn" id="down" type="button" aria-label="नीचे">▼</button>
-    <button class="btn" id="right" type="button" aria-label="दाएँ">▶</button>
+  <div id="readout" hidden>
+    <span id="sentence"></span>
+    <button id="read-sentence" type="button" aria-label="वाक्य सुनिए"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12-.5v7a4 4 0 0 0 0-7zm0-4v2a6 6 0 0 1 0 11v2a8 8 0 0 0 0-15z"/></svg></button>
   </div>
-  <div class="ctl" id="view-controls">
-    <button class="btn" id="rise" type="button" aria-label="ऊँचाई बढ़ाइए">↑</button>
-    <button class="btn" id="sink" type="button" aria-label="ऊँचाई घटाइए">↓</button>
-    <button class="btn" id="orbit-left" type="button" aria-label="कैमरा बाएँ घुमाइए">↶</button>
-    <button class="btn" id="orbit-right" type="button" aria-label="कैमरा दाएँ घुमाइए">↷</button>
+  <div id="controls">
+    <div id="pad" role="group" aria-label="हेलिकॉप्टर की दिशा">
+      <button class="btn" id="up" type="button" aria-label="ऊपर">▲</button>
+      <button class="btn" id="left" type="button" aria-label="बाएँ">◀</button>
+      <button class="btn" id="down" type="button" aria-label="नीचे">▼</button>
+      <button class="btn" id="right" type="button" aria-label="दाएँ">▶</button>
+    </div>
+    <div id="view-controls">
+      <button class="btn" id="rise" type="button" aria-label="ऊँचाई बढ़ाइए">↑</button>
+      <button class="btn" id="sink" type="button" aria-label="ऊँचाई घटाइए">↓</button>
+      <button class="btn" id="orbit-left" type="button" aria-label="कैमरा बाएँ घुमाइए">↶</button>
+      <button class="btn" id="orbit-right" type="button" aria-label="कैमरा दाएँ घुमाइए">↷</button>
+    </div>
+    <div id="acts">
+      <div id="pick" role="group" aria-label="सही चिह्न चुनिए" hidden></div>
+      <button class="btn big" id="lift" type="button" hidden>उठाइए ⬆</button>
+      <button class="btn big" id="drop" type="button">गिराइए ⬇</button>
+    </div>
   </div>
-  <div id="pick"></div>
-  <div class="ctl" id="acts">
-    <button class="btn big" id="lift" type="button" hidden>उठाइए ⬆</button>
-    <button class="btn big" id="drop" type="button">गिराइए ⬇</button>
-  </div>
-  <div id="end"><div class="card"><h1 id="endTxt"></h1></div></div>
-  <h1 id="flight-title"></h1>
 </div>
 <script>
 const FlightWorld = (() => {
@@ -508,7 +547,7 @@ const FlightWorld = (() => {
    Hints for every mark: 1 shake + «फिर से कोशिश कीजिए।» · 2 the clue for the mark · 3 the right board (village) or the right
    mark's button (city) glows, the others lock; no praise after a Hint-3 finish. No score, no timer.
    The lesson unlocks आगे on the swiftee:game_done message. */
-const LINES = {"title": "Swiftee की उड़ान", "intro": "तीर वाले बटन से हेलिकॉप्टर पूरे गाँव में घुमाइए।|सही वाक्य के ऊपर पहुँचकर, गिराइए बटन दबाइए।", "hover": "किसी वाक्य के ऊपर थोड़ी देर रुकिए, तो वह वाक्य सुनाई देगा।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "try": "फिर से कोशिश कीजिए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और उठाइए दबाकर ग़लत चिह्न उठाइए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full5": "बच्चे मैदान में खेल रहे हैं।", "read5": "बच्चे मैदान में खेल रहे हैं", "full6": "मैदान में गेंद, बल्ला और रस्सी है।", "read6": "मैदान में गेंद बल्ला और रस्सी है", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं", "full10": "क्या यह रेलगाड़ी दिल्ली जाती है?", "read10": "क्या यह रेलगाड़ी दिल्ली जाती है"};
+const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "बाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "guide_drop": "गाय खेत में घास खाती है। अब गिराइए दबाइए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और उठाइए दबाकर ग़लत चिह्न उठाइए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full5": "बच्चे मैदान में खेल रहे हैं।", "read5": "बच्चे मैदान में खेल रहे हैं", "full6": "मैदान में गेंद, बल्ला और रस्सी है।", "read6": "मैदान में गेंद बल्ला और रस्सी है", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं", "full10": "क्या यह रेलगाड़ी दिल्ली जाती है?", "read10": "क्या यह रेलगाड़ी दिल्ली जाती है"};
 const VILLAGE = [{"n": 1, "gapAt": 5, "want": "।", "x": 640, "y": 500, "words": ["गाय", "खेत", "में", "घास", "खाती", "है"]}, {"n": 2, "gapAt": 3, "want": "?", "x": 1150, "y": 540, "words": ["आपका", "घर", "कहाँ", "है"]}, {"n": 3, "gapAt": 5, "want": "?", "x": 1640, "y": 500, "words": ["नाव", "में", "कितने", "लोग", "बैठे", "हैं"]}, {"n": 4, "gapAt": 2, "want": ",", "x": 2180, "y": 540, "words": ["पानी", "में", "बतख", "मछली", "और", "मेंढक", "हैं।"]}, {"n": 5, "gapAt": 5, "want": "।", "x": 2720, "y": 500, "words": ["बच्चे", "मैदान", "में", "खेल", "रहे", "हैं"]}, {"n": 6, "gapAt": 2, "want": ",", "x": 3260, "y": 540, "words": ["मैदान", "में", "गेंद", "बल्ला", "और", "रस्सी", "है।"]}];
 const CITY = [{"n": 7, "gapAt": 3, "want": "?", "x": 640, "y": 500, "words": ["बस", "अड्डा", "कहाँ", "है"], "shown": "।"}, {"n": 8, "gapAt": 5, "want": "।", "x": 1260, "y": 540, "words": ["शहर", "में", "बहुत", "ऊँची", "इमारतें", "हैं"], "shown": "?"}, {"n": 9, "gapAt": 2, "want": ",", "x": 1900, "y": 500, "words": ["दुकान", "में", "कपड़े", "जूते", "और", "खिलौने", "हैं।"], "shown": "।"}, {"n": 10, "gapAt": 5, "want": "?", "x": 2520, "y": 540, "words": ["क्या", "यह", "रेलगाड़ी", "दिल्ली", "जाती", "है"], "shown": "।"}];
 const NAME = { "।": "purn", "?": "prashn", ",": "alp" };
@@ -526,27 +565,35 @@ function voNext(){
   if(voCur || !voQ.length) return;
   const it = voQ.shift(), a = new Audio('assets/Audio/vo_gm_' + it.key + '.ogg');
   voCur = a; $('spk').classList.add('playing');
-  const done = (played = false) => { if(voCur !== a) return; voCur = null; $('spk').classList.remove('playing'); if(it.cb) it.cb(played); voNext(); };
+  setAmbience();
+  const done = (played = false) => {
+    if(voCur !== a) return;
+    voCur = null;
+    $('spk').classList.remove('playing');
+    if(it.cb) it.cb(played);
+    voNext();
+    setAmbience();
+  };
   a.onended = () => done(true); a.onerror = () => done(); a.play().catch(() => done());
   setTimeout(done, 15000);
 }
-function voStop(){ voQ.length = 0; if(voCur){ voCur.onended = voCur.onerror = null; voCur.pause(); voCur = null; } $('spk').classList.remove('playing'); }
+function voStop(){ voQ.length = 0; if(voCur){ voCur.onended = voCur.onerror = null; voCur.pause(); voCur = null; } $('spk').classList.remove('playing'); setAmbience(); }
 function say(key, cb, queue){ if(!queue) voStop(); voQ.push({ key, cb }); voNext(); }
 const speaking = () => !!voCur || voQ.length > 0;
 /* Spoken instructions retain their full wording. Show a brief cue during play. */
 const SHORT_CUES = {
-  hover:"वाक्य सुनने के लिए उसके ऊपर रुकिए।",
-  rope_purn:"सही वाक्य ढूँढिए।", rope_prashn:"सही वाक्य ढूँढिए।", rope_alp:"सही वाक्य ढूँढिए।",
+  guide_fly:"बाएँ तीर दबाइए।", guide_drop:"गिराइए दबाइए।",
+  rope_purn:"", rope_prashn:"", rope_alp:"",
   miss:"खाली जगह वाले वाक्य के ऊपर जाइए।", no_wrong:"ग़लत चिह्न वाले वाक्य के ऊपर जाइए।",
   city_intro:"ग़लत चिह्न उठाइए।", picked:"सही चिह्न चुनिए।",
-  ok:"शाबाश!", finish:""
+  finish:""
 };
 let feedbackTimer;
 function showFeedback(text){
   clearTimeout(feedbackTimer);
-  $('msg').textContent = text;
-  $('feedback').hidden = !text;
-  if(text) feedbackTimer = setTimeout(()=>{ $('feedback').hidden = true; },Math.max(3200,text.length*87));
+  const message = $('msg');
+  message.textContent = text === $('task').textContent ? '' : text;
+  if(text) feedbackTimer = setTimeout(()=>{ message.textContent = ''; },Math.max(3200,text.length*87));
 }
 function tell(key, cb, queue){
   lastKey = key;
@@ -570,19 +617,39 @@ function sfx(n, vol = .6){
   const c = acx(), b = SB[n]; if(!c || !b) return;
   const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start();
 }
+function ringSchoolBell(){
+  const context = acx();
+  if(!context) return;
+  for(const [pitch,delay] of [[880,0],[660,.14]]){
+    const tone = context.createOscillator(), volume = context.createGain();
+    const start = context.currentTime + delay;
+    tone.type = 'sine';
+    tone.frequency.value = pitch;
+    volume.gain.setValueAtTime(.09,start);
+    volume.gain.exponentialRampToValueAtTime(.001,start+.43);
+    tone.connect(volume);
+    volume.connect(context.destination);
+    tone.start(start);
+    tone.stop(start+.44);
+  }
+}
 /* the rotor: soft filtered noise beating at the blade rate (no sample needed) */
 let rotor = null;
 let music = null;
+function setAmbience(){
+  if(music) music.volume = voCur ? .07 : .22;
+  if(rotor?.a) rotor.a.volume = voCur ? .09 : .25;
+}
 function musicOn(on){
   if(!AUDIO_FILES.includes('bgm_chinh_udaan')) return;
-  if(on && !music){ const track = new Audio('assets/Audio/bgm_chinh_udaan.ogg'); music = track; track.loop = true; track.volume = .22;
+  if(on && !music){ const track = new Audio('assets/Audio/bgm_chinh_udaan.ogg'); music = track; track.loop = true; setAmbience();
     track.play().catch(() => { if(music === track) music = null; }); }
   else if(!on && music){ music.pause(); music = null; }
 }
 function rotorOn(on){
   const c = acx(); if(!c) return;
   if(AUDIO_FILES.includes('sfx_gm_rotor')){                 // a recorded rotor loop replaces the made-up one
-    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; a.volume = .25; a.play().catch(() => {}); rotor = { a }; }
+    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; rotor = { a }; setAmbience(); a.play().catch(() => {}); }
     else if(!on && rotor && rotor.a){ rotor.a.pause(); rotor = null; }
     return;
   }
@@ -609,11 +676,23 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
-ART_FILES.forEach(n => { const im = new Image(); im.src = 'assets/Art/' + n + '.webp'; ART[n] = im; });
-function art(n){ const im = ART[n]; return im && im.complete && im.naturalWidth ? im : null; }
+const artNames = new Set(ART_FILES);
+function loadArt(name){
+  if(!ART[name] && artNames.has(name)){
+    const image = new Image();
+    image.src = 'assets/Art/' + name + '.webp';
+    ART[name] = image;
+  }
+  return ART[name];
+}
+ART_FILES.filter(name=>!name.startsWith('stop_')).forEach(loadArt);
+function art(name){
+  const image = loadArt(name);
+  return image?.complete && image.naturalWidth ? image : null;
+}
 /* a sprite standing on (cx, baseY), h tall, keeping its own shape */
 function put(n, cx, baseY, h, flip){
   const im = art(n); if(!im) return false;
@@ -639,6 +718,17 @@ const MAPS = {
   village: { W: 3600, background: 'countryside_route', ground: 640, pad: INTRO_PAD.x, boards: makeBoards(VILLAGE, false) },
   city: { W: 3100, background: 'arcade_city', ground: 650, pad: 150, boards: makeBoards(CITY, true) },
 };
+const SIDE_ROUTES = {
+  village: { width: 4150, boardX: [630, 1150, 1590, 2890, 3300, 3860] },
+  city: { width: 3500, boardX: [610, 1270, 1960, 2730] },
+};
+function useSideRoutes(){
+  for(const [place, route] of Object.entries(MAPS)){
+    const side = SIDE_ROUTES[place];
+    route.W = side.width;
+    route.boards.forEach((board,i)=>{ board.x = side.boardX[i]; });
+  }
+}
 let map = MAPS.village;
 let worldView = null;
 try {
@@ -649,13 +739,20 @@ try {
 } catch (error) {
   console.warn('Perspective view could not start.', error);
 }
+if(!worldView) useSideRoutes();
 $('game').classList.toggle('world-view', !!worldView);
 if (worldView) {
   $('up').setAttribute('aria-label','आगे उड़ाइए');
   $('down').setAttribute('aria-label','पीछे उड़ाइए');
 }
 $('flight-world').addEventListener('webglcontextlost', () => {
+  if(!worldView) return;
+  const current = map.boards.reduce((a,b)=>Math.abs(a.x-heli.x)<Math.abs(b.x-heli.x)?a:b);
+  const offset = heli.x-current.x;
   worldView = null;
+  useSideRoutes();
+  heli.x = current.x + offset;
+  camX = clamp(heli.x-VW/2,0,map.W-VW);
   $('game').classList.remove('world-view');
   $('up').setAttribute('aria-label','ऊपर');
   $('down').setAttribute('aria-label','नीचे');
@@ -693,40 +790,54 @@ const pilotSeated = () => !awaitingPilot() || boardingTime >= WALK_TIME + CLIMB_
 const boardEntrance = () => awaitingPilot() ? 0 : mode === 'takeoff' ? ease(clamp((liftOff-.42)/.58,0,1)) : 1;
 const helicopterScale = () => awaitingPilot() ? INTRO_HELI_SCALE : mode === 'takeoff' ? lerp(INTRO_HELI_SCALE,1,ease(liftOff)) : 1;
 let part = 'village';
-let rope = null;               // the mark on the rope (village: from the queue; city: chosen)
-let queue = [];                // village marks still to come
-let misses = 0;                // hint ladder for the current mark (village) or the open board (city)
-let glowBoard = null, busy = false, fall = null, toss = null, hoverB = null, hoverT = 0, done = 0;
+let rope = null;
+let misses = 0;
+let busy = false, fall = null, toss = null, hoverB = null, hoverT = 0;
+let reaction = null, firstBoardRead = false, hintedBoard = null;
 let camX = 0, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
-const TOTAL = VILLAGE.length + CITY.length;
 function progress(){
-  $('progress').textContent = done + ' / ' + TOTAL;
-  $('progress').setAttribute('aria-label', TOTAL + ' में से ' + done + ' वाक्य पूरे');
+  const count = map.boards.filter(board=>board.filled).length;
+  const place = part === 'village' ? 'गाँव' : 'शहर';
+  $('progress').textContent = place + ' ' + count + '/' + map.boards.length;
+  $('progress').setAttribute('aria-label', place + ': ' + map.boards.length + ' में से ' + count + ' वाक्य पूरे');
 }
-
-/* the village marks come in an order that never asks for a mark no open sentence needs */
-function makeQueue(){
-  const w = VILLAGE.map(s => s.want);
-  for(let i = w.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; }
-  for(let i = 1; i < w.length; i++) if(w[i] === w[i - 1]){ const k = w.findIndex((m, j) => j > i && m !== w[i]); if(k > 0) [w[i], w[k]] = [w[k], w[i]]; }
-  return w;
-}
+const firstDelivery = ()=>part === 'village' && !map.boards[0].filled ? map.boards[0] : null;
 
 /* ---------- which board is under the rope ---------- */
 function ropeX(){ return heli.x + heli.swing * 26; }
+function activeBoards(){
+  const index = map.boards.findIndex(board=>!board.filled);
+  if(index < 0) return [];
+  if(firstDelivery()) return [map.boards[0]];
+  return map.boards.slice(index, index + 2 - index % 2).filter(board=>!board.filled);
+}
+const repairBoard = () => part === 'city' ? activeBoards().find(board=>board.removed) : null;
 function boardUnder(){
   const rx = ropeX();
-  let best = null;
-  map.boards.forEach(b => { if(rx > b.x - b.w / 2 && rx < b.x + b.w / 2 && (!worldView || Math.abs(heli.z - b.z) < 5.2)){ if(!best || Math.abs(b.x - rx) < Math.abs(best.x - rx)) best = b; } });
-  return best;
+  let nearest = null;
+  for(const board of activeBoards()){
+    if(Math.abs(rx-board.x) > board.w/2 + (worldView ? 0 : 24)) continue;
+    if(worldView && Math.abs(heli.z-board.z) >= 5.2) continue;
+    if(!nearest || Math.abs(rx-board.x) < Math.abs(rx-nearest.x)) nearest = board;
+  }
+  return nearest;
 }
-const needsRope = b => b && !b.filled && b.open && rope && b.want === rope;
-const isOpenGap = b => b && !b.filled && b.open;
+function routeGoal(isVisible){
+  const locked = hintedBoard || repairBoard();
+  if(locked) return locked;
+  const boards = activeBoards();
+  return boards.find(isVisible) || boards.reduce((near, board)=>
+    !near || Math.abs(board.x-heli.x)<Math.abs(near.x-heli.x) ? board : near, null);
+}
+const canDrop = board => board && !board.filled && board.open && (!hintedBoard || board === hintedBoard);
+const canLift = board => part === 'city' && board && !board.removed && !repairBoard();
+const canChoose = board => part === 'city' && canDrop(board);
+const gapCenter = b=>b.x - b.w / 2 + b.gapX + PADX + GAPW/2;
 
 /* ---------- controls ---------- */
 const hold = (id, k) => {
   const el = $(id);
-  const on = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); acx(); keys[k] = true; el.classList.add('down'); };
+  const on = e => { if(el.disabled) return; e.preventDefault(); el.setPointerCapture(e.pointerId); acx(); keys[k] = true; el.classList.add('down'); };
   const off = () => { keys[k] = false; el.classList.remove('down'); };
   el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
 };
@@ -752,39 +863,106 @@ addEventListener('blur', clearFlightKeys);
 addEventListener('keydown', e => {
   if(e.ctrlKey || e.altKey || e.metaKey) return;
   const key = flightKey(e);
-  if(key){ e.preventDefault(); keys[key] = true; $(key).classList.add('down'); }
-  else if(e.key === ' '){ e.preventDefault(); if(!e.repeat) doDrop(); }
+  if(key){
+    if($(key).disabled) return;
+    e.preventDefault(); keys[key] = true; $(key).classList.add('down');
+    return;
+  }
+  if(e.target instanceof HTMLButtonElement && (e.key === ' ' || e.key === 'Enter')) return;
+  if(e.key === ' ' || e.key === 'Shift'){ e.preventDefault(); if(!e.repeat) doDrop(); }   // Shift also drops (asked 2026-12-10 «shift dabane pe gir jaye chihn»)
   else if(e.key === 'Enter' && part === 'city'){ e.preventDefault(); if(!e.repeat) doLift(); }
 });
 addEventListener('keyup', e => { const key=flightKey(e); if(key){ keys[key]=false; $(key).classList.remove('down'); } });
 $('drop').onclick = () => doDrop();
 $('lift').onclick = () => doLift();
+let readBoard = null, interfaceState = '';
 function setButtons(){
-  const play = mode === 'play' && !busy;
-  Object.keys(keys).forEach(id => $(id).disabled = mode !== 'play');
-  const gapOpen = part === 'city' && map.boards.some(b => b.removed && !b.filled);
-  $('drop').disabled = !play || !rope;
-  $('lift').disabled = !play || part !== 'city' || gapOpen;
-  $('drop').hidden = $('drop').disabled;
-  $('lift').hidden = $('lift').disabled;
-  $('pick').classList.toggle('show', gapOpen && mode === 'play' && !busy);
+  const board = boardUnder(), goal = routeGoal(fitsSideView), repair = repairBoard();
+  const first = firstDelivery(), guided = !!first && !worldView;
+  const playing = mode === 'play', ready = playing && !busy && !fall && !hookAnim;
+  const direction = ready && !worldView && goal && (guided || !fitsSideView(goal)) && board !== goal ? (heli.x < goal.x ? 'right' : 'left') : null;
+  const choosing = !!canChoose(board);
+  const nextRead = fall?.b || hookAnim?.b || (busy && reaction && map.boards.find(b=>b.n===reaction.board)) ||
+    board || (goal && fitsSideView(goal) ? goal : null);
+  const signature = [mode,ready,busy,part,choosing,rope,repair?.n,hintedBoard?.n,board?.n,nextRead?.n,nextRead?.filled,nextRead?.removed,
+                     guided,direction,!!worldView].join('|');
+  if(signature === interfaceState) return;
+  interfaceState = signature;
+  readBoard = nextRead;
+  const game = $('game');
+  game.classList.toggle('guided',guided);
+  game.classList.toggle('playing-game',playing || mode === 'travel' || mode === 'finish');
+  Object.keys(keys).forEach(id => {
+    const disabled = !ready || (guided && (id === 'up' || id === 'down'));
+    $(id).disabled = disabled;
+    $(id).classList.toggle('route-next',id === direction);
+    if(disabled) { keys[id]=false; $(id).classList.remove('down'); }
+  });
+
+  $('pick').hidden = !playing || !choosing;
+  $('pick').querySelectorAll('button').forEach(option=>{ option.disabled = !ready || option.classList.contains('locked'); });
+  $('drop').disabled = !ready || !rope || !canDrop(board);
+  $('lift').disabled = !ready || !canLift(board);
+  $('drop').hidden = part === 'city' && !repair;
+  $('lift').hidden = part !== 'city' || !!repair;
+  $('readout').hidden = !playing || !readBoard;
+  $('read-sentence').hidden = !readBoard;
+  $('read-sentence').disabled = !ready;
+  if(readBoard){
+    const mark = readBoard.filled ? readBoard.want : readBoard.city && !readBoard.removed ? readBoard.shown : '＿';
+    $('sentence').textContent = readBoard.words.map((word,i)=>i===readBoard.gapAt ? word+mark : word).join(' ');
+  }
+  let cue = '';
+  if(mode === 'travel') cue = 'अब शहर की ओर चलिए।';
+  if(playing){
+    if(busy) cue = 'ज़रा रुकिए।';
+    else if(guided && direction) cue = direction === 'left' ? 'बाएँ तीर दबाइए।' : 'दाएँ तीर दबाइए।';
+    else if(part === 'village' && !guided) cue = 'सही जगह चिह्न गिराइए।';
+    else if(!board || (repair && board!==repair)) cue = 'वाक्य तक उड़िए।';
+    else if(canLift(board)) cue = 'उठाइए दबाइए।';
+    else if(!rope) cue = 'सही चिह्न चुनिए।';
+    else cue = 'गिराइए दबाइए।';
+  }
+  $('task').textContent = cue;
+  if($('msg').textContent === cue) $('msg').textContent = '';
 }
-/* the city's mark chooser */
-['।', '?', ','].forEach(m => {
-  const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = m; b.dataset.m = m;
-  b.onclick = () => { if(busy || mode !== 'play') return; acx(); sfx('tap', .5); rope = m; heli.swingV += .8;
-    [...$('pick').children].forEach(x => x.classList.toggle('sel', x === b)); setButtons(); };
-  $('pick').appendChild(b);
-});
-function pickGlow(m){ [...$('pick').children].forEach(x => { x.classList.toggle('glow', x.dataset.m === m); x.classList.toggle('locked', !!m && x.dataset.m !== m); }); }
+$('read-sentence').onclick = ()=>{
+  if(readBoard && !busy && !speaking()) say((readBoard.filled ? 'full' : 'read') + readBoard.n);
+};
+const markNames = {'।':'पूर्ण विराम','?':'प्रश्नवाचक चिह्न',',':'अल्प विराम'};
+for(const [mark,name] of Object.entries(markNames)){
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.type = 'button';
+  button.textContent = mark;
+  button.dataset.m = mark;
+  button.setAttribute('aria-label',name);
+  button.setAttribute('aria-pressed','false');
+  button.onclick = ()=>{
+    if(busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
+    acx(); sfx('tap', .5); rope = mark; heli.swingV += .8;
+    for(const item of $('pick').children){
+      item.classList.toggle('sel',item===button);
+      item.setAttribute('aria-pressed',String(item===button));
+    }
+    setButtons();
+  };
+  $('pick').appendChild(button);
+}
+function pickGlow(mark){
+  for(const option of $('pick').children){
+    option.classList.toggle('glow',option.dataset.m===mark);
+    option.classList.toggle('locked',!!mark && option.dataset.m!==mark);
+  }
+  interfaceState = '';
+}
 
 /* ---------- drop ---------- */
 function doDrop(){
   acx();
   if(mode !== 'play' || busy || !rope || fall) return;
   const b = boardUnder();
-  if(!isOpenGap(b) || (glowBoard && b !== glowBoard && part === 'village')){
-    if(b && glowBoard && b !== glowBoard && isOpenGap(b)){ b.shake = 1; sfx('wrong', .35); return; }   // Hint 3: only the lit board is live
+  if(!canDrop(b)){
     /* no empty gap here: the mark swings back, not a try */
     sfx('whoosh', .4); heli.swingV += 1.4;
     tell('miss');
@@ -798,41 +976,39 @@ function doDrop(){
 function landed(f){
   const b = f.b;
   if(f.right){
-    b.filled = true; b.flash = 1; done++; progress(); sfx('correct', .6); heli.cheer = 1.6;
-    const silent = misses >= 3;
-    misses = 0; glowBoard = null; pickGlow(null);
-    rope = null; [...$('pick').children].forEach(x => x.classList.remove('sel'));
-    say('full' + b.n, () => {
-      const next = () => { busy = false; nextMark(); };
-      if(silent) setTimeout(next, 400); else tell('ok', next);
-    });
+    b.filled = true; b.flash = 1; reaction = {board:b.n, time:0};
+    progress(); sfx('correct', .6); heli.cheer = 1.6;
+    if(b.n === 5 || b.n === 6) ringSchoolBell();
+    misses = 0; hintedBoard = null; pickGlow(null);
+    rope = null;
+    for(const option of $('pick').children){
+      option.classList.remove('sel');
+      option.setAttribute('aria-pressed','false');
+    }
+    showFeedback('शाबाश!');
+    say('full' + b.n);
+    if(!activeBoards().length) say('ok',null,true);
+    setTimeout(() => { busy = false; nextMark(); }, 720);
   } else {
     /* the mark bounces back up to the rope, the board shakes */
     b.shake = 1; sfx('wrong', .5);
     misses++;
-    const want = part === 'city' ? b.want : f.m;
+    const correctBoard = part === 'village' ? activeBoards().find(board=>board.want===f.m) : b;
+    const want = correctBoard.want;
     const after = () => { busy = false; setButtons(); };
-    if(misses === 1) tell('try', after);
-    else if(misses === 2) tell('clue_' + NAME[want], after);
-    else {
-      if(part === 'village'){ glowBoard = nearestFor(f.m); tell('hint3', after); }
-      else { pickGlow(b.want); tell('hint3_city', after); }
-    }
+    if(misses <= 2) tell('clue_' + NAME[want], after);
+    else if(part === 'village'){ hintedBoard = correctBoard; tell('hint3', after); }
+    else { pickGlow(want); tell('hint3_city', after); }
   }
-}
-function nearestFor(m){
-  let best = null;
-  map.boards.forEach(b => { if(!b.filled && b.want === m && (!best || Math.abs(b.x - heli.x) < Math.abs(best.x - heli.x))) best = b; });
-  return best;
 }
 
 /* ---------- city: pull the wrong mark out ---------- */
 function doLift(){
   acx();
   if(mode !== 'play' || busy || part !== 'city') return;
-  if(map.boards.some(b => b.removed && !b.filled)) return;
+  if(fall || hookAnim) return;
   const b = boardUnder();
-  if(!b || b.filled || b.removed){ sfx('whoosh', .4); tell('no_wrong'); return; }
+  if(!canLift(b)){ sfx('whoosh', .4); tell('no_wrong'); return; }
   busy = true; setButtons(); sfx('pick', .55);
   hookAnim = { b, t: 0 };
 }
@@ -845,34 +1021,37 @@ function lifted(b){
 
 /* ---------- the flow ---------- */
 function nextMark(){
-  if(part === 'village'){
-    if(!queue.length){ villageDone(); return; }
-    rope = queue.shift(); heli.swingV += 1;
-    tell('rope_' + NAME[rope], () => setButtons());
-    setButtons();
-  } else {
-    setButtons();
-    if(map.boards.every(b => b.filled)) finish();
-    else {
-      lastKey = 'city_intro';
-      showFeedback('अगले वाक्य का ग़लत चिह्न उठाइए।');
-    }
+  const boards = activeBoards();
+  if(!boards.length){
+    if(part === 'village') villageDone();
+    else finish();
+    return;
   }
+  const first = firstDelivery();
+  if(part === 'village'){
+    rope = boards[0].want;
+    heli.swingV += 1;
+    if(first && !worldView) tell('guide_fly');
+    else tell('rope_' + NAME[rope], null, true);
+  } else tell('fly_next', null, true);
+  setButtons();
 }
 function villageDone(){
   mode = 'travel'; setButtons(); clearFlightKeys();
   tell('village_done', () => {
     fadeDir = 1; onFade = () => {
-      part = 'city'; map = MAPS.city; heli.x = 140; heli.y = 260; heli.z = 0; heli.vx = 260; heli.vz = 0; camX = 0; orbit.eye = orbit.look = null; rope = null; glowBoard = null;
+      part = 'city'; map = MAPS.city; heli.x = 140; heli.y = 260; heli.z = 0; heli.vx = 260; heli.vz = 0; camX = 0; orbit.eye = orbit.look = null; rope = null; reaction = null; progress();
       fadeDir = -1; onFade = () => { mode = 'play'; setButtons(); tell('city_intro'); };
     };
-  });
+  }, true);
 }
 function finish(){
   mode = 'finish'; setButtons(); clearFlightKeys();
   sfx('win', .6);
-  heli.target = { x: map.pad, y: map.ground - 80 };
+  if(!worldView) map.pad = clamp(heli.x+310,150,map.W-200);
+  heli.target = { x: map.pad, y: cityPadY()-82 };
 }
+function cityPadY(){ return worldView ? map.ground+8 : 835; }
 function landedHome(){
   rotorOn(false); musicOn(false);
   $('endTxt').textContent = (LINES.finish || '').split('|')[0];
@@ -915,12 +1094,16 @@ addEventListener('keydown', startSounds);
 function update(dt){
   time += dt;
   if (mode !== 'play' || !boardUnder()) sceneTime += dt * .55;
+  if(reaction){
+    reaction.time += dt;
+    if(reaction.time >= 2.6) reaction = null;
+  }
   heli.rotor += dt * (heli.landed ? (awaitingPilot() ? 0 : 6) : 38);
   if(mode === 'boarding'){
     boardingTime += reducedMotion ? WALK_TIME + CLIMB_TIME + CLOSE_TIME : dt;
     if(boardingTime >= WALK_TIME + CLIMB_TIME + CLOSE_TIME){
       $('game').classList.add('title-exit');
-      mode = 'takeoff'; heli.landed = false; queue = makeQueue();
+      mode = 'takeoff'; heli.landed = false;
       musicOn(true);
       if(navigator.userActivation?.hasBeenActive) rotorOn(true);
     }
@@ -932,14 +1115,15 @@ function update(dt){
       $('game').classList.remove('opening','title-visible','title-exit');
       if(document.activeElement === document.body) $('game').focus({preventScroll:true});
       setButtons();
-      tell('hover', () => nextMark());
+      nextMark();
     }
   } else if(mode === 'play' || mode === 'travel'){
     /* firm brakes: a child lets go over the sentence and the helicopter stops there (~120 px of glide) */
     const forward = keys.up - keys.down, sideways = keys.right - keys.left;
     const sin = Math.sin(orbit.yaw), cos = Math.cos(orbit.yaw);
     const diag = Math.max(1, Math.hypot(forward,sideways));
-    const ax = (worldView ? (sideways*cos-forward*sin)/diag : sideways)*2000;
+    const acceleration = worldView || firstDelivery() ? 2000 : 2550;
+    const ax = (worldView ? (sideways*cos-forward*sin)/diag : sideways)*acceleration;
     const ay = (worldView ? keys.sink-keys.rise : -forward)*1500;
     if (worldView) {
       orbit.yaw += (keys['orbit-right']-keys['orbit-left'])*dt*1.45;
@@ -947,9 +1131,17 @@ function update(dt){
     }
     heli.vx += ax * dt; heli.vy += ay * dt;
     heli.vx *= Math.pow(.02, dt); heli.vy *= Math.pow(.02, dt);
-    heli.vx = clamp(heli.vx, -560, 560); heli.vy = clamp(heli.vy, -380, 380);
+    const speed = worldView || firstDelivery() ? 560 : 640;
+    heli.vx = clamp(heli.vx, -speed, speed); heli.vy = clamp(heli.vy, -380, 380);
     if(mode === 'travel'){ heli.vx = lerp(heli.vx, 520, dt * 2); heli.vy = lerp(heli.vy, (220 - heli.y) * 2, dt * 2); }
     heli.y += heli.vy * dt;
+    const hover = mode === 'play' && !worldView && !sideways && !forward && boardUnder();
+    if(hover && (canDrop(hover) || canLift(hover))){
+      heli.vx *= Math.pow(.004,dt);
+      const offset = gapCenter(hover) - heli.x;
+      heli.x += clamp(offset,-80,80)*Math.min(dt*3.4,1);
+      heli.swingV *= Math.pow(.01,dt);
+    }
     const nextX=heli.x+heli.vx*dt;
     const nextZ=clamp(heli.z+heli.vz*dt,-29,29);
     if (!worldView || !solidAt(nextX,heli.z)) heli.x=nextX;
@@ -977,7 +1169,9 @@ function update(dt){
   heli.swing = clamp(heli.swing, -1.1, 1.1);
   if(!awaitingPilot()){
     const cameraFollow = mode === 'takeoff' ? ease(liftOff) : 1;
-    camX = lerp(camX, clamp(heli.x - VW / 2, 0, Math.max(0, map.W - VW)) * cameraFollow, dt * 5);
+    const lookAhead = clamp(heli.vx * .29,-120,120);
+    const aim = clamp(heli.x + lookAhead - VW / 2, 0, map.W - VW);
+    camX = lerp(camX, aim * cameraFollow, dt * 5);
   }
 
   /* the mark falls into the gap */
@@ -996,9 +1190,20 @@ function update(dt){
   if(mode === 'play' && !busy){
     const b = boardUnder();
     if(b !== hoverB){ hoverB = b; hoverT = 0; }
-    else if(b && !speaking()){ hoverT += dt; if(hoverT >= 2){ hoverT = -999; say((b.filled ? 'full' : 'read') + b.n); } }
+    else if(b && !speaking() && Math.abs(heli.vx) < 90){
+      hoverT += dt;
+      if(firstDelivery() && !worldView && rope && !firstBoardRead && hoverT >= .28){
+        firstBoardRead = true;
+        hoverT = -999;
+        tell('guide_drop');
+      } else if(hoverT >= 1.4){
+        hoverT = -999;
+        say((b.filled ? 'full' : 'read') + b.n);
+      }
+    }
   }
   if(fadeDir){ fade = clamp(fade + fadeDir * dt * 1.6, 0, 1); if((fadeDir > 0 && fade >= 1) || (fadeDir < 0 && fade <= 0)){ fadeDir = 0; const f = onFade; onFade = null; if(f) f(); } }
+  setButtons();
 }
 
 /* ---------- drawing ---------- */
@@ -1009,17 +1214,20 @@ function drawScenicLevel(){
   const entrance = boardEntrance();
   const landscape = art(map.background);
   const opening = entrance < 1 ? art('meadow_takeoff') : null;
-  if(entrance > 0 && landscape){
-    // The artwork spans the whole map. Terrain and sprites use the same camera offset.
-    const pixelsPerUnit = landscape.naturalWidth / map.W;
-    ctx.drawImage(landscape,camX*pixelsPerUnit,0,VW*pixelsPerUnit,landscape.naturalHeight,0,0,VW,VH);
+  let painted = false;
+  if(entrance > 0){
+    if(landscape){
+      const pixelsPerUnit = landscape.naturalWidth / map.W;
+      ctx.drawImage(landscape,camX*pixelsPerUnit,0,VW*pixelsPerUnit,landscape.naturalHeight,0,0,VW,VH);
+    }
+    painted = !!landscape;
   }
   if(opening){
-    ctx.save(); ctx.globalAlpha = landscape ? 1-entrance : 1;
+    ctx.save(); ctx.globalAlpha = painted ? 1-entrance : 1;
     ctx.drawImage(opening,0,0,VW,VH);
     ctx.restore();
   }
-  return !!(opening || (entrance > 0 && landscape));
+  return !!opening || painted;
 }
 
 function drawSkyAndFar(){
@@ -1078,21 +1286,27 @@ function drawVillage(painted){
 
   if(!painted) drawRiverFallback(G);
 
-  /* Keep one visual cue for the field, the river and the school. */
   const entrance = boardEntrance();
   ctx.save(); ctx.globalAlpha *= entrance;
-  put('cow',700,G+172,76);
-  put('boat',1625,G+151+Math.sin(sceneTime*2)*2,103);
-  put('duck',2080,G+147,40);
-  put('school',2995,G+87,133);
+  ell(385,728,61,8,'#4a662835');
+  put('cow',385,731,112);
+  ell(1120,683,103,9,'#4a66283a');
+  put('house_1',1120,685,181);
+  put('boat',2075+deliveryMovement(3,-125),798+Math.sin(sceneTime*2)*2,113);
+  put('duck',2625,768+Math.sin(sceneTime*2.3)*2,47);
+  put('flight_pond_cues',2715,799,76);
+  ell(3070,754,84,8,'#4a662836');
+  put('flight_playing_children',3070,755,145);
+  put('flight_sports_gear',3825,780,85);
   ctx.restore();
-  if(entrance > 0){
-    ctx.save(); ctx.globalAlpha *= entrance;
+  const padA = padAlpha();
+  if(entrance > 0 && padA > 0){
+    ctx.save(); ctx.globalAlpha *= entrance * padA;
     helipad(map.pad,INTRO_PAD.y);
     ctx.restore();
   }
-  if(entrance < 1){
-    ctx.save(); ctx.globalAlpha *= 1-entrance;
+  if(entrance < 1 && padA > 0){
+    ctx.save(); ctx.globalAlpha *= (1-entrance) * padA;
     const pad = art('helipad_meadow');
     if(pad) put('helipad_meadow',map.pad,INTRO_PAD.y+37,INTRO_PAD.width*pad.naturalHeight/pad.naturalWidth);
     else helipad(map.pad,INTRO_PAD.y);
@@ -1123,11 +1337,50 @@ function drawCity(painted){
     for(let x=25;x<map.W;x+=158) ctx.fillRect(x,G+137,62,4);
   }
 
-  /* The three places mentioned in the sentences mark the route. */
-  put('bus_stop',440,G+48,87);
-  put('shop',2050,G+45,114);
-  put('train',2540,G+101,65);
-  helipad(map.pad,G+8);
+  const sidewalk = ctx.createLinearGradient(0,656,0,698);
+  sidewalk.addColorStop(0,'#dcc9a3');
+  sidewalk.addColorStop(1,'#b9a483');
+  ctx.fillStyle = sidewalk; ctx.fillRect(0,656,map.W,42);
+  ctx.fillStyle = '#fff0d1'; ctx.fillRect(0,691,map.W,4);
+  ctx.fillStyle = '#978c70'; ctx.fillRect(0,695,map.W,3);
+  for(let x=Math.max(0,Math.floor(camX/88)*88);x<camX+VW;x+=88){
+    ctx.fillStyle = '#aa967a'; ctx.fillRect(x,677,1.4,14);
+  }
+  put('bus_stop',390,689,129);
+  put('bus',798,819,100);
+  put('building_2',1170,683,245);
+  put('building_1',1345,690,205);
+  put('shop',2140,690,185);
+  put('station',3010,691,159);
+  drawRailBed();
+  put('train',2710+deliveryMovement(10,290),703,72);
+  const padA = padAlpha();
+  if(padA > 0){ ctx.save(); ctx.globalAlpha *= padA; helipad(map.pad,cityPadY()); ctx.restore(); }
+}
+function drawRailBed(){
+  const start = 2290, end = map.W;
+  ctx.fillStyle = '#b59f7f';
+  ctx.beginPath(); ctx.moveTo(start+48,691); ctx.lineTo(end,691);
+  ctx.lineTo(end,739); ctx.lineTo(start,731); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#775e4c';
+  for(let x=start+54;x<end;x+=30) ctx.fillRect(x,695,11,37);
+  for(const y of [703,722]){
+    ctx.fillStyle = '#505965'; ctx.fillRect(start+40,y,end-start-40,6);
+    ctx.fillStyle = '#d4dce0'; ctx.fillRect(start+40,y,end-start-40,2);
+  }
+}
+function deliveryMovement(boardId,distance){
+  if(reducedMotion || !map.boards.some(board=>board.n===boardId && board.filled)) return 0;
+  return reaction?.board === boardId ? ease(reaction.time/2.5)*distance : distance;
+}
+/* the helipad is only there for take-off and the landing home: once the helicopter is up and the sentences are in play
+   it fades away (asked 2026-12-10 «ya nhi chachiya jab game start ho jaya»), and fades back in for the landing at the end */
+let padFade = 1, padFadeAt = 0;
+function padAlpha(){
+  const want = (mode === 'play' || mode === 'travel') ? 0 : 1;
+  const now = performance.now(), dt = padFadeAt ? Math.min(.1, (now - padFadeAt) / 1000) : 0; padFadeAt = now;
+  padFade += Math.sign(want - padFade) * Math.min(Math.abs(want - padFade), dt * 2.5);
+  return padFade;
 }
 function helipad(x, g){ if(put('helipad', x, g + 34, 70)) return; ell(x, g, 110, 26, '#5E6873'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, g, 84, 18, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#FFD34D'; ctx.font = '800 30px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('H', x, g + 10); ctx.textAlign = 'left'; }
@@ -1147,10 +1400,8 @@ function boardPosts(r, ground){
 function drawBoard(b,target,drawPost=true){
   const r=boardRect(b);
   const sh=b.shake ? Math.sin(b.shake*40)*10*b.shake : 0;
-  const locked=glowBoard && b!==glowBoard && !b.filled && part==='village';
   ctx.save(); ctx.translate(sh,0);
-  if(locked) ctx.globalAlpha=.45;
-  if(drawPost) boardPosts(r,map.ground);
+  if(drawPost) boardPosts(r,part === 'city' ? 652 : 675);
 
   const frame=ctx.createLinearGradient(0,r.y,0,r.y+r.h);
   frame.addColorStop(0,'#c78e50');
@@ -1160,10 +1411,8 @@ function drawBoard(b,target,drawPost=true){
   panel.addColorStop(0,b.filled?'#f8eed2':'#fff2cb');
   panel.addColorStop(1,b.filled?'#e9dfb2':'#f0d6a3');
   rr(r.x+2,r.y+6,r.w,r.h,16,'#67492e48');
-  if(b===glowBoard){
-    ctx.shadowColor='#ffd14b'; ctx.shadowBlur=19+Math.sin(time*6)*6;
-  }
-  rr(r.x,r.y,r.w,r.h,16,frame,b===glowBoard?'#ffe58a':target?'#edb957':'#6d452b',target?5:3);
+  if(b===hintedBoard){ ctx.shadowBlur=15; ctx.shadowColor='#ffde73'; }
+  rr(r.x,r.y,r.w,r.h,16,frame,b===hintedBoard?'#ffdc65':'#6d452b',b===hintedBoard?5:3);
   ctx.shadowBlur=0;
   rr(r.x+8,r.y+8,r.w-16,r.h-16,10,panel,'#815431',2);
   ctx.save();
@@ -1197,7 +1446,7 @@ function drawBoard(b,target,drawPost=true){
     ctx.fillText(b.filled?b.want:b.shown,gx+GAPW/2,ty);
   } else {
     const y=r.y+21, h=r.h-42;
-    rr(gx,y,GAPW,h,9,'#ead0a0','#a5784c',2);
+    rr(gx,y,GAPW,h,9,target?'#fff5c8':'#ead0a0',target?'#843f18':'#a5784c',target?4:2);
     ctx.strokeStyle=target?'#61543a':'#906e46'; ctx.lineWidth=2.6;
     ctx.beginPath();
     ctx.moveTo(gx+13,y+h-12); ctx.lineTo(gx+GAPW-13,y+h-12); ctx.stroke();
@@ -1259,34 +1508,45 @@ function drawCabin(hasEmptyCabin){
 }
 
 function drawIllustratedHeli(body){
-  // The reference tail blades are part of the sprite. Draw the tail behind the cockpit and give it its own rotor.
+  // Paint the longer boom behind the original fuselage. Keep the sprite's
+  // curved panel line where the boom joins the body.
   const h=170, w=h*body.naturalWidth/body.naturalHeight;
   ctx.save();
   ctx.translate(-w/2-10,-h/2+2);
   ctx.scale(w/480,h/337);
+  const tail = new Path2D('M173 124 C134 131 82 134 43 137 L18 82 Q12 69 -4 69 H-14 Q-29 70 -25 87 L-8 155 Q-2 179 -9 197 L-19 226 Q-23 240 -9 240 H3 Q16 241 24 226 L43 197 C84 199 109 205 126 214 Q134 219 145 240 L173 231 Z');
+  const blue=ctx.createLinearGradient(0,70,0,240);
+  blue.addColorStop(0,'#15b0fa');
+  blue.addColorStop(.43,'#008cef');
+  blue.addColorStop(.62,'#007ce8');
+  blue.addColorStop(.78,'#0066cc');
+  blue.addColorStop(1,'#0875d0');
+  ctx.fillStyle=blue;
+  ctx.fill(tail);
+  ctx.save();
+  ctx.clip(tail);
+  ctx.fillStyle='#ffd348';
+  ctx.fillRect(-25,96,62,17);
   ctx.beginPath();
-  ctx.moveTo(117,137); ctx.lineTo(68,137); ctx.lineTo(45,80);
-  ctx.quadraticCurveTo(40,69,27,69); ctx.lineTo(19,69);
-  ctx.quadraticCurveTo(4,70,10,89); ctx.lineTo(25,149);
-  ctx.lineTo(22,197); ctx.lineTo(13,225);
-  ctx.quadraticCurveTo(9,237,21,240); ctx.lineTo(41,239);
-  ctx.quadraticCurveTo(49,239,55,227); ctx.lineTo(68,204);
-  ctx.lineTo(117,222); ctx.closePath();
-
-  const blue=ctx.createLinearGradient(0,68,0,235);
-  blue.addColorStop(0,'#1ba9ed'); blue.addColorStop(.5,'#1285d3'); blue.addColorStop(1,'#0864b1');
-  ctx.fillStyle=blue; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='#073d75'; ctx.stroke();
-  ctx.save(); ctx.clip();
-  ctx.fillStyle='#ffd348'; ctx.fillRect(0,96,111,16); ctx.fillRect(0,165,118,14);
-  ctx.fillStyle='#4ecbf4'; ctx.fillRect(12,77,35,5); ctx.fillRect(73,143,42,4);
+  ctx.moveTo(13,165); ctx.lineTo(168,164); ctx.lineTo(168,184);
+  ctx.quadraticCurveTo(80,178,13,177); ctx.fill();
+  ctx.lineCap='round';
+  ctx.strokeStyle='#60c7fb';
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(-15,78); ctx.quadraticCurveTo(5,72,14,86);
+  ctx.moveTo(50,145); ctx.quadraticCurveTo(105,141,165,134);
+  ctx.stroke();
   ctx.restore();
+  ctx.lineWidth=3.8; ctx.strokeStyle='#082e5d'; ctx.stroke(tail);
 
-  ctx.save(); ctx.beginPath(); ctx.rect(99,0,381,337); ctx.clip();
+  ctx.save();
+  ctx.clip(new Path2D('M0 0 H480 V337 H0 V256 H151 C146 238 139 227 132 217 C123 209 114 207 107 206 L107 189 H142 C141 174 143 151 151 130 L151 0 Z'));
   const empty = !pilotSeated() && art('heli_intro_empty');
   ctx.drawImage(empty || body,0,0,480,337);
   ctx.restore();
   if(awaitingPilot()) drawCabin(!!empty);
-  drawTailRotor(46,172,1);
+  drawTailRotor(13,172,.94);
   ctx.restore();
 }
 
@@ -1323,8 +1583,8 @@ function drawHeli(){
     ctx.beginPath(); ctx.moveTo(x, y + 36); ctx.lineTo(hx, hy - 30);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5; ctx.stroke();
     ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7; ctx.stroke();
-    if(rope && !(fall && !fall.back)) { markTile(hx, hy, rope); }
-    else if(fall && fall.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, hx, k), lerp(b.y + 46, hy, k), fall.m); }
+    if(fall?.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(gapCenter(b), hx, k), lerp(b.y + 46, hy, k), fall.m); }
+    else if(rope && !fall) { markTile(hx, hy, rope); }
     else { ctx.strokeStyle = '#555'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hx, hy - 18, 12, .2, Math.PI - .2 + Math.PI); ctx.stroke(); }
     if(hookAnim && hookAnim.took){ markTile(hx, hy + 6, hookAnim.b.shown, .8); }
   }
@@ -1336,9 +1596,9 @@ function drawHeli(){
     drawIllustratedHeli(body);
   } else {
   /* tail */
-  ctx.fillStyle = '#1E6FD9'; ctx.beginPath(); ctx.moveTo(-40, -6); ctx.lineTo(-150, -18); ctx.lineTo(-150, 2); ctx.lineTo(-40, 18); ctx.fill();
-  rr(-166, -44, 26, 50, 8, '#1E6FD9');
-  drawTailRotor(-153,-20,.56);
+  ctx.fillStyle = '#1E6FD9'; ctx.beginPath(); ctx.moveTo(-40, -6); ctx.lineTo(-164, -18); ctx.lineTo(-164, 2); ctx.lineTo(-40, 18); ctx.fill();
+  rr(-180, -44, 26, 50, 8, '#1E6FD9');
+  drawTailRotor(-167,-20,.56);
   /* skids */
   ctx.strokeStyle = '#3B4A5A'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-60, 52); ctx.lineTo(70, 52); ctx.quadraticCurveTo(86, 52, 90, 40); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(-30, 30); ctx.lineTo(-36, 52); ctx.moveTo(34, 30); ctx.lineTo(40, 52); ctx.stroke();
@@ -1352,11 +1612,16 @@ function drawHeli(){
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(30, -6, 42, 34, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#FFC531'; ctx.font = '800 26px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('S', -44, 14); ctx.textAlign = 'left';
   }
-  /* rotor */
-  rr(-6, -60, 12, 16, 3, '#3B4A5A');
-  const span = 150 * Math.abs(Math.cos(heli.rotor)) + 20;
-  ctx.fillStyle = 'rgba(40,50,60,.75)'; rr(-span, -66, span * 2, 8, 4, 'rgba(40,50,60,.75)');
-  if(!heli.landed || mode !== 'intro'){ ctx.globalAlpha = .18; ell(0, -62, 150, 10, '#334'); ctx.globalAlpha = 1; }
+  /* rotor - on the illustrated helicopter the blades sit ON the picture's own yellow rotor cap (no second mast);
+     the drawn fallback helicopter keeps its little mast (asked 2026-12-10: the grey mast + bar under the cap looked wrong) */
+  const hubX = body ? 7.5 : 0, hubY = body ? -80 : -62;
+  if(!body) rr(-6, -60, 12, 16, 3, '#3B4A5A');
+  const maxSpan = 126;
+  const span = 20 + (maxSpan - 20) * Math.abs(Math.cos(heli.rotor));
+  if(!heli.landed || mode !== 'intro'){ ctx.globalAlpha = .16; ell(hubX, hubY, maxSpan, 7, '#0b3d6e'); ctx.globalAlpha = 1; }
+  rr(hubX - span, hubY - 4, span * 2, 8, 4, '#55657a', '#073d75', 2.5);
+  rr(hubX - span + 6, hubY - 2, span * 2 - 12, 2.5, 1.2, 'rgba(255,255,255,.35)');
+  ell(hubX, hubY, 9, 6, '#ffd348'); ctx.lineWidth = 2.5; ctx.strokeStyle = '#073d75'; ctx.stroke();
   ctx.restore();
 }
 function drawFall(){
@@ -1369,25 +1634,46 @@ function drawGuide(target){
   if(!rope || mode !== 'play' || fall) return;
   const hx = ropeX(), hy = heli.y + 40 + 118 + 36;
   const toY = target ? target.y - 10 : map.ground;
-  ctx.strokeStyle = target ? '#89562e' : 'rgba(96,73,49,.45)'; ctx.lineWidth = 4; ctx.setLineDash([4, 12]);
-  ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx, toY); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = target ? '#805021' : 'rgba(96,73,49,.45)'; ctx.lineWidth = 4; ctx.setLineDash([5, 10]);
+  ctx.beginPath(); ctx.moveTo(hx, Math.min(hy,toY-8)); ctx.lineTo(target ? gapCenter(target) : hx, toY); ctx.stroke(); ctx.setLineDash([]);
 }
 function fitsSideView(b){
   return b.x - b.w / 2 >= camX + 12 && b.x + b.w / 2 <= camX + VW - 12;
 }
 function drawEdgeArrow(){
-  if(mode !== 'play') return;
-  let goal = glowBoard;
-  const open = map.boards.filter(b => !b.filled);
-  if(!goal){
-    const inView = open.some(fitsSideView);
-    if(inView || !open.length) return;
-    goal = open.reduce((a, b) => Math.abs(b.x - heli.x) < Math.abs(a.x - heli.x) ? b : a);
-  } else if(fitsSideView(goal)) return;
-  const right = goal.x > camX + VW / 2, x = right ? VW - 70 : 70, y = 470, s = 1 + Math.sin(time * 6) * .08;
-  ctx.save(); ctx.translate(x, y); ctx.scale(right ? s : -s, s);
-  ctx.fillStyle = '#FF8A00'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(-40, -26); ctx.lineTo(6, -26); ctx.lineTo(6, -50); ctx.lineTo(50, 0); ctx.lineTo(6, 50); ctx.lineTo(6, 26); ctx.lineTo(-40, 26); ctx.closePath(); ctx.stroke(); ctx.fill();
+  const goal = routeGoal(fitsSideView);
+  if(mode !== 'play' || busy || !goal || fitsSideView(goal)) return;
+  const right = goal.x > camX + VW / 2;
+  const x = right ? VW - 91 : 91, y = 450;
+  rr(x-72,y-22,144,44,22,'#173f56','#ffffffc7',2);
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 21px ' + FONT; ctx.fillStyle = '#fff';
+  ctx.fillText('अगला वाक्य',x+(right?-12:12),y+2);
+  ctx.translate(x+(right?49:-49),y); ctx.scale(right?1:-1,1);
+  ctx.beginPath(); ctx.moveTo(-6,-8); ctx.lineTo(2,0); ctx.lineTo(-6,8);
+  ctx.strokeStyle = '#ffda70'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.restore();
+}
+function drawDeliveryCheck(board){
+  const x = gapCenter(board), y = board.y - 32;
+  ctx.save();
+  const t = reaction.time;
+  ctx.globalAlpha = clamp((1.7-t)*2.3,0,1);
+  if(!reducedMotion){
+    for(let i=0;i<6;i++){
+      const a = i*Math.PI/3;
+      const sx = x+Math.cos(a)*(20+t*49), sy = y+Math.sin(a)*(16+t*34);
+      const r = Math.max(1,5-t*2);
+      ctx.fillStyle = i%2 ? '#ffd259' : '#fff6d2';
+      ctx.beginPath();
+      ctx.moveTo(sx,sy-r*1.4); ctx.lineTo(sx+r*.35,sy-r*.3); ctx.lineTo(sx+r,sy);
+      ctx.lineTo(sx+r*.35,sy+r*.3); ctx.lineTo(sx,sy+r*1.4); ctx.lineTo(sx-r*.35,sy+r*.3);
+      ctx.lineTo(sx-r,sy); ctx.lineTo(sx-r*.35,sy-r*.3); ctx.closePath(); ctx.fill();
+    }
+  }
+  ell(x,y,19,19,'#286447');
+  ctx.beginPath(); ctx.moveTo(x-7,y); ctx.lineTo(x-1,y+6); ctx.lineTo(x+9,y-7);
+  ctx.strokeStyle='#fff'; ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
   ctx.restore();
 }
 function draw(dt){
@@ -1398,23 +1684,20 @@ function draw(dt){
   ctx.save(); ctx.translate(-camX, 0);
   if(part === 'village') drawVillage(painted); else drawCity(painted);
   const under = mode === 'play' ? boardUnder() : null;
-  const target = fall?.b || hookAnim?.b || (under && !under.filled ? under : null);
+  const completed = reaction && reaction.time < 1.7 && map.boards.find(b=>b.n===reaction.board);
+  const target = fall?.b || hookAnim?.b || under;
   const entrance = boardEntrance();
-  const visibleBoards = entrance > 0 ? map.boards.filter(fitsSideView) : [];
-  const ordered = visibleBoards.filter(b => b !== target).sort((a,b) => {
-    if (a === glowBoard || b === glowBoard) return a === glowBoard ? -1 : 1;
-    if (a.filled !== b.filled) return Number(a.filled) - Number(b.filled);
-    return Math.abs(a.x-heli.x) - Math.abs(b.x-heli.x);
-  });
-  for (const b of (target ? ordered.filter(b => b === glowBoard) : ordered.slice(0, 2))) {
-    if (target && Math.abs(target.x-b.x) < (b.w+target.w)/2 + 16) continue;
+  const boards = mode === 'travel' || mode === 'finish' ? [] : activeBoards();
+  if(completed && boards.length < 2) boards.push(completed);
+  for(const board of boards){
+    if(board.x+board.w/2 < camX || board.x-board.w/2 > camX+VW) continue;
     ctx.save();
-    ctx.globalAlpha = entrance * (b === glowBoard ? 1 : b.filled ? .47 : target ? .73 : .96);
-    drawBoard(b,false);
+    ctx.globalAlpha = entrance * (board === completed ? clamp((1.7-reaction.time)*2.3,0,1) : 1);
+    drawBoard(board,board===target || board===hintedBoard);
     ctx.restore();
   }
-  if(target) drawBoard(target,!target.filled);
-  if(isOpenGap(target)) drawGuide(target);
+  if(rope && canDrop(target)) drawGuide(target);
+  if(completed) drawDeliveryCheck(completed);
   drawHeli(); drawOpeningSwiftie(); drawFall();
   if(toss) { ctx.save(); ctx.translate(toss.x, toss.y); ctx.rotate(toss.r); markTile(0, 0, toss.m, .8); ctx.restore(); }
   ctx.restore();
@@ -1464,10 +1747,8 @@ function screenGap(b, placements){
 }
 function perspectiveArrow(positions){
   if(mode!=='play') return;
-  const boards=map.boards.filter(b=>!b.filled);
-  if(!boards.length || (glowBoard ? visiblePoint(positions.get(glowBoard)) : boards.some(b=>visiblePoint(positions.get(b))))) return;
-  const target=glowBoard || boards.reduce((a,b) =>
-    Math.hypot(a.x-heli.x,(a.z-heli.z)*36)<Math.hypot(b.x-heli.x,(b.z-heli.z)*36)?a:b);
+  const target=routeGoal(board=>visiblePoint(positions.get(board)));
+  if(!target || busy || visiblePoint(positions.get(target))) return;
   const p=screen([FlightWorld.sceneX(target.x),2,target.z]);
   const dx=FlightWorld.sceneX(target.x-heli.x), dz=target.z-heli.z;
   const side=dx*Math.cos(orbit.yaw)-dz*Math.sin(orbit.yaw);
@@ -1486,7 +1767,7 @@ function arrowGlyph(){
 function drawPerspective(dt){
   const scale=cv.width/VW;
   ctx.setTransform(scale,0,0,scale,0,0); ctx.clearRect(0,0,VW,VH);
-  const target=mode==='play' ? (fall?.b || hookAnim?.b || boardUnder()) : null;
+  const target=mode==='play' ? (fall?.b || hookAnim?.b || (busy && reaction && map.boards.find(b=>b.n===reaction.board)) || boardUnder()) : null;
   const steady=target && Math.hypot(heli.vx/36,heli.vz)<3.25;
   orbit.zoom=lerp(orbit.zoom,steady && !target.filled ? 1 : 0,dt*3.4);
   const craft={x:FlightWorld.sceneX(heli.x),y:Math.max(1.05,(map.ground-heli.y)/36),z:heli.z,heading:heli.heading,roll:heli.tilt};
@@ -1509,32 +1790,19 @@ function drawPerspective(dt){
   orbit.look=orbit.look?.map((v,i)=>lerp(v,look[i],dt*9)) || look;
   worldView.render(orbit.eye,orbit.look,craft,time,part);
   const entrance=boardEntrance();
-  const positions=new Map((entrance>0 ? map.boards : []).map(b=>[b,perspectiveBoard(b)]));
+  const boards = mode==='play' ? activeBoards() : [];
+  if(target && !boards.includes(target)) boards.push(target);
+  const positions=new Map(entrance>0 ? boards.map(board=>[board,perspectiveBoard(board)]) : []);
   const renderBoard=b=>{
     const p=positions.get(b);
     if(!p || !visiblePoint(p)) return;
-    ctx.save(); ctx.globalAlpha=entrance * (b.filled && !b.flash ? .68 : (steady && b!==target && b!==glowBoard ? .77 : 1));
+    ctx.save(); ctx.globalAlpha=entrance;
     ctx.translate(p.x,p.y); ctx.scale(p.scale,p.scale);
     ctx.translate(-b.x,-b.y-b.h/2);
     drawBoard(b,b===target && !b.filled,false);
     ctx.restore();
   };
-  const candidates=map.boards.filter(b=>visiblePoint(positions.get(b))).sort((a,b) => {
-    const priority=b=>b===target ? 0 : b===glowBoard ? 1 : b.filled ? 3 : 2;
-    return priority(a)-priority(b) || positions.get(a).depth-positions.get(b).depth;
-  });
-  const nearby=[];
-  const boardLimit=steady ? 2 : 3;
-  for(const b of candidates){
-    if(nearby.length>=boardLimit) break;
-    const p=positions.get(b), width=b.w*p.scale;
-    if(nearby.some(other=>{
-      const q=positions.get(other);
-      return Math.abs(p.x-q.x)<(width+other.w*q.scale)/2+25 && Math.abs(p.y-q.y)<(b.h*p.scale+other.h*q.scale)/2+22;
-    })) continue;
-    nearby.push(b);
-  }
-  nearby.reverse().forEach(renderBoard);
+  boards.forEach(renderBoard);
 
   if(mode!=='intro' && !heli.landed){
     const start=screen([craft.x,craft.y-1.1,craft.z]);
@@ -1570,7 +1838,7 @@ function drawPerspective(dt){
   if(fade){ ctx.fillStyle='rgba(255,255,255,'+fade+')'; ctx.fillRect(0,0,VW,VH); }
 }
 
-function resize(){ const r = $('game').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+function resize(){ const r = $('flight-scene').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
 addEventListener('resize', resize);
 function frame(now){ const dt = Math.min(.05, (now - t0) / 1000); t0 = now; update(dt); draw(dt); requestAnimationFrame(frame); }
 resize(); relayout(); setButtons(); progress();

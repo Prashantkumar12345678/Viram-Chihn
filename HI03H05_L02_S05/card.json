@@ -348,7 +348,8 @@
     "img": "scn_reena_school",
     "emoji": "🏫",
     "cues": [],
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "scn_reena_school_motion"
    }
   },
   {
@@ -375,7 +376,8 @@
     ],
     "tip": "क्या, कहाँ, कौन, कब और क्यों जैसे शब्द प्रश्न पूछते हैं।",
     "tip_audio": "vo_t1b_tip",
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "scn_naam_poochna_motion"
    }
   },
   {
@@ -400,7 +402,8 @@
     "cues": [],
     "tip": "और से पहले अल्प विराम नहीं लगता।",
     "tip_audio": "vo_t1c_tip",
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "obj_sabziyaan_motion"
    }
   },
   {
@@ -450,7 +453,8 @@
     "img": "scn_suraj_ugta",
     "emoji": "🌅",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_suraj_ugta_motion"
    }
   },
   {
@@ -500,7 +504,8 @@
     "img": "scn_naam_baat",
     "emoji": "🙋",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_naam_baat_motion"
    }
   },
   {
@@ -568,7 +573,8 @@
     "img": "scn_mela",
     "emoji": "🎡",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_mela_motion"
    }
   },
   {
@@ -739,7 +745,8 @@
     "line_audio": "vo_t2_line",
     "img": "scn_ladka_raasta",
     "emoji": "🎒",
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_ladka_raasta_motion"
    }
   },
   {
@@ -793,7 +800,8 @@
     "img": "scn_khelna",
     "emoji": "⚽",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_khelna_motion"
    }
   },
   {
@@ -846,7 +854,8 @@
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_school_pahunch_motion"
    }
   },
   {
@@ -913,7 +922,8 @@
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_dost_motion"
    }
   },
   {
@@ -1032,7 +1042,8 @@
     "emoji": "🎈",
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_ravi_mela_motion"
    }
   },
   {
@@ -1045,7 +1056,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=7f645dbe8adb",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=de0a17832203",
     "auto_next": true
    }
   },
@@ -1167,9 +1178,9 @@
    }
   },
   "track": {
-   "bits": "0000000001110000110000001110001111100000000000000001111110000000000000000000000111110000011111000000111111111100111001111111110000000000000000111100000011100011110000000110000000001110000110000011110000111000000000110011111111100001110000011110000011111110000001100000011110011111000000111100000111111111100000000000000000",
+   "bits": "00000000000111110000111100000011100000011001111111100001111000000000000000000000000111100000011100000000000011100110001110001111111111100000000000000011100000011001111000001100000000001100111100000000000011100000000011110000000001111111100000011000111110000011111000001100000011000011100000000110000000000011111000000000000000",
    "step_ms": 25,
-   "ms": 8066
+   "ms": 8160
   }
  }
 }

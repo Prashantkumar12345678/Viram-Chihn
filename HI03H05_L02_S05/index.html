@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=1107422e0f17") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=b5d8aa7840c9f2a29177bd8b") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=1107422e0f17") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=b5d8aa7840c9f2a29177bd8b") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5404,9 +5404,12 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 .cf-scene{ line-height:0; border:4px solid #fff; border-radius:28px; overflow:hidden; background:#fff; box-shadow:0 10px 26px rgba(11,61,140,.14); }
 .cf-simg{ display:block; height:226px; width:auto; aspect-ratio:16/9; object-fit:cover; }
 @media (prefers-reduced-motion:no-preference){
-  :is(.cm-pic,.cf-scene) img{ animation:chSceneReveal .32s ease-out; }
+  :is(.cm-pic,.cf-scene) img:not(.ch-motion){ animation:chSceneReveal .32s ease-out; }
 }
 @keyframes chSceneReveal{ from{ opacity:.65; } to{ opacity:1; } }
+.cm-pic,.cf-scene{ position:relative; }
+:is(.cm-pic,.cf-scene) .ch-motion{ position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none; }
+:is(.cm-pic,.cf-scene) .ch-motion.ch-playing{ opacity:1; }
 .cf-semoji{ font-size:150px; line-height:226px; padding:0 50px; }
 .cf-body{ display:flex; flex-direction:column; align-items:center; gap:10px; }
 .cf-cards{ display:flex; flex-direction:column; gap:16px; align-items:stretch; border-radius:28px; }
@@ -5493,200 +5496,106 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 .stage.vh-jeep .mg-stage{ position:absolute; inset:0; background:#8FD0F0; }
 .stage.vh-jeep .mg-frame{ width:100%; height:100%; aspect-ratio:auto; border:0; border-radius:0; box-shadow:none; }
 body:has(#stage.vh-jeep) #devBanner{ display:none; }
+body:has(#stage.vh-jeep) .stage-wrap{
+  width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) !important;
+  height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+}
+#stage.vh-jeep{ width:100%; height:100%; transform:none; }
 
-/* Landing birds and signs share one perch. */
+/* Courtyard cover, with the birds anchored to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background-color:#c7e6d1;
-  background-image:url("Swiftee_Chinh_Udaan/assets/Art/arcade_village.webp?v=1107422e0f17");
-  background-position:center; background-size:cover; background-repeat:no-repeat;
-  box-shadow:inset 0 0 0 9px #fff;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=b5d8aa7840c9f2a29177bd8b") center / 100% 100% no-repeat;
 }
-#startGate.vh-lesson-cover .sg-content{ inset:55px 36px auto; gap:12px; }
-#startGate.vh-lesson-cover .sg-title{ z-index:1; font-size:66px !important; }
-#startGate.vh-lesson-cover .sg-btn{ bottom:20px; width:122px; height:122px; }
+#startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
+#startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:46px; font-size:68px !important; }
+#startGate.vh-lesson-cover .sg-btn{ bottom:19px; width:140px; height:140px; }   /* 140 = बिन्दु (asked 2026-12-15) */
 #startGate.vh-lesson-cover #sgHero:not(.vh-landing){ visibility:hidden; }
-#sgHero.vh-landing{
-  --landing-art:url("assets/UI/landing-birds-together.webp?v=1107422e0f17");
-  --landing-width:980px;
-  --slot-one:transparent; --slot-two:transparent; --slot-three:transparent;
-  position:relative; isolation:isolate; display:block; width:var(--landing-width); aspect-ratio:1600 / 504; margin-top:0;
+#startGate.vh-lesson-cover #sgHero.vh-landing{
+  position:absolute; inset:0; display:block; margin:0; pointer-events:none;
 }
-#sgHero.vh-landing::before,
-#sgHero.vh-landing .vh-ld-bird,
-#sgHero.vh-landing .vh-ld-sign::before{
-  position:absolute; inset:0; background:var(--landing-art) center / contain no-repeat; pointer-events:none;
-}
-/* Crop the old leafy tip and carry the bough through to the tree at the edge. */
-#sgHero.vh-landing::before{
-  content:""; z-index:-1;
-  clip-path:polygon(0 24%,11% 24%,12% 49%,18% 52%,35% 52%,64% 52%,84% 52%,84% 67%,11% 67%,0 73%);
-}
-#sgHero.vh-landing .sg-acell:nth-child(2)::after{
-  content:""; position:absolute; left:812px; top:0; width:80px; height:100%; z-index:-1;
-  background:var(--landing-art) -812px top / var(--landing-width) auto no-repeat;
-  clip-path:inset(44% 0 35% 0);
-  transform:scaleX(3.45); transform-origin:left center;
-}
-#sgHero.vh-landing::after,
-#sgHero.vh-landing .sg-acell:nth-child(3)::after{
-  content:""; position:absolute; left:930px; top:-143px; width:161px; height:556px;
-  background:url("assets/UI/landing-canopy-tree.webp?v=1107422e0f17") left top / auto 100% no-repeat;
-  pointer-events:none;
-}
-#sgHero.vh-landing::after{
-  z-index:-2; clip-path:inset(8px 0 0 0 round 0 35px 0 0);
-}
-/* Retain the front of the trunk at the join while the crown stays behind the birds. */
-#sgHero.vh-landing .sg-acell:nth-child(3)::after{ clip-path:inset(275px 0 210px 0); }
-/* While a slot is empty, sample an adjacent length of the same bough over its
-   baked-in toes and ropes. At touchdown reveal that exact region of the painting. */
-#sgHero.vh-landing::before{
-  mask-image:linear-gradient(to right,
-    #000 0 18.2%,var(--slot-one) 18.2% 31.8%,#000 31.8% 42.1%,
-    var(--slot-two) 42.1% 56.1%,#000 56.1% 67.9%,
-    var(--slot-three) 67.9% 81.9%,#000 81.9% 100%);
-}
-#sgHero.vh-landing:has(.sg-acell:nth-child(1).vh-in){ --slot-one:#000; }
-#sgHero.vh-landing:has(.sg-acell:nth-child(2).vh-in){ --slot-two:#000; }
-#sgHero.vh-landing:has(.sg-acell:nth-child(3).vh-in){ --slot-three:#000; }
-#sgHero.vh-landing.vh-complete::before{
-  clip-path:polygon(0 0,84% 0,84% 67%,85% 67%,85% 100%,0 100%);
-  mask-image:none;
-}
-#sgHero.vh-landing .sg-acell::before{
-  content:""; position:absolute; left:var(--empty-from); top:49%; width:var(--empty-width); height:18%;
-  background:var(--landing-art) no-repeat;
-  background-size:var(--landing-width) auto;
-  background-position:var(--sample-x) calc(var(--landing-width) * -.15435);
-  transform:scaleX(var(--sample-stretch)); transform-origin:top left;
-}
-#sgHero.vh-landing .sg-acell.vh-in::before,
-#sgHero.vh-landing .sg-acell.vh-painted::before{ content:none; }
-#sgHero.vh-landing .vh-ld-clean-wood{ position:absolute; pointer-events:none; }
-#sgHero.vh-landing .sg-acell.vh-in .vh-ld-clean-wood{ visibility:hidden; }
-#sgHero.vh-landing .sg-acell{ position:absolute; inset:0; display:block; animation:none; pointer-events:none; }
-#sgHero.vh-landing .vh-ld-bird{ clip-path:var(--bird-clip); transform-origin:var(--mark-x) 48%; }
-#sgHero.vh-landing .vh-ld-sign{ position:absolute; inset:0; display:block; }
-#sgHero.vh-landing .vh-ld-sign::before{ content:""; clip-path:var(--sign-clip); }
-#sgHero.vh-landing .vh-ld-glyph,
-#sgHero.vh-landing .vh-ld-word{
-  position:absolute; left:var(--mark-x); transform:translateX(-50%);
-}
-#sgHero.vh-landing .vh-ld-glyph{
-  top:var(--mark-y); transform:translate(-50%,-50%);
-  /* the mark on the board is WHITE (asked 2026-12-10 «sign white ho»), with a thin dark-purple outline so it still
-     reads on the pale-yellow and lilac boards */
-  color:#fff; -webkit-text-stroke:4px #54215d; paint-order:stroke fill;
-  font:800 60px/1 var(--font-hi);
-  transition:transform .25s cubic-bezier(.34,1.56,.64,1), text-shadow .25s ease;
+#sgHero.vh-landing .sg-acell{
+  position:absolute; left:var(--perch-x); top:var(--perch-y); width:1px; height:1px;
+  display:block; animation:none;
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
-  --mark-x:25.1%; --mark-y:84.7%; --flight-x:-172px; --flight-drift:-42px; --flight-tilt:-12deg;
-  --empty-from:18.2%; --empty-width:10%; --sample-x:-314px; --sample-stretch:1.36;
-  --bird-clip:inset(0 65% 42% 15%); --sign-clip:inset(54% 65% 0 15%);
-  --flight-clip:polygon(15% 0,35% 0,35% 51%,30% 51%,29% 53%,29% 57%,26.4% 57%,26.4% 53%,24.5% 53%,24.5% 57%,22% 57%,22% 53%,20% 51%,15% 52%);
-  --flight-body:polygon(15% 0%,35% 0%,35% 23.02%,30.88% 23.02%,30.13% 29.56%,29.19% 31.94%,29.88% 37.5%,30.06% 43.65%,33.25% 43.65%,33.25% 50.99%,29.38% 50.99%,28.88% 52.78%,28.81% 55.36%,28.38% 56.75%,27.63% 57.54%,26.88% 57.14%,26.38% 55.75%,26.25% 52.18%,24.5% 52.18%,24.38% 55.36%,23.94% 57.54%,23.06% 57.54%,22.19% 56.35%,21.88% 54.76%,21.75% 52.18%,20% 50.99%,15% 50.99%,15% 44.64%,19.81% 44.64%,20.13% 41.47%,21.81% 37.5%,22.81% 33.73%,21.88% 31.75%,20.63% 29.56%,19.81% 27.38%,19.38% 24.6%,19.25% 22.62%,15% 22.62%);
-  --flight-left:polygon(14.94% 22.82%,19.06% 22.82%,19.56% 27.38%,20.56% 29.96%,22.75% 33.53%,23.38% 35.12%,22.25% 39.48%,19.94% 45.24%,14.94% 45.24%);
-  --flight-right:polygon(28.63% 32.74%,30.06% 29.56%,30.81% 25%,33.5% 22.22%,35.56% 22.22%,35.44% 44.44%,29.88% 45.24%,29.56% 40.48%);
-  --flight-left-joint:21.75% 34.72%; --flight-right-joint:29.38% 34.52%;
+  --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
+  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --tag-ink:#56297b; --tag-edge:#c09ae3;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
-  --mark-x:49.3%; --mark-y:84.7%; --flight-x:-115px; --flight-drift:-22px; --flight-tilt:-8deg; --flight-glide:-28px;
-  --empty-from:42.1%; --empty-width:9.5%; --sample-x:-568px; --sample-stretch:1.474;
-  --bird-clip:inset(0 41% 42% 42%); --sign-clip:inset(54% 41% 0 39.9%);
-  --flight-clip:polygon(42% 0,59% 0,59% 51%,54% 51%,53% 53%,53% 57%,50% 57%,50% 53%,48% 53%,48% 57%,45.3% 57%,45.3% 53%,42% 52%);
-  --flight-body:polygon(42% 0%,59% 0%,59% 50.2%,55.19% 50.2%,54.69% 47.62%,55% 44.84%,54.81% 42.66%,54.38% 39.88%,54% 36.9%,53.38% 35.12%,52.63% 35.12%,51.63% 36.11%,51.13% 36.51%,51.25% 40.48%,51.63% 44.44%,52.31% 47.22%,53.31% 49.21%,54% 50.99%,53.13% 52.58%,53% 55.16%,52.56% 56.94%,51.56% 57.34%,50.75% 56.55%,50.19% 55.36%,50% 52.18%,48.19% 52.18%,48.06% 54.96%,47.69% 56.35%,46.88% 57.34%,46.06% 56.94%,45.44% 55.36%,45.19% 52.58%,43.06% 51.19%,42% 50.99%,42% 47.82%,44.56% 47.82%,45.56% 43.25%,46.31% 38.69%,46.63% 35.12%,44.75% 33.33%,43.75% 30.95%,42% 30.56%);
-  --flight-left:polygon(44.69% 33.73%,46.63% 35.12%,46.5% 38.69%,45.5% 44.05%,44.31% 47.82%,42.63% 47.62%,42.63% 40.28%,43.19% 36.9%);
-  --flight-right:polygon(51.13% 35.91%,52.81% 34.92%,53.69% 36.31%,54.13% 39.29%,55.06% 45.44%,54.25% 49.6%,53.13% 49.4%,51.81% 44.25%);
-  --flight-left-joint:45.94% 36.51%; --flight-right-joint:51.88% 37.5%;
+  --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
+  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --tag-ink:#095665; --tag-edge:#85c9ca;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
-  --mark-x:74.9%; --mark-y:80.9%; --flight-x:172px; --flight-drift:42px; --flight-tilt:12deg;
-  --empty-from:67.9%; --empty-width:10%; --sample-x:-316px; --sample-stretch:1.4;
-  --bird-clip:inset(0 16% 42% 64%); --sign-clip:inset(54% 15% 0 65%);
-  --flight-clip:polygon(64% 0,84% 0,84% 51%,80% 51%,79% 53%,79% 57%,76% 57%,76% 53%,74% 53%,74% 57%,71% 57%,71% 53%,68% 52%,64% 51%);
-  --flight-body:polygon(64% 0%,84% 0%,84% 21.43%,80.5% 21.43%,80.5% 24.4%,80.06% 27.58%,78.81% 30.95%,77.75% 33.13%,78.63% 36.71%,79.19% 41.47%,79.31% 44.84%,84% 44.84%,84% 50.99%,78.88% 50.99%,78.25% 52.78%,78.19% 55.16%,77.63% 57.14%,76.69% 57.34%,75.88% 56.35%,75.5% 54.56%,75.31% 52.18%,73.56% 51.98%,73.38% 55.16%,72.81% 57.14%,72% 57.34%,71.31% 56.55%,71% 54.76%,70.88% 52.38%,69.38% 51.39%,64% 50.99%,64% 46.23%,70.25% 46.23%,71.38% 43.06%,72.13% 38.29%,72.69% 34.52%,71.31% 33.93%,70.38% 32.34%,69.56% 29.96%,69.13% 27.38%,68.88% 23.81%,64% 23.81%);
-  --flight-left:polygon(64% 23.21%,68.56% 23.21%,69% 27.58%,69.75% 30.56%,71% 32.94%,72.69% 34.52%,73.13% 36.9%,72% 43.25%,70% 47.42%,64% 47.02%);
-  --flight-right:polygon(77.44% 33.13%,79.06% 30.36%,80.06% 26.79%,80.63% 22.82%,83.19% 19.64%,84.13% 20.83%,84.25% 45.24%,79.44% 46.23%,78.88% 41.47%,78.19% 36.51%);
-  --flight-left-joint:71.69% 36.11%; --flight-right-joint:78.06% 34.33%;
+  --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
+  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=b5d8aa7840c9f2a29177bd8b");
+  --tag-ink:#713e05; --tag-edge:#e9b765;
 }
-#sgHero.vh-landing.vh-complete .vh-ld-bird,
-#sgHero.vh-landing.vh-complete .vh-ld-sign::before{ visibility:hidden; }
-#sgHero.vh-landing .vh-ld-word{
-  top:100%; margin-top:6px; font-family:var(--font-hi); font-size:35px; font-weight:800; line-height:1.3; white-space:nowrap;
-  color:#15345d; -webkit-text-stroke:3px #f4ffda; paint-order:stroke fill; transition:color .2s ease;
+#sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
+#sgHero.vh-landing .vh-ld-bird{
+  position:absolute; width:174px; height:169px; left:-87px; bottom:-6px;
+  transform-origin:50% 94%;
+  filter:drop-shadow(0 4px 3px #2e312229);
 }
-#sgHero.vh-landing .sg-acell:not(.vh-in) :is(.vh-ld-sign,.vh-ld-word){ visibility:hidden; }
-#sgHero.vh-landing .sg-acell:not(.vh-in):not(.vh-arriving) .vh-ld-bird{ visibility:hidden; }
-/* During flight, rotate the painted wings around their shoulders. Blend back to
-   the original pose just before the toes meet the bough. */
-#sgHero.vh-landing .vh-ld-flight,
-#sgHero.vh-landing .vh-ld-flight::before,
-#sgHero.vh-landing .vh-ld-flight::after,
-#sgHero.vh-landing .vh-ld-flight-body,
-#sgHero.vh-landing .sg-acell.vh-arriving .vh-ld-bird::before{
-  position:absolute; inset:0;
+#sgHero.vh-landing .vh-ld-bird::before,
+#sgHero.vh-landing .vh-ld-bird::after{ content:""; position:absolute; }
+#sgHero.vh-landing .vh-ld-bird::before{
+  inset:0; background:var(--bird-art) center bottom / contain no-repeat;
 }
-#sgHero.vh-landing .vh-ld-flight{ display:none; }
-#sgHero.vh-landing .sg-acell.vh-arriving .vh-ld-bird{
-  background:none; clip-path:none; animation:vhFlyToPerch var(--flight-duration) both;
+#sgHero.vh-landing .vh-ld-bird::after{
+  inset:0 -23px; opacity:0; background:var(--bird-flight) left bottom / 200% 100% no-repeat;
 }
-#sgHero.vh-landing .sg-acell.vh-arriving .vh-ld-flight{
-  display:block; animation:vhFoldWings var(--flight-duration) linear both;
+#sgHero.vh-landing .vh-ld-tag{
+  position:absolute; top:53px; left:-98px; width:196px; min-height:95px;
+  display:grid; justify-items:center; align-content:center; gap:2px;
+  border-radius:19px; border:3px solid var(--tag-edge);
+  color:var(--tag-ink); background:linear-gradient(#fffbee,#fff0ce);
+  box-shadow:0 5px 9px #55442135,inset 0 0 0 2px #fffbee;
+  transform-origin:50% -25px;
 }
-#sgHero.vh-landing .vh-ld-flight::before,
-#sgHero.vh-landing .vh-ld-flight::after,
-#sgHero.vh-landing .vh-ld-flight-body,
-#sgHero.vh-landing .sg-acell.vh-arriving .vh-ld-bird::before{
-  content:""; background:var(--landing-art) center / contain no-repeat;
+#sgHero.vh-landing .vh-ld-tag::before{
+  content:""; position:absolute; top:-44px; left:calc(50% - 4px); width:8px; height:43px;
+  border-radius:8px;
+  background:repeating-linear-gradient(132deg,#8f6136 0 3px,#ca9a5d 3px 6px);
+  box-shadow:1px 1px 2px #4d2d2380;
 }
-#sgHero.vh-landing .vh-ld-flight::before{
-  clip-path:var(--flight-left); transform-origin:var(--flight-left-joint);
-  --wing-up:19deg; --wing-down:-20deg;
-  animation:vhFlapWing .28s ease-in-out infinite;
+#sgHero.vh-landing .vh-ld-glyph{ font:800 54px/.92 var(--font-hi); }
+#sgHero.vh-landing .vh-ld-word{ font:800 23px/1.2 var(--font-hi); white-space:nowrap; }
+#sgHero.vh-landing .vh-say .vh-ld-tag{ background:#fff4cf; box-shadow:0 0 0 4px #fff1b5c0,0 5px 9px #55442135; }
+#sgHero.vh-landing .vh-in .vh-ld-bird{ animation:vhGlideToBranch .6s both; }
+#sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:vhShowPerched .6s steps(1,end) both; }
+#sgHero.vh-landing .vh-in .vh-ld-bird::after{ animation:vhFlapToBranch .6s steps(1,end) both; }
+#sgHero.vh-landing .vh-in .vh-ld-tag{ animation:vhBranchTag .35s .54s both; }
+@keyframes vhGlideToBranch{
+  0%{ opacity:0; transform:translate(var(--flight-dx),-82px) rotate(var(--tilt)) scale(.8); }
+  30%{ opacity:1; }
+  72%{ transform:translate(0,-13px) rotate(calc(var(--tilt) * -.35)); }
+  88%{ transform:translateY(1px) scaleY(.96); }
+  100%{ transform:none; }
 }
-#sgHero.vh-landing .vh-ld-flight::after{
-  clip-path:var(--flight-right); transform-origin:var(--flight-right-joint);
-  --wing-up:-19deg; --wing-down:20deg;
-  animation:vhFlapWing .28s ease-in-out infinite;
-}
-#sgHero.vh-landing .vh-ld-flight-body{ z-index:1; clip-path:var(--flight-body); }
-#sgHero.vh-landing .sg-acell.vh-arriving .vh-ld-bird::before{
-  clip-path:var(--flight-clip); animation:vhPerchPose var(--flight-duration) linear both;
-}
-#sgHero.vh-landing .sg-acell.vh-in .vh-ld-glyph{ animation:vhHangSign .21s ease-out both; }
-/* the bird whose name is being said: the name turns orange and grows, the white mark on its board grows with a gold
-   glow - the reference lessons' «being read» highlight (asked 2026-12-10 «sign ka text bhi highlight ho») */
-#sgHero.vh-landing .vh-ld-word{ transition:color .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
-#sgHero.vh-landing .sg-acell.vh-say .vh-ld-word{ color:#FF8A00; transform:translateX(-50%) scale(1.14); }
-#sgHero.vh-landing .sg-acell.vh-say .vh-ld-glyph{ transform:translate(-50%,-50%) scale(1.28);
-  text-shadow:0 0 14px rgba(255,206,46,.95), 0 0 28px rgba(255,170,0,.7); }
-@keyframes vhFlyToPerch{
-  0%{ opacity:0; transform:translate(var(--flight-x),-116px) rotate(var(--flight-tilt)) scale(.76); }
-  17%{ opacity:1; }
-  58%{ transform:translate(var(--flight-drift),var(--flight-glide,-64px)) rotate(calc(var(--flight-tilt) * -.35)) scale(.94); }
-  85%{ transform:translateY(-12px); }
+@keyframes vhBranchTag{
+  0%{ opacity:0; transform:scale(.86) rotate(-8deg); }
+  70%{ opacity:1; transform:rotate(3deg); }
   100%{ opacity:1; transform:none; }
 }
-@keyframes vhFlapWing{
-  0%,100%{ transform:rotate(var(--wing-up)); }
-  50%{ transform:rotate(var(--wing-down)); }
-}
-@keyframes vhFoldWings{
-  0%,89%{ opacity:1; }
-  100%{ opacity:0; }
-}
-@keyframes vhPerchPose{
-  0%,89%{ opacity:0; }
-  100%{ opacity:1; }
-}
-@keyframes vhHangSign{
+@keyframes vhShowPerched{
   from{ opacity:0; }
-  to{ opacity:1; }
+  78%,to{ opacity:1; }
 }
-
+@keyframes vhFlapToBranch{
+  0%,36%,70%{ opacity:1; background-position:left bottom; }
+  18%,53%{ opacity:1; background-position:right bottom; }
+  78%,to{ opacity:0; }
+}
 @media (prefers-reduced-motion:reduce){
-  .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-pal.show, .ch-spark, #sgHero.vh-landing :is(.sg-acell,.vh-ld-bird,.vh-ld-glyph){ animation:none !important; }
+  .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-pal.show, .ch-spark,
+  #sgHero.vh-landing .vh-in :is(.vh-ld-bird,.vh-ld-tag),
+  #sgHero.vh-landing .vh-in .vh-ld-bird::before,
+  #sgHero.vh-landing .vh-in .vh-ld-bird::after{ animation:none !important; }
 }
 
 /* a little air between a word and the mark after it - ? and , sat right on the word (asked 2026-12-08
@@ -5756,7 +5665,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="Swiftee_Chinh_Udaan/assets/Art/arcade_village.webp?v=1107422e0f17"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-birds-together.webp?v=1107422e0f17"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-canopy-tree.webp?v=1107422e0f17"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-tree.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold-flight.webp?v=b5d8aa7840c9f2a29177bd8b"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6237,7 +6146,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_reena_school",
     "emoji": "🏫",
     "cues": [],
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "scn_reena_school_motion"
    }
   },
   {
@@ -6264,7 +6174,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     ],
     "tip": "क्या, कहाँ, कौन, कब और क्यों जैसे शब्द प्रश्न पूछते हैं।",
     "tip_audio": "vo_t1b_tip",
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "scn_naam_poochna_motion"
    }
   },
   {
@@ -6289,7 +6200,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "cues": [],
     "tip": "और से पहले अल्प विराम नहीं लगता।",
     "tip_audio": "vo_t1c_tip",
-    "no_heading": true
+    "no_heading": true,
+    "img_motion": "obj_sabziyaan_motion"
    }
   },
   {
@@ -6339,7 +6251,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_suraj_ugta",
     "emoji": "🌅",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_suraj_ugta_motion"
    }
   },
   {
@@ -6389,7 +6302,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_naam_baat",
     "emoji": "🙋",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_naam_baat_motion"
    }
   },
   {
@@ -6457,7 +6371,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_mela",
     "emoji": "🎡",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_mela_motion"
    }
   },
   {
@@ -6628,7 +6543,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "line_audio": "vo_t2_line",
     "img": "scn_ladka_raasta",
     "emoji": "🎒",
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_ladka_raasta_motion"
    }
   },
   {
@@ -6682,7 +6598,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "img": "scn_khelna",
     "emoji": "⚽",
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_khelna_motion"
    }
   },
   {
@@ -6735,7 +6652,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_school_pahunch_motion"
    }
   },
   {
@@ -6802,7 +6720,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "show_wrong": true,
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_dost_motion"
    }
   },
   {
@@ -6921,7 +6840,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "emoji": "🎈",
     "dots": false,
     "hint3_hand": true,
-    "auto_next": true
+    "auto_next": true,
+    "img_motion": "scn_ravi_mela_motion"
    }
   },
   {
@@ -6934,7 +6854,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=7f645dbe8adb",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=de0a17832203",
     "auto_next": true
    }
   },
@@ -7056,9 +6976,9 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    }
   },
   "track": {
-   "bits": "0000000001110000110000001110001111100000000000000001111110000000000000000000000111110000011111000000111111111100111001111111110000000000000000111100000011100011110000000110000000001110000110000011110000111000000000110011111111100001110000011110000011111110000001100000011110011111000000111100000111111111100000000000000000",
+   "bits": "00000000000111110000111100000011100000011001111111100001111000000000000000000000000111100000011100000000000011100110001110001111111111100000000000000011100000011001111000001100000000001100111100000000000011100000000011110000000001111111100000011000111110000011111000001100000011000011100000000110000000000011111000000000000000",
    "step_ms": 25,
-   "ms": 8066
+   "ms": 8160
   }
  }
 }</script>
@@ -7519,11 +7439,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "214cf28441f1";
+var __AUDIO_V = "f3e1f1bad100";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "1107422e0f17";
+var __IMG_V = "b5d8aa7840c9f2a29177bd8b";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20511,7 +20431,31 @@ if(document.fonts && document.fonts.load){
     say(src, ()=>{ off(); if(cb) cb(); });
   }
   function chScene(d, frameClass, imgClass, emojiClass){
-    return chEl("div", frameClass, imgOrEmoji(d.img, d.emoji, imgClass, emojiClass));
+    const frame = chEl("div", frameClass, imgOrEmoji(d.img, d.emoji, imgClass, emojiClass));
+    if(!d.img_motion || matchMedia("(prefers-reduced-motion: reduce)").matches) return frame;
+    const still = frame.querySelector("img");
+    if(still){
+      const original = still.src;
+      const onMissing = still.onerror;
+      still.onerror = ()=>{
+        still.onerror = onMissing;
+        still.src = original;
+      };
+      still.src = _iv(`assets/Images/${d.img_motion}_start.webp`);
+    }
+    const motion = document.createElement("video");
+    motion.className = imgClass + " ch-motion";
+    motion.muted = true;
+    motion.playsInline = true;
+    motion.setAttribute("aria-hidden", "true");
+    motion.addEventListener("loadeddata", ()=>{
+      if(frame.isConnected) motion.play().catch(()=>motion.remove());
+    }, {once:true});
+    motion.addEventListener("playing", ()=>motion.classList.add("ch-playing"), {once:true});
+    motion.addEventListener("error", ()=>motion.remove(), {once:true});
+    frame.appendChild(motion);
+    motion.src = _iv(`assets/Images/${d.img_motion}.webm`);
+    return frame;
   }
   /* drag the element itself (transform), or a tap if it never moved */
   function chDrag(el, can, onDrop, onTap){
@@ -20890,71 +20834,7 @@ if(document.fonts && document.fonts.load){
       window.addEventListener("message", onMsg);
     }
   };
-  /* Paint the hidden contact points with timber from the same illustration.
-     Match both neighbouring edges so the empty branch stays continuous. */
-  function paintEmptyLandingPerch(hero, cells){
-    const art = getComputedStyle(hero).getPropertyValue("--landing-art").trim().match(/^url\(["']?(.*?)["']?\)$/);
-    if(!art) return;
-    const image = new Image();
-    image.onload = ()=>{
-      const width = image.naturalWidth, height = image.naturalHeight;
-      const scanTop = Math.round(height * .49), scanBottom = Math.round(height * .67);
-      const source = document.createElement("canvas");
-      source.width = width; source.height = height;
-      const sourceCtx = source.getContext("2d", {willReadFrequently:true});
-      sourceCtx.drawImage(image, 0, 0);
-      let colors;
-      try{ colors = sourceCtx.getImageData(0, 0, width, height).data; }
-      catch{ return; } // The CSS timber samples also work for file:// previews.
-      const offset = (x,y)=>4*(y*width+x);
-      const edge = x=>{
-        let top = scanTop, bottom = scanBottom - 1;
-        while(top < bottom && colors[offset(x,top)+3] < 96) top++;
-        while(bottom > top && colors[offset(x,bottom)+3] < 96) bottom--;
-        return { top, bottom };
-      };
-      const mix = (a,b,t)=>a+(b-a)*t;
-      cells.forEach(cell=>{
-        const style = getComputedStyle(cell);
-        const left = parseFloat(style.getPropertyValue("--empty-from"));
-        const span = parseFloat(style.getPropertyValue("--empty-width")) * parseFloat(style.getPropertyValue("--sample-stretch"));
-        const sample = Math.abs(parseFloat(style.getPropertyValue("--sample-x"))) / hero.offsetWidth;
-        const sampleSpan = parseFloat(style.getPropertyValue("--empty-width")) / 100;
-        const start = Math.round(width*left/100), end = Math.round(width*(left+span)/100);
-        const leftEdge = edge(start-1), rightEdge = edge(end);
-        const patch = document.createElement("canvas");
-        patch.className = "vh-ld-clean-wood";
-        patch.setAttribute("aria-hidden","true");
-        patch.width = end-start; patch.height = scanBottom-scanTop;
-        patch.style.left = "calc("+left+"% - 1px)";
-        patch.style.width = "calc("+span+"% + 2px)";
-        patch.style.top = (100*scanTop/height)+"%"; patch.style.height = (100*patch.height/height)+"%";
-        const ctx = patch.getContext("2d"), pixels = ctx.createImageData(patch.width,patch.height);
-        for(let x=0; x<patch.width; x++){
-          const t = x/(patch.width-1), eased = t*t*(3-2*t);
-          const sampleX = Math.round(width*(sample+(t-.5/patch.width)*sampleSpan));
-          const sampleEdge = edge(sampleX);
-          const top = mix(leftEdge.top,rightEdge.top,eased), bottom = mix(leftEdge.bottom,rightEdge.bottom,eased);
-          const blend = .78 * Math.sin(Math.PI*t)**2;
-          for(let y=Math.max(scanTop,Math.floor(top-1)); y<=Math.min(scanBottom-1,Math.ceil(bottom+1)); y++){
-            const r = Math.max(0,Math.min(1,(y-top)/Math.max(1,bottom-top)));
-            const l = offset(start-1,Math.round(mix(leftEdge.top,leftEdge.bottom,r)));
-            const k = offset(end,Math.round(mix(rightEdge.top,rightEdge.bottom,r)));
-            const m = offset(sampleX,Math.round(mix(sampleEdge.top,sampleEdge.bottom,r)));
-            const dst = 4*((y-scanTop)*patch.width+x);
-            for(let c=0;c<3;c++) pixels.data[dst+c] = mix(mix(colors[l+c],colors[k+c],t),colors[m+c],blend);
-            pixels.data[dst+3] = 255*Math.max(0,Math.min(1,y-top+1,bottom-y+1));
-          }
-        }
-        ctx.putImageData(pixels,0,0);
-        cell.prepend(patch);
-        cell.classList.add("vh-painted");
-      });
-    };
-    image.src = art[1];
-  }
-
-  /* Landing artwork introduces each sign after its bird touches down. */
+  /* Each bird lands before its punctuation tag appears. */
   function vhLandingLabels(){
     const hero = typeof CARD !== "undefined" ? CARD.landing_hero : null, el = document.getElementById("sgHero");
     if(!hero || hero.kind !== "concept_strip" || !el) return false;
@@ -20962,36 +20842,27 @@ if(document.fonts && document.fonts.load){
     if(cells.length !== hero.cells.length || !cells.length) return false;
     if(el.classList.contains("vh-landing")) return true;
     const marks = ["?", "।", ","];
-    const flightDuration = 1160;
-    el.style.setProperty("--flight-duration", flightDuration+"ms");
     cells.forEach((cell, i)=>{
       const {label} = hero.cells[i];
       const bird = document.createElement("span");
       bird.className = "vh-ld-bird";
       bird.setAttribute("aria-hidden", "true");
-      const flight = document.createElement("span");
-      flight.className = "vh-ld-flight";
-      const body = document.createElement("span");
-      body.className = "vh-ld-flight-body";
-      flight.appendChild(body);
-      bird.appendChild(flight);
-      const sign = document.createElement("span");
-      sign.className = "vh-ld-sign";
+      const tag = document.createElement("span");
+      tag.className = "vh-ld-tag";
       const glyph = document.createElement("span");
       glyph.className = "vh-ld-glyph";
       glyph.textContent = marks[i];
-      sign.appendChild(glyph);
       const word = document.createElement("span");
       word.className = "vh-ld-word";
       word.textContent = label;
-      cell.replaceChildren(bird, sign, word);
+      tag.append(glyph, word);
+      cell.replaceChildren(bird, tag);
     });
     el.classList.add("vh-landing");
-    paintEmptyLandingPerch(el, cells);
     const gate = document.getElementById("startGate"), vo = document.getElementById("sgVo");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isLanding = ()=>gate && !gate.classList.contains("hidden");
-    let greetingPlayed = false, running = false, queuedReplay = false, namesFailsafe = 0;
+    let greetingPlayed = false, running = false, reciting = false, queuedReplay = false, namesFailsafe = 0;
     /* Play may come up now: drop the hold and nudge the button so the engine's «Play appears» watcher (and its pop) runs */
     const releasePlay = ()=>{ clearTimeout(namesFailsafe);
       if(!document.body.classList.contains("vh-names")) return;
@@ -21007,42 +20878,41 @@ if(document.fonts && document.fonts.load){
       if(!isLanding()) return;
       if(running){ if(withVoice) queuedReplay = true; return; }
       running = true;
+      reciting = withVoice;
       function step(i){
         if(i === cells.length || !isLanding()){
-          cells.forEach(cell => { cell.classList.add("vh-in"); cell.classList.remove("vh-arriving","vh-say"); });
+          cells.forEach(cell => { cell.classList.add("vh-in"); cell.classList.remove("vh-say"); });
           el.classList.add("vh-complete");
           running = false;
-          releasePlay();
+          reciting = false;
           if(queuedReplay){ queuedReplay = false; run(true); }
+          else if(withVoice || !greetingPlayed) releasePlay();
           return;
         }
-        const cell = cells[i], arrived = cell.classList.contains("vh-in");
+        const cell = cells[i];
         cells.forEach(item=>item.classList.remove("vh-say"));
-        function land(){
-          cell.classList.remove("vh-arriving");
-          cell.classList.add("vh-in");
-          if(!isLanding()){ step(cells.length); return; }
-          if(!withVoice){ setTimeout(()=>step(i + 1), 240); return; }
-          cell.classList.add("vh-say");
-          const id = hero.cells[i].audio, url = id && clip(id);
-          let finished = false;
-          const next = ()=>{
-            if(finished) return;
-            finished = true;
-            setTimeout(()=>step(i + 1), 170);
-          };
-          if(url) say(url, next);
-          setTimeout(next, url ? 2400 : 450);
+        cell.classList.add("vh-in");
+        if(!withVoice){
+          setTimeout(()=>step(i + 1), reducedMotion ? 160 : 960);
+          return;
         }
-        if(arrived || reducedMotion) land();
-        else { cell.classList.add("vh-arriving"); setTimeout(land, flightDuration); }
+        cell.classList.add("vh-say");
+        const id = hero.cells[i].audio, url = id && clip(id);
+        let finished = false;
+        const next = ()=>{
+          if(finished) return;
+          finished = true;
+          setTimeout(()=>step(i + 1), 170);
+        };
+        if(url) say(url, next);
+        setTimeout(next, url ? 2400 : 550);
       }
       step(0);
     }
     if(vo) new MutationObserver(()=>{
       /* the names said by run() light the same speaker: those are not a greeting, or the names would set off
          another round of names when they end - for ever (fixed 2026-12-08 «ya loop mai ku bol raha hai») */
-      if(running) return;
+      if(reciting) return;
       /* [CHINH 2026-12-10] «play button mechanics»: as in बिन्दु, Play comes up only when every line is over - the first
          time, the greeting AND the three names; a later replay leaves an already-shown Play alone */
       if(vo.classList.contains("playing") && !document.getElementById("sgBtn").classList.contains("lt-play-shown")
@@ -21055,7 +20925,7 @@ if(document.fonts && document.fonts.load){
     const waitLoaded = (n)=>{
       if(document.body.classList.contains("loaded") || n > 60){
         setTimeout(()=>{
-          if(!greetingPlayed && !cells[0].classList.contains("vh-in")) run(false);
+          if(!cells[0].classList.contains("vh-in")) run(false);
         }, 900);
       } else setTimeout(()=>waitLoaded(n + 1), 100);
     };
