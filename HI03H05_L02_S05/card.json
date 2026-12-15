@@ -348,6 +348,7 @@
     "img": "scn_reena_school",
     "emoji": "🏫",
     "cues": [],
+    "name_at": 3.4,
     "no_heading": true,
     "img_motion": "scn_reena_school_motion"
    }
@@ -376,6 +377,7 @@
     ],
     "tip": "क्या, कहाँ, कौन, कब और क्यों जैसे शब्द प्रश्न पूछते हैं।",
     "tip_audio": "vo_t1b_tip",
+    "name_at": 0.3,
     "no_heading": true,
     "img_motion": "scn_naam_poochna_motion"
    }
@@ -402,6 +404,7 @@
     "cues": [],
     "tip": "और से पहले अल्प विराम नहीं लगता।",
     "tip_audio": "vo_t1c_tip",
+    "name_at": 0.3,
     "no_heading": true,
     "img_motion": "obj_sabziyaan_motion"
    }
@@ -1062,7 +1065,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=592c71d2bbc0",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=f7319db24fd2",
     "auto_next": true
    }
   },

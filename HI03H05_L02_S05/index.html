@@ -6207,6 +6207,7 @@ body, button, input{ font-family:var(--font-hi); }
     "img": "scn_reena_school",
     "emoji": "🏫",
     "cues": [],
+    "name_at": 3.4,
     "no_heading": true,
     "img_motion": "scn_reena_school_motion"
    }
@@ -6235,6 +6236,7 @@ body, button, input{ font-family:var(--font-hi); }
     ],
     "tip": "क्या, कहाँ, कौन, कब और क्यों जैसे शब्द प्रश्न पूछते हैं।",
     "tip_audio": "vo_t1b_tip",
+    "name_at": 0.3,
     "no_heading": true,
     "img_motion": "scn_naam_poochna_motion"
    }
@@ -6261,6 +6263,7 @@ body, button, input{ font-family:var(--font-hi); }
     "cues": [],
     "tip": "और से पहले अल्प विराम नहीं लगता।",
     "tip_audio": "vo_t1c_tip",
+    "name_at": 0.3,
     "no_heading": true,
     "img_motion": "obj_sabziyaan_motion"
    }
@@ -6921,7 +6924,7 @@ body, button, input{ font-family:var(--font-hi); }
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=592c71d2bbc0",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=f7319db24fd2",
     "auto_next": true
    }
   },
@@ -20593,7 +20596,9 @@ if(document.fonts && document.fonts.load){
       });
       wrap.appendChild(name); wrap.appendChild(pic); wrap.appendChild(eg);
       host.appendChild(wrap);
-      const all = [A(slide, "prompt"), clip(d.name_audio), clip(d.when_audio), clip(d.example_audio)].concat(d.tip_audio ? [clip(d.tip_audio)] : []);
+      /* 2026-12-15 «दूसरी बार न बोले»: the prompt already says «यह है <name>», so with name_at the name clip is not played again */
+      const nameClip = typeof d.name_at === "number" ? null : clip(d.name_audio);
+      const all = [A(slide, "prompt"), nameClip, clip(d.when_audio), clip(d.example_audio)].concat(d.tip_audio ? [clip(d.tip_audio)] : []).filter(Boolean);
 
       state.ownsAudio = true; state.demoRunning = true; setNavActive(false); mood("teach");
       let finished = false;
@@ -20606,10 +20611,17 @@ if(document.fonts && document.fonts.load){
         state.replayAudio = ()=> sayAll(all, ()=>{});
         navOn(slide, ()=> completeSlide(true));
       };
+      /* 2026-12-15 «jab bole 'yah hai prashnavachak chihn' tabhi sign aa jaye»: the pill pops while the prompt says
+         «यह है …» (data.name_at: seconds into the prompt clip), not after the prompt has ended */
+      let popped = false;
+      const pop = ()=>{ if(popped || !alive()) return; popped = true;
+        name.classList.remove("cm-hide"); name.classList.add("cm-pop"); sfxPopSoft(); };
+      if(typeof d.name_at === "number") setTimeout(pop, Math.round(d.name_at * 1000));
       say(A(slide, "prompt"), ()=>{
         if(!alive()) return;
-        name.classList.remove("cm-hide"); name.classList.add("cm-pop"); sfxPopSoft();
-        say(clip(d.name_audio), ()=>{ if(!alive()) return;
+        pop();
+        const afterName = (fn)=> nameClip ? say(nameClip, fn) : fn();
+        afterName(()=>{ if(!alive()) return;
           pic.classList.add("is-on");
           say(clip(d.when_audio), ()=>{ if(!alive()) return;
             pic.classList.remove("is-on");
