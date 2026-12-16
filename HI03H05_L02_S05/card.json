@@ -509,7 +509,9 @@
     "emoji": "🏠",
     "hint3_hand": true,
     "tap_only": true,
-    "auto_next": true
+    "talk_motion": true,
+    "auto_next": true,
+    "img_motion": "scn_kahan_rehte_motion"
    }
   },
   {
@@ -752,7 +754,9 @@
     "before": "आप कहाँ जा रहे हैं।",
     "line_audio": "vo_t2_line",
     "img": "scn_kahan_ja_rahe",
-    "emoji": "🎒"
+    "emoji": "🎒",
+    "talk_motion": true,
+    "img_motion": "scn_kahan_ja_rahe_motion"
    }
   },
   {
@@ -1066,7 +1070,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=87fe62f2bade",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=03b3cbb3138e",
     "auto_next": true
    }
   },
