@@ -50,7 +50,8 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   color:#463004;background:#ffd36a;border-color:#dfac43;font-size:clamp(20px,2.4cqw,37px)}
 #acts .big:disabled{background:#fff6dd;border-color:#e6cd93}
 #acts [hidden],#read-sentence[hidden]{display:none}
-#pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb}
+#pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb;
+  position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 2026-12-17: the marks hang under the helicopter now */
 #pick .btn{width:clamp(44px,4.4cqw,70px);color:#5d2b79}
 #pick .btn.sel{border-color:#5d2b79;background:#f5e9fe}
 #pick .btn.glow{outline:3px solid #e59b25;outline-offset:1px}
@@ -121,6 +122,8 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 @keyframes next-step{50%{transform:scale(1.09);box-shadow:0 0 0 7px #ffd36a99}}
 @media(prefers-reduced-motion:reduce){.btn.route-next,.btn.act-next{animation:none;outline:3px solid #e59b25}}
 @media(orientation:portrait){#instructions{flex:none}#hud{justify-content:space-between}}
+/* 2026-12-17: no speaker button top-left and no sentence strip at the bottom (the user: «ya sab nahi chahiye game mein») */
+#spk,#readout{display:none!important}
 </style>
 </head>
 <body>
@@ -563,7 +566,7 @@ const FlightWorld = (() => {
    Hints for every mark: 1 shake + «फिर से कोशिश कीजिए।» · 2 the clue for the mark · 3 the right board (village) or the right
    mark's button (city) glows, the others lock; no praise after a Hint-3 finish. No score, no timer.
    The lesson unlocks आगे on the swiftee:game_done message. */
-const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "बाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "guide_drop": "गाय खेत में घास खाती है। अब गिराइए दबाइए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और उठाइए दबाकर ग़लत चिह्न उठाइए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full5": "बच्चे मैदान में खेल रहे हैं।", "read5": "बच्चे मैदान में खेल रहे हैं", "full6": "मैदान में गेंद, बल्ला और रस्सी है।", "read6": "मैदान में गेंद बल्ला और रस्सी है", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं", "full10": "क्या यह रेलगाड़ी दिल्ली जाती है?", "read10": "क्या यह रेलगाड़ी दिल्ली जाती है"};
+const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "दाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "guide_drop": "गाय खेत में घास खाती है। अब गिराइए दबाइए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और सही चिह्न पर टैप कीजिए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full5": "बच्चे मैदान में खेल रहे हैं।", "read5": "बच्चे मैदान में खेल रहे हैं", "full6": "मैदान में गेंद, बल्ला और रस्सी है।", "read6": "मैदान में गेंद बल्ला और रस्सी है", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं", "full10": "क्या यह रेलगाड़ी दिल्ली जाती है?", "read10": "क्या यह रेलगाड़ी दिल्ली जाती है"};
 const VILLAGE = [{"n": 1, "gapAt": 5, "want": "।", "x": 640, "y": 500, "words": ["गाय", "खेत", "में", "घास", "खाती", "है"]}, {"n": 2, "gapAt": 3, "want": "?", "x": 1150, "y": 477, "words": ["आपका", "घर", "कहाँ", "है"]}, {"n": 3, "gapAt": 5, "want": "?", "x": 1640, "y": 500, "words": ["नाव", "में", "कितने", "लोग", "बैठे", "हैं"]}, {"n": 4, "gapAt": 2, "want": ",", "x": 2180, "y": 540, "words": ["पानी", "में", "बतख", "मछली", "और", "मेंढक", "हैं।"]}, {"n": 5, "gapAt": 5, "want": "।", "x": 2720, "y": 500, "words": ["बच्चे", "मैदान", "में", "खेल", "रहे", "हैं"]}, {"n": 6, "gapAt": 2, "want": ",", "x": 3260, "y": 540, "words": ["मैदान", "में", "गेंद", "बल्ला", "और", "रस्सी", "है।"]}];
 const CITY = [{"n": 7, "gapAt": 3, "want": "?", "x": 640, "y": 500, "words": ["बस", "अड्डा", "कहाँ", "है"], "shown": "।"}, {"n": 8, "gapAt": 5, "want": "।", "x": 1260, "y": 540, "words": ["शहर", "में", "बहुत", "ऊँची", "इमारतें", "हैं"], "shown": "?"}, {"n": 9, "gapAt": 2, "want": ",", "x": 1900, "y": 500, "words": ["दुकान", "में", "कपड़े", "जूते", "और", "खिलौने", "हैं।"], "shown": "।"}, {"n": 10, "gapAt": 5, "want": "?", "x": 2520, "y": 540, "words": ["क्या", "यह", "रेलगाड़ी", "दिल्ली", "जाती", "है"], "shown": "।"}];
 const NAME = { "।": "purn", "?": "prashn", ",": "alp" };
@@ -599,7 +602,7 @@ function say(key, cb, queue){ if(!queue) voStop(); voQ.push({ key, cb }); voNext
 const speaking = () => !!voCur || voQ.length > 0;
 /* Spoken instructions retain their full wording. Show a brief cue during play. */
 const SHORT_CUES = {
-  guide_fly:"बाएँ तीर दबाइए।", guide_drop:"गिराइए दबाइए।",
+  guide_fly:"दाएँ तीर दबाइए।", guide_drop:"गिराइए दबाइए।",
   rope_purn:"", rope_prashn:"", rope_alp:"",
   miss:"खाली जगह वाले वाक्य के ऊपर जाइए।", no_wrong:"ग़लत चिह्न वाले वाक्य के ऊपर जाइए।",
   city_intro:"ग़लत चिह्न उठाइए।", picked:"सही चिह्न चुनिए।",
@@ -667,7 +670,7 @@ function musicOn(on){
 function rotorOn(on){
   const c = acx(); if(!c) return;
   if(AUDIO_FILES.includes('sfx_gm_rotor')){                 // a recorded rotor loop replaces the made-up one
-    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; a.preservesPitch = false; rotor = { a }; setAmbience(); a.play().catch(() => {}); }
+    if(on && !rotor){ const a = new Audio('assets/Audio/sfx_gm_rotor.ogg'); a.loop = true; a.preservesPitch = false; rotor = { a }; setAmbience(); a.play().catch(() => { if(rotor && rotor.a === a) rotor = null; }); }
     else if(!on && rotor && rotor.a){ rotor.a.pause(); rotor = null; setAmbience(); }
     return;
   }
@@ -694,7 +697,7 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "swiftee_ladder_climb", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
 const artNames = new Set(ART_FILES);
@@ -753,7 +756,7 @@ function talkFrame(){
 /* ---------- the two maps ---------- */
 function makeBoards(list, city){
   return list.map((s, i) => ({ n: s.n, words: s.words, gapAt: s.gapAt, want: s.want, shown: s.shown || null,
-    x: s.x, y: s.y, z: i % 2 ? 4.7 : -4.7, w: 0, h: 92, filled: false, open: !city, removed: false, city, shake: 0, flash: 0 }));
+    x: s.x, y: s.y, z: i % 2 ? 4.7 : -4.7, w: 0, h: 92, filled: false, open: true, removed: !!city, city,   /* 2026-12-17: city gaps start empty too, no wrong mark */ shake: 0, flash: 0 }));
 }
 /* 2026-12-15 «helicopter thoda bada»: 1.6 -> 1.95, the pad grows with it */
 const INTRO_PAD = {x:1060, y:730, width:565};
@@ -768,14 +771,17 @@ const SIDE_FLIGHT_SCALE = 1.5, BOARD_Y = 468;
 const VILLAGE_SCENES = { field:390, house:1235, boat:2110, pond:2940, playground:3933, sports:4800 };
 const SIDE_ROUTES = {
   village: { width: 5267, boardX: Object.values(VILLAGE_SCENES) },
-  city: { width: 4733, boardX: [600, 1500, 2400, 3367] },
+  city: { width: 5150, boardX: [600, 1500, 2400, 3367] },   // wider: the landing park sits past the last sentence
 };
 /* 2026-12-16 «door-door, bachchon ko udne ka mauka»: the scenes keep their own layout and LONG px of open flight are put in
    between two sentences, at these cuts (world px before stretching). spread() gives the final place of any x. */
 const LONG = 1400;
+/* 2026-12-17 «title se ude to thodi door free space»: the village starts START px further on, so after the take-off
+   there is open sky with a star trail before the first sentence */
+const START = { village: 3700, city: 2600 };   // the city too opens with free sky (2026-12-17 «same jab city mein jaye»)   // 2026-12-17 «thoda aur title se aage uda»: was 2400
 const CUTS = { village: [1480,2815,3905,5490,6690,7845], city: [1835,3180,4670] };
-const spread = (place,x) => x + LONG*CUTS[place].filter(cut=>cut<x).length;
-const gapStart = (place,i) => CUTS[place][i] + LONG*i;
+const spread = (place,x) => x + START[place] + LONG*CUTS[place].filter(cut=>cut<x).length;
+const gapStart = (place,i) => CUTS[place][i] + START[place] + LONG*i;
 function useSideRoutes(){
   for(const [place, route] of Object.entries(MAPS)){
     const side = SIDE_ROUTES[place];
@@ -815,7 +821,7 @@ $('flight-world').addEventListener('webglcontextlost', () => {
 });
 
 /* board text layout: words with one gap (the mark after word gapAt), measured once the font is in */
-const FS = 46, GAPW = 62, PADX = 30;
+const FS = 54, GAPW = 70, PADX = 32;   // 2026-12-17 «question thoda aur bada» (was 46 / 62)
 function layout(b){
   ctx.font = '800 ' + FS + 'px ' + FONT;
   const sp = ctx.measureText(' ').width;
@@ -841,15 +847,19 @@ let mode = 'intro';            // intro | boarding | takeoff | play | travel | f
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let boardingTime = 0, liftOff = 0;
 const awaitingPilot = () => mode === 'intro' || mode === 'boarding';
-const pilotSeated = () => !awaitingPilot() || boardingTime >= WALK_TIME + CLIMB_TIME;
+const pilotSeated = () => fall?.ladder ? fall.t < .24 || fall.t >= .88 :
+  !awaitingPilot() || boardingTime >= WALK_TIME + CLIMB_TIME;
 const boardEntrance = () => awaitingPilot() ? 0 : mode === 'takeoff' ? ease(clamp((liftOff-.42)/.58,0,1)) : 1;
-const helicopterScale = () => awaitingPilot() ? INTRO_HELI_SCALE : mode === 'takeoff' ? lerp(INTRO_HELI_SCALE,1,ease(liftOff)) : 1;
+let landingGrow = 0;                 // 2026-12-17 «Swiftee thoda bada jab neeche utra»: 0 in flight, 1 on the landing pad
+const LANDING_HELI_SCALE = 1;      // grow on landing switched off: «bada» was about Swiftee on the ladder
+const helicopterScale = () => awaitingPilot() ? INTRO_HELI_SCALE : mode === 'takeoff' ? lerp(INTRO_HELI_SCALE,1,ease(liftOff))
+  : mode === 'finish' ? lerp(1,LANDING_HELI_SCALE,ease(landingGrow)) : 1;
 let part = 'village';
 let rope = null;
 let misses = 0;
 let busy = false, fall = null, toss = null, hoverB = null, hoverT = 0;
 let reaction = null, firstBoardRead = false, hintedBoard = null;
-const MIN_FLIGHT_Y = 108, MAX_FLIGHT_Y = 345;
+const MIN_FLIGHT_Y = 96, MAX_FLIGHT_Y = 345;   // 2026-12-17 «thoda aur upar tak ud sake» (was 108)
 const ZOOM_ANCHOR_Y = 535;
 let camX = 0, cameraZoom = 1, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
 function sideCamera(){
@@ -877,6 +887,10 @@ const firstDelivery = ()=>part === 'village' && !map.boards[0].filled ? map.boar
 const STAR_PATHS = [k=>240+90*Math.sin(k*Math.PI*2), k=>330-190*Math.sin(k*Math.PI), k=>240+90*Math.cos(k*Math.PI*3), k=>150+175*Math.sin(k*Math.PI), k=>240-90*Math.sin(k*Math.PI*2)];
 const STARS = Object.fromEntries(Object.keys(CUTS).map(place=>[place,CUTS[place].flatMap((_,g)=>
   Array.from({length:12},(_,i)=>({x:gapStart(place,g)+40+i*120,y:STAR_PATHS[(g+(place==='city'?2:0))%5](i/11),got:0})))]));
+for(const [place,from] of [['village',1420],['city',420]]){                 // the first free flight of each part
+  const count = Math.round((START[place]-200-from)/125);
+  STARS[place].unshift(...Array.from({length:count},(_,i)=>({x:from+i*125,y:250-95*Math.sin(i/(count-1)*Math.PI*2),got:0})));
+}   // the first free flight
 let starCount = 0, starPop = 0, starRun = 0, starAt = -9;
 function starChime(){
   const c = acx(); if(!c) return;
@@ -974,7 +988,7 @@ function routeGoal(isVisible){
 }
 const canDrop = board => board && !board.filled && board.open;
 const canLift = board => part === 'city' && board && !board.removed && !repairBoard();
-const canChoose = board => part === 'city' && canDrop(board);
+const canChoose = board => part === 'city' && board && !board.filled;   // 2026-12-17: no उठाइए, the choices show straight away
 const gapCenter = b=>b.x - b.w / 2 + b.gapX + PADX + GAPW/2;
 
 /* ---------- controls ---------- */
@@ -1013,7 +1027,6 @@ addEventListener('keydown', e => {
   }
   if(e.target instanceof HTMLButtonElement && (e.key === ' ' || e.key === 'Enter')) return;
   if(e.key === ' ' || e.key === 'Shift'){ e.preventDefault(); if(!e.repeat) doDrop(); }   // Shift also drops (asked 2026-12-10 «shift dabane pe gir jaye chihn»)
-  else if(e.key === 'Enter' && part === 'city'){ e.preventDefault(); if(!e.repeat) doLift(); }
 });
 addEventListener('keyup', e => { const key=flightKey(e); if(key){ keys[key]=false; $(key).classList.remove('down'); } });
 $('drop').onclick = () => doDrop();
@@ -1047,8 +1060,8 @@ function setButtons(){
   $('lift').disabled = !ready || !canLift(board);
   $('drop').classList.toggle('act-next',!$('drop').disabled && !!canDrop(board));
   $('lift').classList.toggle('act-next',!$('lift').disabled);
-  $('drop').hidden = part === 'city' && !repair;
-  $('lift').hidden = part !== 'city' || !!repair;
+  $('drop').hidden = part === 'city';
+  $('lift').hidden = true;         // 2026-12-17: city has no उठाइए step any more
   $('readout').hidden = !playing || !readBoard;
   $('readout').classList.toggle('in-flight',showInFlight);
   $('read-sentence').hidden = !readBoard;
@@ -1085,14 +1098,21 @@ for(const [mark,name] of Object.entries(markNames)){
   button.setAttribute('aria-pressed','false');
   button.onclick = ()=>{
     if(busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
-    acx(); sfx('tap', .5); rope = mark; heli.swingV += .8;
+    acx(); sfx('tap', .5); rope = mark; heli.swingV += .3;
     for(const item of $('pick').children){
       item.classList.toggle('sel',item===button);
       item.setAttribute('aria-pressed',String(item===button));
     }
     setButtons();
+    swapOut(boardUnder());        // the wrong mark flies off by itself
+    doDrop();                     // 2026-12-17 «sahi par tap kare to neeche apne aap utar ke lag jaye»
   };
   $('pick').appendChild(button);
+}
+function swapOut(b){
+  if(!b || b.removed) return;
+  b.removed = true; b.open = true;
+  toss = { m: b.shown, x: b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, y: b.y + 46, z: b.z, vx: 380, vy: -620, r: 0 };
 }
 function pickGlow(mark){
   for(const option of $('pick').children){
@@ -1116,6 +1136,10 @@ function doDrop(){
   busy = true; setButtons();
   const right = b.want === rope;
   fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: flightDrawY()+158, sz: heli.z };
+  if(right && !worldView && !reducedMotion){
+    fall.ladder = { x:heli.x, y:heli.y };
+    heli.vx = heli.vy = heli.swing = heli.swingV = 0;
+  }
   sfx('drop', .5);
 }
 function landed(f){
@@ -1133,11 +1157,12 @@ function landed(f){
     showFeedback('शाबाश!');
     say('full' + b.n);
     if(!activeBoards().length && part === 'city') say('ok',null,true);   // the village has its own शाबाश in village_done
-    setTimeout(() => { busy = false; nextMark(); }, 720);
+    if(!f.ladder) setTimeout(() => { busy = false; nextMark(); }, 720);
   } else {
     /* the mark bounces back up to the rope, the board shakes */
     b.shake = 1; sfx('wrong', .5);
     misses++;
+    if(part === 'city'){ rope = null; for(const option of $('pick').children){ option.classList.remove('sel'); option.setAttribute('aria-pressed','false'); } }
     const correctBoard = part === 'village' ? activeBoards().find(board=>board.want===f.m) : b;
     const want = correctBoard.want;
     const after = () => { busy = false; setButtons(); };
@@ -1195,11 +1220,15 @@ function finish(){
   mode = 'finish'; $('game').classList.add('landing'); setButtons(); clearFlightKeys();
   sfx('win', .6);
   if(!worldView) map.pad = sideX(CITY_LANDING.x);
-  heli.target = { x: map.pad, y: cityPadY()-82 };
+  heli.target = { x: map.pad, y: cityPadY()-82*(worldView ? 1 : LANDING_HELI_SCALE) };
 }
 function cityPadY(){ return worldView ? map.ground+8 : CITY_LANDING.y; }
 function landedHome(){
-  rotorOn(false); musicOn(false);
+  knock(95, .35, .45);
+  const spin = rotor?.a;
+  if(spin){ let k = 1; const down = setInterval(() => { k -= .08; if(k <= 0 || spin.paused){ clearInterval(down); rotorOn(false); return; }
+    spin.volume = Math.max(0, spin.volume*.86); spin.playbackRate = Math.max(.5, .5 + .5*k); }, 90); }
+  musicOn(false);
   $('endTxt').textContent = (LINES.finish || '').split('|')[0];
   $('end').classList.add('show');
   tell('finish', () => { try{ parent.postMessage({ type: 'swiftee:game_done', game: 'chinh_udaan' }, '*'); }catch(e){} });
@@ -1215,8 +1244,26 @@ if(ART_FILES.includes('title_swiftee_udaan')){
   image.src = 'assets/Art/title_swiftee_udaan.webp';
 }
 let introStarted = false;
+/* 2026-12-17 dev/QA: ?level=village or ?level=city starts that level straight away (no title, no take-off) */
+const START_LEVEL = new URLSearchParams(location.search).get('level');
+function jumpToLevel(place){
+  introStarted = true; voStop();
+  mode = 'play'; liftOff = 1; boardingTime = WALK_TIME + CLIMB_TIME + CLOSE_TIME;
+  heli.landed = false; heli.y = 250; heli.vx = heli.vy = 0;
+  flightTitle.hidden = true;
+  $('game').classList.remove('opening','title-visible','title-exit');
+  if(place === 'city'){
+    MAPS.village.boards.forEach(board=>{ board.filled = true; });
+    part = 'city'; map = MAPS.city; heli.x = 140; camX = 0; rope = null; reaction = null;
+    progress(); setButtons(); tell('city_intro');
+  } else {
+    heli.x = INTRO_PAD.x + 160; camX = clamp(heli.x-VW/2,0,map.W-VW);
+    progress(); setButtons(); nextMark();
+  }
+}
 function beginIntro(){
   if(introStarted) return;
+  if(START_LEVEL === 'village' || START_LEVEL === 'city'){ jumpToLevel(START_LEVEL); return; }
   introStarted = true;
   $('game').classList.add('title-visible');
   say('intro', played => {
@@ -1236,6 +1283,47 @@ function startSounds(){
 }
 addEventListener('pointerdown', startSounds);
 addEventListener('keydown', startSounds);
+/* 2026-12-17 «helicopter ki awaaz bilkul nahi aa rahi»: whenever the helicopter is up and its sound is not playing
+   (the browser blocked it, or it was never allowed to start), the next tap or key brings it back */
+function wakeRotor(){
+  if(awaitingPilot() || heli.landed) return;
+  acx();
+  if(!rotor) rotorOn(true);
+  else if(rotor.a && rotor.a.paused) rotor.a.play().catch(() => {});
+  if(!music) musicOn(true);
+}
+addEventListener('pointerdown', wakeRotor);
+addEventListener('keydown', wakeRotor);
+/* small sounds made on the spot: a wooden tap for each ladder rung, a soft thud when the helicopter touches down */
+function knock(pitch, length, level){
+  const c = acx(); if(!c) return;
+  const tone = c.createOscillator(), volume = c.createGain(), at = c.currentTime;
+  tone.type = 'triangle'; tone.frequency.setValueAtTime(pitch,at); tone.frequency.exponentialRampToValueAtTime(pitch*.55,at+length);
+  volume.gain.setValueAtTime(level,at); volume.gain.exponentialRampToValueAtTime(.001,at+length);
+  tone.connect(volume); volume.connect(c.destination); tone.start(at); tone.stop(at+length+.02);
+}
+let lastStep = -1, lastLift = 0;
+function flightSounds(dt){
+  /* the rotor follows the stick: higher and louder going up or fast, lower going down */
+  if(rotor?.a && !rotor.a.paused && !heli.landed && (mode === 'play' || mode === 'travel' || mode === 'finish')){
+    const climb = clamp(-heli.vy/380,-1,1), pace = clamp(Math.abs(heli.vx)/640,0,1);
+    const rate = clamp(1 + .2*climb + .1*pace, .75, 1.3);
+    rotor.a.playbackRate = lerp(rotor.a.playbackRate || 1, rate, Math.min(1,dt*5));
+    rotor.a.volume = voCur ? .2 : clamp(.55 + .25*Math.abs(climb) + .15*pace, 0, 1);
+  }
+  /* a soft whoosh each time the helicopter starts to climb or dive */
+  const lift = mode === 'play' ? keys.up - keys.down : 0;
+  if(lift && lift !== lastLift) sfx('whoosh', .22);
+  lastLift = lift;
+  /* the ladder: a rattle as it drops, a wooden tap for every step Swiftee takes */
+  if(fall?.ladder){
+    const t = fall.t, climb = ease(clamp((t-.24)/.28,0,1)) * ease(clamp((.88-t)/.27,0,1));
+    const step = t < .24 ? -1 : Math.floor(climb*14);
+    if(!fall.rattle){ fall.rattle = true; sfx('whoosh', .35); }
+    if(step >= 0 && step !== lastStep) knock(step%2 ? 430 : 360, .09, .16);
+    lastStep = step;
+  } else lastStep = -1;
+}
 
 /* ---------- update ---------- */
 function update(dt){
@@ -1270,6 +1358,10 @@ function update(dt){
       setButtons();
       nextMark();
     }
+  } else if(fall?.ladder){
+    const approach = ease(clamp(fall.t/.24,0,1));
+    heli.x = lerp(fall.ladder.x,gapCenter(fall.b)-29,approach);
+    heli.y = lerp(fall.ladder.y,Math.min(fall.ladder.y,245),approach);
   } else if(mode === 'play' || mode === 'travel'){
     /* firm brakes: a child lets go over the sentence and the helicopter stops there (~120 px of glide) */
     const forward = keys.up - keys.down, sideways = keys.right - keys.left;
@@ -1318,9 +1410,10 @@ function update(dt){
       heli.vx = lerp(heli.vx,0,dt*6);
       heli.x = lerp(heli.x,T.x,dt*6);
       heli.y = lerp(heli.y,T.y,dt*1.6);
+      landingGrow = Math.min(1,landingGrow+dt*.9);
       if(Math.abs(T.y-heli.y) < 4){
         heli.x = T.x; heli.y = T.y; heli.vx = 0;
-        heli.landed = true; heli.target = null; landedHome();
+        heli.landed = true; heli.target = null; landingGrow = 1; landedHome();
       }
     } else {
       heli.vx = lerp(heli.vx,clamp(dx*2.2,-460,460),dt*3);
@@ -1328,7 +1421,7 @@ function update(dt){
       heli.y = lerp(heli.y,240,dt*2);
     }
   }
-  collectStars(dt);
+  collectStars(dt); flightSounds(dt);
   heli.cheer = Math.max(0, (heli.cheer || 0) - dt);
   heli.tilt = lerp(heli.tilt, heli.vx / 560 * .2, dt * 6);
   /* the rope swings against the motion */
@@ -1341,11 +1434,22 @@ function update(dt){
     camX = lerp(camX, aim * cameraFollow, 1-Math.exp(-dt*5.5));
   }
   const flightZoom = mode === 'play' && !worldView && !reducedMotion;
-  const zoomTarget = flightZoom ? clamp(1+(heli.y-250)*(heli.y<250 ? .0022 : .00125),.78,1.1) : 1;
+  const zoomTarget = flightZoom ? clamp(1+(heli.y-250)*(heli.y<250 ? .0026 : .00125),.56,1.1) : 1;
   cameraZoom = lerp(cameraZoom,zoomTarget,Math.min(1,dt*7));
 
   /* the mark falls into the gap */
-  if(fall){
+  if(fall?.ladder){
+    fall.t = Math.min(1,fall.t + dt/2.65);
+    if(fall.t >= .61 && !fall.placed){
+      fall.placed = true;
+      landed(fall);
+    }
+    if(fall.t === 1){
+      fall = null;
+      busy = false;
+      nextMark();
+    }
+  } else if(fall){
     fall.t += dt / .5;
     if(fall.t >= 1 && !fall.back){
       if(fall.right){ const f = fall; fall = null; landed(f); }
@@ -1403,9 +1507,9 @@ const CITY_SET = laidOut('city',[
   ['building_3',130,712,360],['tree',470,716,200],['bus_stop',900,752,158],
   ['building_1',1360,712,470],['building_2',1690,712,420],
   ['building_2',2735,712,480],['building_1',3040,712,430],
-  ['shop',4180,752,300],['building_4',4540,712,380],
-  ['station',5640,728,280],
-  ['building_1',5960,712,410],['shop',6225,748,300],['building_2',6880,712,440],
+  ['shop',4250,752,300],['building_4',4580,712,380],
+  ['station',5700,728,280],
+  ['building_1',5960,712,410],['shop',6225,748,300],['building_2',6880,712,440],['tree',7560,716,230],
 ],[
   [['building_3',360,712,350],['tree',1010,716,210]],
   [['tree',330,716,210],['building_4',980,712,370]],
@@ -1430,11 +1534,13 @@ function drawGround(view,from,stops){
   stops.forEach(([at,tone])=>fill.addColorStop(at,tone));
   ctx.fillStyle = fill; ctx.fillRect(view.left-2,from,view.width+4,VH-from+4);
 }
+const SHOW_CLOUDS = false;
 function drawSky(view,stops,clouds){
   const top = -view.top/view.zoom-4;
   const sky = ctx.createLinearGradient(0,Math.min(0,top),0,700);
   stops.forEach(([at,tone])=>sky.addColorStop(at,tone));
   ctx.fillStyle = sky; ctx.fillRect(view.left-2,top,view.width+4,720-top);
+  if(!SHOW_CLOUDS) return;   // 2026-12-17 «cloud bhi hatao»: a plain sky, only the stars up there
   ctx.save(); ctx.globalAlpha *= clouds;
   const drift = reducedMotion ? 0 : time*5;
   [[150,150,70],[760,96,52],[1290,215,64],[1850,130,58]].forEach(([x,y,height],i)=>{
@@ -1448,17 +1554,18 @@ function drawVillageScene(view){
   ctx.save(); ctx.globalAlpha *= .5; tileStrip('bg_village_hills',view,694,112,.35); ctx.restore();   // far away, so paler than the things in front
   drawGround(view,676,[[0,'#a5d355'],[.35,'#86c443'],[1,'#5fa332']]);
   /* ploughed field beside the cow, the mud path through the houses, grass tufts and flowers */
-  if(inView(view,600,620)){
+  const field = START.village;
+  if(inView(view,field+600,620)){
     ctx.save(); ctx.lineCap='round'; ctx.globalAlpha *= .55;
-    for(let row=0;row<4;row++) for(let x=330;x<900;x+=34){
+    for(let row=0;row<4;row++) for(let x=field+330;x<field+900;x+=34){
       const y=702+row*15; ctx.strokeStyle=row%2?'#d9b53c':'#c9a22f'; ctx.lineWidth=4;
       ctx.beginPath(); ctx.moveTo(x+row*9,y); ctx.lineTo(x+row*9-5,y-15); ctx.moveTo(x+row*9,y); ctx.lineTo(x+row*9+6,y-14); ctx.stroke();
     }
     ctx.restore();
   }
-  for(const [from,to] of [[1000,spread('village',2100)],[spread('village',4800),map.W+100]]){
+  for(const [from,to] of [[spread('village',1000),spread('village',2100)],[spread('village',4800),map.W+100]]){
     ctx.strokeStyle='#c99657'; ctx.lineWidth=46; ctx.lineCap='round';
-    const path=new Path2D(); if(from===1000){ path.moveTo(880,940); path.quadraticCurveTo(905,800,1000,786); } else path.moveTo(from,786);
+    const path=new Path2D(); if(from===spread('village',1000)){ path.moveTo(field+880,940); path.quadraticCurveTo(field+905,800,from,786); } else path.moveTo(from,786);
     for(let x=from;x<to;x+=240) path.quadraticCurveTo(x+120,786+(x/240%2<1?-16:16),Math.min(x+240,to),786);
     ctx.stroke(path); ctx.strokeStyle='#e2b678'; ctx.lineWidth=34; ctx.stroke(path);
   }
@@ -1484,6 +1591,12 @@ function drawCityScene(view){
   if(inView(view,(railFrom+railTo)/2,(railTo-railFrom)/2)){                                       // the railway in front of the station
     ctx.fillStyle='#7c6256'; for(let x=railFrom+10;x<railTo-10;x+=30) ctx.fillRect(x,714,17,13);
     ctx.fillStyle='#4b4f5c'; ctx.fillRect(railFrom,713,railTo-railFrom,5);
+  }
+  const parkX = sideX(CITY_LANDING.x);
+  if(inView(view,parkX,330)){                                      // the landing park: grass and flowers off the road
+    rr(parkX-300,700,600,112,34,'#6fb94f','#4f8e38',4);
+    rr(parkX-286,708,572,40,24,'#8fd06a');
+    for(let i=0;i<9;i++){ const fx=parkX-262+i*65, fy=790-(i%2)*10; for(let q=0;q<5;q++) ell(fx+Math.cos(q*1.257)*5,fy+Math.sin(q*1.257)*5,4.5,4.5,['#ff8fb0','#ffd23f','#ffffff'][i%3]); ell(fx,fy,3.5,3.5,'#f39a1e'); }
   }
   drawSet(CITY_SET,view);
   put('train',sideX(CITY_TRAIN.x),CITY_TRAIN.railY,CITY_TRAIN.height);
@@ -1663,7 +1776,7 @@ function drawRiverCurrent(clock){
   ctx.lineCap = 'round';
   for(let i=0;i<60;i++){
     const phase = (clock*.19+i*.317)%1;
-    const x = 1100+(i*337)%4100+phase*105;
+    const x = (START.village+1650)/SIDE_FLIGHT_SCALE+(i*337)%4100+phase*105;
     const y = 708+(i*73)%185+phase*30;
     const width = 26+(i*11)%73;
     const opacity = Math.sin(phase*Math.PI)*.42;
@@ -1701,7 +1814,7 @@ function drawRiverFallback(G){
   ctx.restore();
 }
 const CITY_TRAIN = { x: 3367, railY: 716, height: 92 };
-const CITY_LANDING = { x: 4333, y: 775 };
+const CITY_LANDING = { x: 4800, y: 742 };   // 2026-12-17 «thoda aage, road pe nahi»: a small park past the last sentence
 function drawCity(painted){
   const G=map.ground;
   if(!painted){
@@ -1720,7 +1833,7 @@ function drawCity(painted){
     put('station',sideX(3540),655,159);
     put('shop',sideX(4380),705,177);
   }
-  put('bus',1330,872,140);
+  put('bus',spread('city',1330),872,140);
   const padA = padAlpha();
   if(padA > 0){ ctx.save(); ctx.globalAlpha *= padA; helipad(map.pad,cityPadY()); ctx.restore(); }
 }
@@ -1745,7 +1858,7 @@ function padAlpha(){
   padFade += Math.sign(want - padFade) * Math.min(Math.abs(want - padFade), dt * 2.5);
   return padFade;
 }
-function helipad(x, g){ if(put('helipad', x, g + 34, 70)) return; ell(x, g, 110, 26, '#5E6873'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, g, 84, 18, 0, 0, Math.PI * 2); ctx.stroke();
+function helipad(x, g, size = 70){ if(put('helipad', x, g + 34*size/70, size)) return; ell(x, g, 110, 26, '#5E6873'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, g, 84, 18, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#FFD34D'; ctx.font = '800 30px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('H', x, g + 10); ctx.textAlign = 'left'; }
 
 function boardRect(b){ return { x: b.x - b.w / 2, y: b.y, w: b.w, h: b.h }; }
@@ -1826,7 +1939,8 @@ const occupiedHeliClip = new Path2D('M0 0 H480 V337 H0 Z M218 292 L234 293 H327 
 function drawCabin(hasEmptyCabin){
   const opening = ease(clamp((boardingTime - WALK_TIME + .52) / .52,0,1));
   const closing = ease(clamp((boardingTime - WALK_TIME - CLIMB_TIME) / CLOSE_TIME,0,1));
-  const door = opening * (1-closing);
+  const door = fall?.ladder ? Math.min(ease(clamp(fall.t/.24,0,1)),ease(clamp((1-fall.t)/.12,0,1))) :
+    opening * (1-closing);
   if(!pilotSeated() && !hasEmptyCabin){
     ctx.save();
     ctx.clip(cabinWindow);
@@ -1893,7 +2007,7 @@ function drawIllustratedHeli(body){
   if(!empty) ctx.clip(occupiedHeliClip,'evenodd');
   ctx.drawImage(empty || body,0,0,480,337);
   ctx.restore();
-  if(awaitingPilot()) drawCabin(!!empty);
+  if(awaitingPilot() || fall?.ladder) drawCabin(!!empty);
   drawTailRotor(13,172,.94);
   ctx.restore();
 }
@@ -1925,6 +2039,51 @@ function drawOpeningSwiftie(){
   ctx.restore();
 }
 
+/* 2026-12-17 «city mein uthane ke baad teeno option helicopter ke neeche lage dikhen»: । ? , hang under the hook */
+function choiceSpots(){
+  if(part !== 'city' || worldView || mode !== 'play' || busy || fall || hookAnim || rope) return [];
+  const board = boardUnder();
+  if(!canChoose(board)) return [];
+  const k = 1/sideCamera().zoom, hx = heli.x, hy = flightDrawY() + 168*k;
+  return [...$('pick').children].map((option,i)=>({ m: option.dataset.m, button: option, k, x: hx + (i-1)*112*k, y: hy + (i===1 ? 18*k : 0),
+    locked: option.classList.contains('locked'), glow: option.classList.contains('glow') }));
+}
+function drawChoices(){
+  const spots = choiceSpots(); if(!spots.length) return;
+  const hx = heli.x, knot = flightDrawY() + 86/sideCamera().zoom;   // the middle of the skid
+  for(const [i,spot] of spots.entries()){                            // 2026-12-17: a rope only while the three marks show
+    const sway = reducedMotion ? 0 : Math.sin(time*2.4+i*1.3)*3*spot.k;
+    ctx.beginPath(); ctx.moveTo(hx,knot); ctx.lineTo(spot.x+sway,spot.y-32*spot.k);
+    ctx.strokeStyle = '#725033'; ctx.lineWidth = 5*spot.k; ctx.stroke();
+    ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7*spot.k; ctx.stroke();
+    ctx.save(); ctx.globalAlpha *= spot.locked ? .35 : 1;
+    if(spot.glow){ ctx.shadowColor = '#ffcf4a'; ctx.shadowBlur = 26; }
+    markTile(spot.x+sway, spot.y, spot.m, (spot.glow ? 1.12 : 1)*spot.k);
+    ctx.restore();
+  }
+}
+cv.addEventListener('pointerdown', e => {
+  const spots = choiceSpots(); if(!spots.length) return;
+  const r = cv.getBoundingClientRect(), view = sideCamera();
+  const sx = (e.clientX-r.left)/r.width*VW, sy = (e.clientY-r.top)/r.height*VH;
+  const wx = sx/view.zoom + view.left, wy = (sy-view.top)/view.zoom;
+  const hit = spots.find(spot => !spot.locked && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
+  if(hit){ e.preventDefault(); hit.button.click(); }
+});
+function drawMagnet(x, y){
+  ctx.save(); ctx.translate(x, y); ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.arc(0, 0, 17, Math.PI, 0, true);          // the U, opening downward
+  ctx.moveTo(-17, 0); ctx.lineTo(-17, 14); ctx.moveTo(17, 0); ctx.lineTo(17, 14);
+  ctx.strokeStyle = '#5a1414'; ctx.lineWidth = 15; ctx.stroke();
+  ctx.strokeStyle = '#e23b3b'; ctx.lineWidth = 10; ctx.stroke();
+  rr(-24, 12, 14, 11, 3, '#dfe6ee', '#5b6673', 2); rr(10, 12, 14, 11, 3, '#dfe6ee', '#5b6673', 2);   // silver tips
+  if(!reducedMotion) for(let i = 0; i < 3; i++){                  // a little pull, drawn as pulses
+    const k = (time*1.6 + i/3) % 1;
+    ctx.globalAlpha = (1-k)*.55; ctx.strokeStyle = '#ffe27a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 30 + k*16, 8 + k*12, .25*Math.PI, .75*Math.PI); ctx.stroke();
+  }
+  ctx.restore();
+}
 function drawHeli(zoom){
   const x = heli.x, y = flightDrawY();
   const scale = helicopterScale()/zoom, body = art('heli_swiftee');
@@ -1933,7 +2092,8 @@ function drawHeli(zoom){
   let ropeLen = 118, hx = ropeX(), hy = y + 40 + ropeLen;
   if(hookAnim){ const b = hookAnim.b, k = hookAnim.t < .5 ? ease(hookAnim.t * 2) : 1 - ease((hookAnim.t - .5) * 2);
     hx = lerp(hx, b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, k); hy = lerp(hy, b.y + 40, k); }
-  if(!awaitingPilot() && mode !== 'takeoff' && !heli.landed){
+  if(part === 'city' && fall?.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(gapCenter(b), heli.x, k), lerp(b.y + 46, flightDrawY() + 150/sideCamera().zoom, k), fall.m); }
+  if(part !== 'city' && !awaitingPilot() && mode !== 'takeoff' && !heli.landed && !fall?.ladder){
     const mount = scale*(bounce+(body ? 84 : 52));
     ctx.beginPath(); ctx.moveTo(x - Math.sin(heli.tilt)*mount, y + Math.cos(heli.tilt)*mount); ctx.lineTo(hx, hy - 30);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5; ctx.stroke();
@@ -1978,8 +2138,50 @@ function drawHeli(zoom){
   ell(hubX, hubY, 9, 6, '#ffd348'); ctx.lineWidth = 2.5; ctx.strokeStyle = '#073d75'; ctx.stroke();
   ctx.restore();
 }
-function drawFall(){
+function drawLadderDelivery(zoom){
+  const {b,m,t,placed} = fall;
+  /* 2026-12-17 «seedhi thodi chaudi, bas question board tak, Swiftee uske hisaab se bada»: the ladder stops on the
+     board's top edge, Swiftee stands there and puts the mark into the gap below him */
+  const goalX = gapCenter(b), goalY = b.y+46, boardTop = b.y-12;
+  const scale = 1/zoom;
+  const top = flightDrawY()+81*scale;
+  const bottom = lerp(top,boardTop+2,
+    Math.min(ease(clamp(t/.24,0,1)),ease(clamp((1-t)/.12,0,1))));
+  const x = heli.x, halfWidth = 25*scale;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 6*scale;
+  ctx.strokeStyle = '#694425';
+  ctx.beginPath();
+  for(const railX of [x-halfWidth,x+halfWidth]){
+    ctx.moveTo(railX,top); ctx.lineTo(railX,bottom);
+  }
+  ctx.stroke();
+  for(let y=top+16*scale;y<bottom-6;y+=24*scale){
+    rr(x-halfWidth-3*scale,y,2*halfWidth+6*scale,7*scale,3,'#eab46b','#684525',2);
+  }
+  ctx.restore();
+
+  const climb = ease(clamp((t-.24)/.28,0,1)) * ease(clamp((.88-t)/.27,0,1));
+  const feet = lerp(top+120*scale,boardTop+2,climb);
+  const SWIFTEE_H = 132*scale;
+  if(!pilotSeated()){
+    const phase = Math.floor(climb*14)%4;
+    if(!putFrame('swiftee_ladder_climb',2,2,phase,x,feet,SWIFTEE_H)){
+      put('swiftee_wave',x,feet,SWIFTEE_H);
+    }
+  }
+  if(!placed){
+    const fit = ease(clamp((t-.52)/.09,0,1));
+    const carryX = x+44*scale, carryY = feet-62*scale;
+    const approach = ease(clamp(t/.24,0,1));
+    markTile(lerp(lerp(fall.sx,carryX,approach),goalX,fit),
+             lerp(lerp(fall.sy,carryY,approach),goalY,fit),m,lerp(.8,.78,approach)*scale);
+  }
+}
+function drawFall(zoom){
   if(!fall || fall.back) return;
+  if(fall.ladder){ drawLadderDelivery(zoom); return; }
   const b = fall.b, k = ease(fall.t);
   const tx = b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, ty = b.y + 46;
   markTile(lerp(fall.sx, tx, k), lerp(fall.sy, ty, k), fall.m, lerp(1, .8, k));
@@ -2025,9 +2227,7 @@ function drawDeliveryCheck(board){
       ctx.lineTo(sx-r,sy); ctx.lineTo(sx-r*.35,sy-r*.3); ctx.closePath(); ctx.fill();
     }
   }
-  ell(x,y,19,19,'#286447');
-  ctx.beginPath(); ctx.moveTo(x-7,y); ctx.lineTo(x-1,y+6); ctx.lineTo(x+9,y-7);
-  ctx.strokeStyle='#fff'; ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+  /* 2026-12-17: no green tick anywhere in the game, only the sparkle */
   ctx.restore();
 }
 function draw(dt){
@@ -2055,8 +2255,8 @@ function draw(dt){
   }
   if(rope && canDrop(target)) drawGuide(target);
   if(completed) drawDeliveryCheck(completed);
-  drawBirds(view); drawStars(view); drawWind();
-  drawHeli(view.zoom); drawOpeningSwiftie(); drawFall();
+  drawStars(view); drawWind();   // 2026-12-17 «bird nahi chahiye bg mein»: no birds in the open stretches
+  drawHeli(view.zoom); drawChoices(); drawOpeningSwiftie(); drawFall(view.zoom);
   if(toss) { ctx.save(); ctx.translate(toss.x, toss.y); ctx.rotate(toss.r); markTile(0, 0, toss.m, .8); ctx.restore(); }
   ctx.restore();
   drawEdgeArrow(); drawStarCount();

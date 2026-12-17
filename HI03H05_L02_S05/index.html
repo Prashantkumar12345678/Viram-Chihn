@@ -6934,7 +6934,7 @@ body, button, input{ font-family:var(--font-hi); }
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=03b3cbb3138e",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=bd5107c5d9ab",
     "auto_next": true
    }
   },
@@ -20943,7 +20943,9 @@ if(document.fonts && document.fonts.load){
       const d = slide.data || {};
       const wrap = chEl("div", "mg-stage");
       const frame = chEl("iframe", "mg-frame");
-      frame.src = d.src; frame.title = slide.prompt_hi || "game"; frame.setAttribute("allow", "autoplay");
+      frame.src = d.src + (window.__gameLevel ? (d.src.includes("?") ? "&" : "?") + "level=" + window.__gameLevel : "");
+      window.__gameLevel = null;
+      frame.title = slide.prompt_hi || "game"; frame.setAttribute("allow", "autoplay");
       wrap.appendChild(frame); host.appendChild(wrap);
       setNavActive(false);
       const myIdx = state.idx;
@@ -23931,11 +23933,15 @@ function buildDevNav(){
   const mk = (txt, title)=>{ const b = document.createElement("button"); b.className = "dev-nav-btn"; b.textContent = txt; if(title) b.title = title; return b; };
   const land = mk("⌂", "landing"), first = mk("⏮", "first"), prev = mk("◀", "prev"), next = mk("▶", "next"), last = mk("⏭", "last");
   const sel = document.createElement("select"); sel.className = "dev-nav-sel"; sel.title = "jump to slide";
-  CARD.slides.forEach((s, i)=>{ const o = document.createElement("option"); o.value = i; o.textContent = (i+1) + ". " + s.id + " · " + s.type; sel.appendChild(o); });
+  CARD.slides.forEach((s, i)=>{ const o = document.createElement("option"); o.value = i; o.textContent = (i+1) + ". " + s.id + " · " + s.type; sel.appendChild(o);
+    /* 2026-12-17 «dev mode mein game intro, gaon aur city ke level»: the helicopter game's three parts, each on its own */
+    if(s.type === "HELI_GAME") [["intro","intro"],["village","गाँव"],["city","शहर"]].forEach(([lv,name])=>{
+      const g = document.createElement("option"); g.value = i + ":" + lv; g.textContent = "   ↳ GAME · " + name; sel.appendChild(g); });
+  });
   const lbl = document.createElement("span"); lbl.className = "dev-nav-lbl";
   const cur = ()=> (state && typeof state.idx === "number") ? state.idx : 0;
   const leaveStart = ()=>{ const sg = $("startGate"); if(sg) sg.classList.add("hidden"); document.body.classList.remove("is-start"); document.body.classList.add("loaded"); const bl = $("bootLoader"); if(bl) bl.remove(); };
-  const sync = ()=>{ const i = cur(); const s = CARD.slides[i]; if(document.activeElement !== sel) sel.value = i;
+  const sync = ()=>{ const i = cur(); const s = CARD.slides[i]; if(document.activeElement !== sel && +String(sel.value).split(":")[0] !== i) sel.value = i;
     lbl.textContent = (i+1) + "/" + CARD.slides.length + (s ? " · " + s.id : ""); };
   /* [r77] a jump also cancels a phase transition in flight: its timers would otherwise mount the
      page IT was heading for on top of the one just chosen */
@@ -23944,7 +23950,7 @@ function buildDevNav(){
   const go = (i)=>{ i = Math.max(0, Math.min(i, CARD.slides.length - 1)); cancelGate(); leaveStart(); mountSlide(i); sync(); };
   land.onclick = ()=>{ const sg = $("startGate"); if(sg){ sg.classList.remove("hidden"); document.body.classList.add("is-start"); } };
   first.onclick = ()=> go(0); prev.onclick = ()=> go(cur() - 1); next.onclick = ()=> go(cur() + 1); last.onclick = ()=> go(CARD.slides.length - 1);
-  sel.onchange = ()=> go(parseInt(sel.value, 10));
+  sel.onchange = ()=>{ const [i, lv] = String(sel.value).split(":"); window.__gameLevel = lv && lv !== "intro" ? lv : null; go(parseInt(i, 10)); };
   bar.append(land, first, prev, sel, lbl, next, last);
   document.body.appendChild(bar);
   setInterval(sync, 300); sync();
