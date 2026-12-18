@@ -566,9 +566,9 @@ const FlightWorld = (() => {
    Hints for every mark: 1 shake + «फिर से कोशिश कीजिए।» · 2 the clue for the mark · 3 the right board (village) or the right
    mark's button (city) glows, the others lock; no praise after a Hint-3 finish. No score, no timer.
    The lesson unlocks आगे on the swiftee:game_done message. */
-const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "दाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "guide_drop": "गाय खेत में घास खाती है। अब गिराइए दबाइए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और सही चिह्न पर टैप कीजिए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full5": "बच्चे मैदान में खेल रहे हैं।", "read5": "बच्चे मैदान में खेल रहे हैं", "full6": "मैदान में गेंद, बल्ला और रस्सी है।", "read6": "मैदान में गेंद बल्ला और रस्सी है", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं", "full10": "क्या यह रेलगाड़ी दिल्ली जाती है?", "read10": "क्या यह रेलगाड़ी दिल्ली जाती है"};
-const VILLAGE = [{"n": 1, "gapAt": 5, "want": "।", "x": 640, "y": 500, "words": ["गाय", "खेत", "में", "घास", "खाती", "है"]}, {"n": 2, "gapAt": 3, "want": "?", "x": 1150, "y": 477, "words": ["आपका", "घर", "कहाँ", "है"]}, {"n": 3, "gapAt": 5, "want": "?", "x": 1640, "y": 500, "words": ["नाव", "में", "कितने", "लोग", "बैठे", "हैं"]}, {"n": 4, "gapAt": 2, "want": ",", "x": 2180, "y": 540, "words": ["पानी", "में", "बतख", "मछली", "और", "मेंढक", "हैं।"]}, {"n": 5, "gapAt": 5, "want": "।", "x": 2720, "y": 500, "words": ["बच्चे", "मैदान", "में", "खेल", "रहे", "हैं"]}, {"n": 6, "gapAt": 2, "want": ",", "x": 3260, "y": 540, "words": ["मैदान", "में", "गेंद", "बल्ला", "और", "रस्सी", "है।"]}];
-const CITY = [{"n": 7, "gapAt": 3, "want": "?", "x": 640, "y": 500, "words": ["बस", "अड्डा", "कहाँ", "है"], "shown": "।"}, {"n": 8, "gapAt": 5, "want": "।", "x": 1260, "y": 540, "words": ["शहर", "में", "बहुत", "ऊँची", "इमारतें", "हैं"], "shown": "?"}, {"n": 9, "gapAt": 2, "want": ",", "x": 1900, "y": 500, "words": ["दुकान", "में", "कपड़े", "जूते", "और", "खिलौने", "हैं।"], "shown": "।"}, {"n": 10, "gapAt": 5, "want": "?", "x": 2520, "y": 540, "words": ["क्या", "यह", "रेलगाड़ी", "दिल्ली", "जाती", "है"], "shown": "।"}];
+const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "दाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3": "चमकते हुए वाक्य के ऊपर जाइए, और चिह्न गिराइए।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "शाबाश! गाँव के सारे वाक्य पूरे हो गए। अब चलिए, शहर की ओर!", "city_intro": "शहर के वाक्यों में ग़लत चिह्न लगे हैं। हेलिकॉप्टर को वाक्य के ऊपर ले जाइए, और सही चिह्न पर टैप कीजिए।", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं"};
+const VILLAGE = [{"n": 1, "gapAt": 5, "want": "।", "x": 640, "y": 500, "words": ["गाय", "खेत", "में", "घास", "खाती", "है"]}, {"n": 2, "gapAt": 3, "want": "?", "x": 1150, "y": 477, "words": ["आपका", "घर", "कहाँ", "है"]}, {"n": 3, "gapAt": 5, "want": "?", "x": 1640, "y": 500, "words": ["नाव", "में", "कितने", "लोग", "बैठे", "हैं"]}, {"n": 4, "gapAt": 2, "want": ",", "x": 2180, "y": 540, "words": ["पानी", "में", "बतख", "मछली", "और", "मेंढक", "हैं।"]}];
+const CITY = [{"n": 7, "gapAt": 3, "want": "?", "x": 640, "y": 500, "words": ["बस", "अड्डा", "कहाँ", "है"], "shown": "।"}, {"n": 8, "gapAt": 5, "want": "।", "x": 1260, "y": 540, "words": ["शहर", "में", "बहुत", "ऊँची", "इमारतें", "हैं"], "shown": "?"}, {"n": 9, "gapAt": 2, "want": ",", "x": 1900, "y": 500, "words": ["दुकान", "में", "कपड़े", "जूते", "और", "खिलौने", "हैं।"], "shown": "।"}];
 const NAME = { "।": "purn", "?": "prashn", ",": "alp" };
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -602,7 +602,7 @@ function say(key, cb, queue){ if(!queue) voStop(); voQ.push({ key, cb }); voNext
 const speaking = () => !!voCur || voQ.length > 0;
 /* Spoken instructions retain their full wording. Show a brief cue during play. */
 const SHORT_CUES = {
-  guide_fly:"दाएँ तीर दबाइए।", guide_drop:"गिराइए दबाइए।",
+  guide_fly:"दाएँ तीर दबाइए।",
   rope_purn:"", rope_prashn:"", rope_alp:"",
   miss:"खाली जगह वाले वाक्य के ऊपर जाइए।", no_wrong:"ग़लत चिह्न वाले वाक्य के ऊपर जाइए।",
   city_intro:"ग़लत चिह्न उठाइए।", picked:"सही चिह्न चुनिए।",
@@ -659,7 +659,7 @@ let music = null;
 function setAmbience(){
   /* 2026-12-16: helicopter louder; the music steps back while the rotor is on */
   if(music) music.volume = rotor ? (voCur ? .04 : .1) : (voCur ? .07 : .22);
-  if(rotor?.a) rotor.a.volume = voCur ? .13 : .45;
+  if(rotor?.a) rotor.a.volume = voCur ? .32 : .55;   // 2026-12-18 feedback «helicopter ki awaaz aa hi nahi rahi»
 }
 function musicOn(on){
   if(!AUDIO_FILES.includes('bgm_chinh_udaan')) return;
@@ -697,7 +697,7 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_intro_walk", "swiftee_ladder_climb", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_climb_down", "swiftee_climb_up", "swiftee_intro_walk", "swiftee_ladder_climb", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
 const artNames = new Set(ART_FILES);
@@ -741,7 +741,7 @@ const swifteeIdle = new Image(); swifteeIdle.src = 'assets/Art/swiftee_wave.webp
 /* 2026-12-15 «Visheshan ke game jaisa Swiftee»: the same talking strip as the jeep game's cover - 15 frames of 380 x 410,
    3 gestures x 5 mouths. The mouth follows the intro VO (INTRO_MOUTH: one digit per 50 ms, made from the clip at build) */
 const swifteeTalk = new Image(); swifteeTalk.src = 'assets/Art/swiftee_talk_strip.webp';
-const INTRO_MOUTH = "00002334422443100000000000433333200000224443103424430003102443420142221000000000";
+const INTRO_MOUTH = "0000000034444434444000000004442043004303402320322200000000011343333233211322323343100400124200320331113343220000024434414433233014322332133103300000134300231041034431131023111000000000";
 const TALK_H = 290;                 // 2026-12-15 «Swiftee thoda chhota» (the jeep game's 345 looked too big beside the helicopter)                 // the jeep game's cover: 20% of the frame wide = 345 of 900 tall
 let introClip = null;
 function talkFrame(){
@@ -859,7 +859,7 @@ let rope = null;
 let misses = 0;
 let busy = false, fall = null, toss = null, hoverB = null, hoverT = 0;
 let reaction = null, firstBoardRead = false, hintedBoard = null;
-const MIN_FLIGHT_Y = 96, MAX_FLIGHT_Y = 345;   // 2026-12-17 «thoda aur upar tak ud sake» (was 108)
+const MIN_FLIGHT_Y = 96, MAX_FLIGHT_Y = 245;   // 2026-12-18 «bas itna neeche tak»: lowest = the ladder height (was 345)   // 2026-12-17 «thoda aur upar tak ud sake» (was 108)
 const ZOOM_ANCHOR_Y = 535;
 let camX = 0, cameraZoom = 1, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
 function sideCamera(){
@@ -891,6 +891,12 @@ for(const [place,from] of [['village',1420],['city',420]]){                 // t
   const count = Math.round((START[place]-200-from)/125);
   STARS[place].unshift(...Array.from({length:count},(_,i)=>({x:from+i*125,y:250-95*Math.sin(i/(count-1)*Math.PI*2),got:0})));
 }   // the first free flight
+/* 2026-12-18 «star ki position uske hisaab se, itna hi neeche aa sakta hai»: the paths were drawn for 140-345;
+   the helicopter now stops at about 225, so the trails are lifted and stretched up into the higher sky */
+for(const place of Object.keys(STARS)) for(const star of STARS[place]) star.y = 225 - (345 - star.y)*1.4;
+/* 2026-12-18 «village mein star bas aakhri sawaal tak»: none past the last sentence of a part (the city keeps its run to the landing) */
+{ const last = Math.max(...MAPS.village.boards.map(b=>b.x + b.w/2));
+  STARS.village = STARS.village.filter(star => star.x < last); }
 let starCount = 0, starPop = 0, starRun = 0, starAt = -9;
 function starChime(){
   const c = acx(); if(!c) return;
@@ -1135,7 +1141,7 @@ function doDrop(){
   }
   busy = true; setButtons();
   const right = b.want === rope;
-  fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: flightDrawY()+158, sz: heli.z };
+  fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: flightDrawY()+158/sideCamera().zoom, sz: heli.z };
   if(right && !worldView && !reducedMotion){
     fall.ladder = { x:heli.x, y:heli.y };
     heli.vx = heli.vy = heli.swing = heli.swingV = 0;
@@ -1199,7 +1205,9 @@ function nextMark(){
   }
   const first = firstDelivery();
   if(part === 'village'){
-    rope = boards[0].want;
+    /* 2026-12-18: the first sentence's own mark comes first (to learn how it works); after that the rope brings the mark of
+       any sentence still open, at random, so the child has to find where it goes, going back if need be */
+    rope = first ? boards[0].want : boards[Math.floor(Math.random()*boards.length)].want;
     heli.swingV += 1;
     if(first && !worldView) tell('guide_fly');
     else tell('rope_' + NAME[rope], null, true);
@@ -1309,7 +1317,7 @@ function flightSounds(dt){
     const climb = clamp(-heli.vy/380,-1,1), pace = clamp(Math.abs(heli.vx)/640,0,1);
     const rate = clamp(1 + .2*climb + .1*pace, .75, 1.3);
     rotor.a.playbackRate = lerp(rotor.a.playbackRate || 1, rate, Math.min(1,dt*5));
-    rotor.a.volume = voCur ? .2 : clamp(.55 + .25*Math.abs(climb) + .15*pace, 0, 1);
+    rotor.a.volume = voCur ? .32 : clamp(.55 + .25*Math.abs(climb) + .15*pace, 0, 1);
   }
   /* a soft whoosh each time the helicopter starts to climb or dive */
   const lift = mode === 'play' ? keys.up - keys.down : 0;
@@ -1402,6 +1410,15 @@ function update(dt){
     const ceiling = worldView ? 150 : MIN_FLIGHT_Y, floor = worldView ? 330 : MAX_FLIGHT_Y;
     if((heli.y <= ceiling && heli.vy < 0) || (heli.y >= floor && heli.vy > 0)) heli.vy = 0;
     heli.y = clamp(heli.y,ceiling,floor);
+    /* 2026-12-18 feedback «itna neeche mat aane do ki option board ke upar aa jaayein»:
+       while the three marks hang, the helicopter stops high enough that they stay clear of the board */
+    if(part === 'city' && !worldView && !fall){
+      const b = boardUnder();
+      if(canChoose(b)){
+        const v = sideCamera(), lim = v.top + v.zoom*(b.y - 30) - 226;
+        if(heli.y > lim){ heli.y = lerp(heli.y, lim, Math.min(1, dt*8)); if(heli.vy > 0) heli.vy = 0; }
+      }
+    }
   } else if(mode === 'finish' && heli.target){
     const T = heli.target, dx = T.x - heli.x;
     heli.z = lerp(heli.z, 0, dt * 1.6);
@@ -1434,7 +1451,7 @@ function update(dt){
     camX = lerp(camX, aim * cameraFollow, 1-Math.exp(-dt*5.5));
   }
   const flightZoom = mode === 'play' && !worldView && !reducedMotion;
-  const zoomTarget = flightZoom ? clamp(1+(heli.y-250)*(heli.y<250 ? .0026 : .00125),.56,1.1) : 1;
+  const zoomTarget = flightZoom ? clamp(1+(heli.y-250)*(heli.y<250 ? .0034 : .00125),.46,1.1)   /* 2026-12-18 «aur upar tak ude»: zooms further out */ : 1;
   cameraZoom = lerp(cameraZoom,zoomTarget,Math.min(1,dt*7));
 
   /* the mark falls into the gap */
@@ -1469,7 +1486,7 @@ function update(dt){
       if(b === firstDelivery() && !worldView && rope && !firstBoardRead && hoverT >= .28){
         firstBoardRead = true;
         hoverT = -999;
-        tell('guide_drop');
+        say('read' + b.n);        // 2026-12-18: the recorded «गाय खेत में घास खाती है।» (no full recording of guide_drop yet)
       } else if(hoverT >= 1.4){
         hoverT = -999;
         say((b.filled ? 'full' : 'read') + b.n);
@@ -1588,7 +1605,7 @@ function drawCityScene(view){
   ctx.fillStyle='#ffe6a6';
   for(let x=Math.floor(view.left/190)*190;x<view.left+view.width;x+=190) ctx.fillRect(x,824,92,8);
   const railFrom=gapStart('city',2)+LONG-30, railTo=spread('city',5910);
-  if(inView(view,(railFrom+railTo)/2,(railTo-railFrom)/2)){                                       // the railway in front of the station
+  if(false && inView(view,(railFrom+railTo)/2,(railTo-railFrom)/2)){                              // the railway (off 2026-12-18)
     ctx.fillStyle='#7c6256'; for(let x=railFrom+10;x<railTo-10;x+=30) ctx.fillRect(x,714,17,13);
     ctx.fillStyle='#4b4f5c'; ctx.fillRect(railFrom,713,railTo-railFrom,5);
   }
@@ -1599,7 +1616,7 @@ function drawCityScene(view){
     for(let i=0;i<9;i++){ const fx=parkX-262+i*65, fy=790-(i%2)*10; for(let q=0;q<5;q++) ell(fx+Math.cos(q*1.257)*5,fy+Math.sin(q*1.257)*5,4.5,4.5,['#ff8fb0','#ffd23f','#ffffff'][i%3]); ell(fx,fy,3.5,3.5,'#f39a1e'); }
   }
   drawSet(CITY_SET,view);
-  put('train',sideX(CITY_TRAIN.x),CITY_TRAIN.railY,CITY_TRAIN.height);
+  /* 2026-12-18 «railgaadi ab nahi chahiye city mein»: no train, no rails */
   for(const x of [600,1540,1850,2600,4380].map(x=>spread('city',x)).concat(CUTS.city.map((_,i)=>gapStart('city',i)+690))){        // street lamps
     if(!inView(view,x,80)) continue;
     ctx.fillStyle='#3f3b50'; ctx.fillRect(x-4,628,8,124); ctx.fillRect(x-12,746,24,8);
@@ -1695,7 +1712,7 @@ function drawVillage(painted){
   if(reducedMotion || !putFrame('flight_children_catch_sheet',4,2,Math.floor(time*5)%8,sideX(VILLAGE_SCENES.playground),755,150)){
     put('flight_playing_children',sideX(VILLAGE_SCENES.playground),755,145);
   }
-  put('flight_sports_gear',sideX(VILLAGE_SCENES.sports),780,85);
+  /* 2026-12-18 «bat ball wagairah nahi chahiye»: the playing children stay, their gear goes */
   ctx.restore();
   const padA = padAlpha();
   if(entrance > 0 && padA > 0){
@@ -1826,7 +1843,6 @@ function drawCity(painted){
     ctx.fillStyle='#d8e2dc'; ctx.fillRect(0,G+105,map.W,5);
     ctx.fillStyle='#f2f4ee';
     for(let x=25;x<map.W;x+=158) ctx.fillRect(x,G+137,62,4);
-    drawFallbackRailway();
     put('bus_stop',sideX(390),689,129);
     put('building_2',sideX(1070),683,245);
     put('shop',sideX(1920),690,185);
@@ -2089,17 +2105,19 @@ function drawHeli(zoom){
   const scale = helicopterScale()/zoom, body = art('heli_swiftee');
   const bounce = heli.cheer > 0 ? -5*Math.sin((1.6-heli.cheer)*10) : 0;
   /* the rope and its mark */
-  let ropeLen = 118, hx = ropeX(), hy = y + 40 + ropeLen;
+  /* 2026-12-18 «itna upar jaata hai tab overlap na kare»: the rope grows with the helicopter when the camera zooms out */
+  const rz = 1/zoom;
+  let ropeLen = 118, hx = ropeX(), hy = y + (40 + ropeLen)*rz;
   if(hookAnim){ const b = hookAnim.b, k = hookAnim.t < .5 ? ease(hookAnim.t * 2) : 1 - ease((hookAnim.t - .5) * 2);
     hx = lerp(hx, b.x - b.w / 2 + b.gapX + PADX + GAPW / 2, k); hy = lerp(hy, b.y + 40, k); }
   if(part === 'city' && fall?.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(gapCenter(b), heli.x, k), lerp(b.y + 46, flightDrawY() + 150/sideCamera().zoom, k), fall.m); }
   if(part !== 'city' && !awaitingPilot() && mode !== 'takeoff' && !heli.landed && !fall?.ladder){
     const mount = scale*(bounce+(body ? 84 : 52));
-    ctx.beginPath(); ctx.moveTo(x - Math.sin(heli.tilt)*mount, y + Math.cos(heli.tilt)*mount); ctx.lineTo(hx, hy - 30);
-    ctx.strokeStyle = '#725033'; ctx.lineWidth = 5; ctx.stroke();
-    ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - Math.sin(heli.tilt)*mount, y + Math.cos(heli.tilt)*mount); ctx.lineTo(hx, hy - 30*rz);
+    ctx.strokeStyle = '#725033'; ctx.lineWidth = 5*rz; ctx.stroke();
+    ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7*rz; ctx.stroke();
     if(fall?.back){ const k = ease(fall.t), b = fall.b; markTile(lerp(gapCenter(b), hx, k), lerp(b.y + 46, hy, k), fall.m); }
-    else if(rope && !fall) { markTile(hx, hy, rope); }
+    else if(rope && !fall) { markTile(hx, hy, rope, rz); }
     else { ctx.strokeStyle = '#555'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hx, hy - 18, 12, .2, Math.PI - .2 + Math.PI); ctx.stroke(); }
     if(hookAnim && hookAnim.took){ markTile(hx, hy + 6, hookAnim.b.shown, .8); }
   }
@@ -2166,8 +2184,11 @@ function drawLadderDelivery(zoom){
   const feet = lerp(top+120*scale,boardTop+2,climb);
   const SWIFTEE_H = 132*scale;
   if(!pilotSeated()){
-    const phase = Math.floor(climb*14)%4;
-    if(!putFrame('swiftee_ladder_climb',2,2,phase,x,feet,SWIFTEE_H)){
+    const descending = t < .61;
+    const motion = descending ? 'swiftee_climb_down' : 'swiftee_climb_up';
+    const progress = descending ? (t-.24)/.28 : (t-.61)/.27;
+    const frame = clamp(Math.floor(progress*8),0,7);
+    if(!putFrame(motion,4,2,frame,x,feet,SWIFTEE_H)){
       put('swiftee_wave',x,feet,SWIFTEE_H);
     }
   }
@@ -2203,11 +2224,23 @@ function drawEdgeArrow(){
   const view = sideCamera();
   const right = goal.x > view.left + view.width/2;
   const y = 450;
-  const edge = right ? VW-58 : 58, nudge = reducedMotion ? 0 : Math.sin(time*5)*6;
-  ctx.save(); ctx.translate(edge,y); ctx.scale(right?1:-1,1); ctx.translate(nudge,0);
-  rr(-32,-32,64,64,32,'#173f56','#ffffffc7',3);
-  ctx.beginPath(); ctx.moveTo(-7,-13); ctx.lineTo(8,0); ctx.lineTo(-7,13);
-  ctx.strokeStyle = '#ffda70'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  /* 2026-12-18 «arrow ki animation, chhota sa bada»: five white chevrons, small to big */
+  ctx.save(); ctx.translate(right ? VW-90 : 90, y); ctx.scale(right?1:-1,1);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  /* 2026-12-18 «one by one tezi se aata hua»: the chevrons arrive small to big, one after another, hold, fade, and again */
+  const cycle = reducedMotion ? 0.9 : (time % 1.5);
+  const fadeAll = clamp((1.15 - cycle)/0.25, 0, 1);
+  for(let i=0;i<5;i++){
+    const since = cycle - i*0.11;
+    if(since < 0) continue;
+    const arrive = clamp(since/0.14, 0, 1);
+    const size = .5 + i*.16, x = -250 + i*58 + i*i*3;
+    const pop = size*(1.35 - .35*ease(arrive)); ctx.save(); ctx.translate(x,0); ctx.scale(pop,pop); ctx.globalAlpha = arrive*fadeAll;
+    ctx.beginPath(); ctx.moveTo(-16,-30); ctx.lineTo(14,0); ctx.lineTo(-16,30);
+    ctx.shadowColor = 'rgba(20,60,100,.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;   // «white without outline»: a soft shadow only
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 13; ctx.stroke();
+    ctx.restore();
+  }
   ctx.restore();
 }
 function drawDeliveryCheck(board){
