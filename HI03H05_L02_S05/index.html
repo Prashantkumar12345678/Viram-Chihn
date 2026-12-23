@@ -5764,6 +5764,10 @@ body, button, input{ font-family:var(--font-hi); }
 .cf-stack.cf-stackdone .cf-tray{ visibility:hidden; display:flex; }
 .cf-stack.cf-stackdone .cf-spl{ opacity:0; } .cf-stack.cf-stackdone .cf-spl:last-child{ opacity:1; }
 .cf-stack .cf-tile.cf-in{ animation:vhPop .4s cubic-bezier(.34,1.56,.64,1) backwards; }
+/* 2026-12-23 «overlap ho raha hai» (T2 «जा रहे हैं।»): a mark you can still tap keeps a small gap from its word, and
+   its glow is a tight ring, so the ring never sits on the word's last letter (a fixed mark still sits close, as in print) */
+.cf-line .cf-tok .cf-m.cf-spot, .cf-tapmode .cf-line .cf-m.cf-spot{ margin-left:8px; padding:0 8px; }
+.cf-line .cf-m.cf-spot.cf-glow{ box-shadow:0 0 0 3px rgba(255,206,46,.8), 0 0 14px rgba(252,188,24,.55) !important; }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -6987,7 +6991,7 @@ body, button, input{ font-family:var(--font-hi); }
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=47a7db611773",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=0ea490cbd456",
     "auto_next": true
    }
   },
