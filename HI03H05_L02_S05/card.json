@@ -165,7 +165,12 @@
    "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
    "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
    "vo_g4_line": "assets/Audio/vo_g4_line.ogg",
+   "vo_g4_ok1": "assets/Audio/vo_g4_ok1.ogg",
+   "vo_g4_ok2": "assets/Audio/vo_g4_ok2.ogg",
    "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
+   "vo_g4_s1": "assets/Audio/vo_g4_s1.ogg",
+   "vo_g4_s2": "assets/Audio/vo_g4_s2.ogg",
+   "vo_g4_s3": "assets/Audio/vo_g4_s3.ogg",
    "vo_g5_e1_hint2": "assets/Audio/vo_g5_e1_hint2.ogg",
    "vo_g5_e1_ok": "assets/Audio/vo_g5_e1_ok.ogg",
    "vo_g5_e1_reveal": "assets/Audio/vo_g5_e1_reveal.ogg",
@@ -231,7 +236,7 @@
    "vo_g1b_e1_reveal": "कुछ पूछने पर प्रश्नवाचक चिह्न लगता है। प्रश्नवाचक चिह्न को खाली जगह में लगाइए।",
    "vo_g1b_hint1": "फिर से पढ़िए। क्या यह वाक्य कुछ पूछ रहा है?",
    "vo_g1b_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
-   "vo_g1b_line": "आप कहाँ रहते हो?",
+   "vo_g1b_line": "आप कहाँ रहते हैं?",
    "vo_g1b_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g2_e1_hint2": "खिलौने के बाद एक और चीज़ का नाम आया है, मिठाइयाँ। नामों के बीच कौन-सा चिह्न लगता है?",
    "vo_g2_e1_ok": "शाबाश! चीज़ों के नामों के बीच अल्प विराम लगता है।",
@@ -273,7 +278,7 @@
    "vo_g4_hint1": "फिर से पढ़िए। यह वाक्य कुछ पूछ रहा है, कोई बात बता रहा है, या नाम गिना रहा है?",
    "vo_g4_hint2": "सोचिए, इस खाली जगह में कौन-सा चिह्न आएगा?",
    "vo_g4_line": "कल बहुत बारिश हुई। यह बस कहाँ जाती है? मेरे पास आम, केले और अंगूर हैं।",
-   "vo_g4_prompt": "हर वाक्य को उसके सही चिह्न से मिलाइए। हर वाक्य पढ़िए, और सही चिह्न को खींचकर उसकी खाली जगह में लगाइए।",
+   "vo_g4_prompt": "चमकते वाक्य को पढ़िए, और उसके लिए सही चिह्न पर टैप कीजिए।",
    "vo_g5_e1_hint2": "पहले वाक्य को देखिए। रवि मेले में गया। यह वाक्य कुछ पूछ नहीं रहा, एक बात बता रहा है। इसके अंत में कौन-सा चिह्न आएगा?",
    "vo_g5_e1_ok": "शाबाश! बात बताने वाले वाक्य के अंत में पूर्ण विराम लगता है।",
    "vo_g5_e1_reveal": "गया के बाद वाले प्रश्नवाचक चिह्न पर टैप कीजिए, और पूर्ण विराम चुनिए।",
@@ -309,6 +314,11 @@
    "vo_t2_line": "आप कहाँ जा रहे हैं?",
    "vo_t2_prompt": "अब देखिए, ग़लत चिह्न को कैसे सुधारते हैं।",
    "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
+   "vo_g4_s1": "कल बहुत बारिश हुई।",
+   "vo_g4_s2": "यह बस कहाँ जाती है?",
+   "vo_g4_s3": "मेरे पास आम, केले और अंगूर हैं।",
+   "vo_g4_ok1": "शाबाश!",
+   "vo_g4_ok2": "शाबाश!",
    "vo_pt_guided": "चलिए, साथ में करें!"
   },
   "image": {
@@ -485,7 +495,7 @@
       "w": "रहते"
      },
      {
-      "w": "हो"
+      "w": "हैं"
      },
      {
       "err": "missing",
@@ -503,7 +513,7 @@
     "compare": true,
     "para": false,
     "erase": false,
-    "before": "आप कहाँ रहते हो",
+    "before": "आप कहाँ रहते हैं",
     "line_audio": "vo_g1b_line",
     "img": "scn_kahan_rehte",
     "emoji": "🏠",
@@ -592,7 +602,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "हर वाक्य को उसके सही चिह्न से मिलाइए।",
+   "prompt_hi": "चमकते वाक्य के लिए सही चिह्न पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g4_prompt",
     "hint1": "vo_g4_hint1",
@@ -620,7 +630,7 @@
       ],
       "hint2": "vo_g4_e1_hint2",
       "reveal": "vo_g4_e1_reveal",
-      "praise": "vo_g4_e1_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "br": true
@@ -649,7 +659,7 @@
       ],
       "hint2": "vo_g4_e2_hint2",
       "reveal": "vo_g4_e2_reveal",
-      "praise": "vo_g4_e2_ok"
+      "praise": "vo_g4_ok2"
      },
      {
       "br": true
@@ -672,7 +682,7 @@
       ],
       "hint2": "vo_g4_e3_hint2",
       "reveal": "vo_g4_e3_reveal",
-      "praise": "vo_g4_e3_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "w": "केले"
@@ -698,13 +708,20 @@
     "before": "कल बहुत बारिश हुई यह बस कहाँ जाती है मेरे पास आम केले और अंगूर हैं।",
     "line_audio": "vo_g4_line",
     "rowcards": true,
-    "once": true,
+    "once": false,
     "tiles": [
      "?",
      ",",
      "।"
     ],
     "hint3_hand": true,
+    "tap_only": true,
+    "stack": true,
+    "stack_read": [
+     "vo_g4_s1",
+     "vo_g4_s2",
+     "vo_g4_s3"
+    ],
     "auto_next": true
    }
   },
@@ -1070,7 +1087,7 @@
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=934c36587b12",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=47a7db611773",
     "auto_next": true
    }
   },

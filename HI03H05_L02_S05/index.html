@@ -4063,7 +4063,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .rot-gate{ display:none; position:fixed; inset:0; z-index:2147483000; flex-direction:column;
   align-items:center; justify-content:center; gap:5vh; text-align:center; color:#fff;
   background:linear-gradient(160deg,#5a8be0 0%,#2b4fa6 100%); font-family:var(--font-hi); }
-@media (orientation:portrait) and (pointer:coarse){ .rot-gate{ display:flex; } }
+/* 2026-12-23 review «mobile par paath aur button bahut chhote»: any narrow upright screen (a phone without a coarse pointer,
+   a browser's phone preview) gets the card too, not only a touch screen */
+@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:900px){ .rot-gate{ display:flex; } }
 .rot-phone{ width:min(46vw, 240px); height:auto; filter:drop-shadow(0 1.2vh 1.6vh rgba(0,0,0,.3));
   animation:rotPhone 2.6s ease-in-out infinite; }
 @keyframes rotPhone{ 0%,18%{ transform:rotate(0deg); } 48%,82%{ transform:rotate(-90deg); } 100%{ transform:rotate(0deg); } }
@@ -5443,7 +5445,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 .cf-glow{ box-shadow:0 0 0 7px rgba(255,206,46,.75), 0 0 26px rgba(252,188,24,.6) !important; }
 .cf-stage .is-frozen{ opacity:.4; pointer-events:none; }
 /* drag: the gap is the reference's blue dashed blank */
-.cf-slot{ display:inline-block; width:62px; height:64px; margin-left:6px; border:3px dashed #4D8FE0; border-radius:12px; background:#EAF3FF;
+.cf-slot{ display:inline-block; width:62px; height:64px; margin-left:14px; border:3px dashed #4D8FE0; border-radius:12px; background:#EAF3FF;
   flex:0 0 auto; transition:background .2s; }
 .cf-slot:hover{ background:#D9E9FF; }
 .cf-tray{ display:flex; gap:22px; justify-content:center; }
@@ -5732,6 +5734,36 @@ body, button, input{ font-family:var(--font-hi); }
 #stage[data-slide="G5"] .slide-stage{ padding-left:20px !important; padding-right:20px !important; }
 .cf-stage[data-slide="G5"].cf-has-scene.cf-para:not(.cf-rows){ grid-template-columns:440px auto !important; max-width:1300px; }
 .cf-stage[data-slide="G5"] .cf-scene video.cf-simg.ch-motion{ height:100%; }
+/* 2026-12-23 review «"झूले , खिलौने" mein comma se pehle zyada khaali jagah»: a mark sits right after its word, as in print
+   («झूले, खिलौने», «थे।»); a tappable mark keeps its tap area, but on its right side, not between the word and the mark */
+.cf-line .cf-m{ margin-left:1px; min-width:0; }
+.cf-line .cf-tok .cf-m.cf-spot, .cf-tapmode .cf-line .cf-m.cf-spot{ margin-left:2px; padding:0 9px 0 3px; }
+.cf-line .cf-m.cf-fixed{ padding:0 2px 0 1px; }
+/* 2026-12-23 keyboard: a clear ring on whatever has focus */
+#audioChip:focus-visible, .cf-spot:focus-visible, .cf-tile:focus-visible, .cf-opt:focus-visible{ outline:4px solid #1565F4; outline-offset:4px; border-radius:14px; }
+
+/* 2026-12-23 G4 «stack» (like Bindu P3): the picture on the left, one card on the right with the three sentences one under
+   another; the lit sentence is dark, the others pale; the marks sit right under the lit sentence */
+.cf-stage.cf-rows.cf-stack{ flex-direction:row; flex-wrap:wrap; align-items:stretch; justify-content:center; column-gap:40px; row-gap:44px; margin-top:30px; }
+.cf-stack .cf-stackpic{ position:relative; flex:0 0 400px; width:400px; height:350px; border-radius:24px; overflow:hidden;
+  border:4px solid #CFE0F7; background:#EAF3FF; box-shadow:var(--ch-shadow); }
+.cf-stack .cf-spl{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .5s ease; }
+.cf-stack .cf-spl.is-on{ opacity:1; }
+.cf-stack .cf-spimg{ width:100%; height:100%; object-fit:cover; }
+.cf-stack .cf-spemoji{ font-size:150px; line-height:1; }
+.cf-stack .cf-body{ display:flex; }
+.cf-stack .cf-cards{ gap:4px; align-items:stretch; justify-content:flex-start; width:760px; min-height:350px; box-sizing:border-box; background:#fff;
+  border-radius:28px; border:4px solid #CFE0F7; padding:26px 40px; box-shadow:var(--ch-shadow); }
+.cf-stack:not(:has(.cf-stackpic)) .cf-cards{ width:900px; min-height:300px; }
+.cf-stack .cf-card{ background:transparent; box-shadow:none; border:none; padding:4px 0; border-radius:0; transition:opacity .4s; }
+.cf-stack .cf-card.is-dim{ opacity:.35; pointer-events:none; }
+.cf-stack .cf-card.is-todo{ visibility:hidden; pointer-events:none; }
+.cf-stack .cf-line{ justify-content:flex-start; }
+.cf-rows.cf-stack .cf-tray{ flex:0 0 100%; flex-direction:row; justify-content:center; gap:26px; }
+.cf-rows.cf-stack .cf-tile{ width:180px; height:92px; cursor:pointer; }
+.cf-stack.cf-stackdone .cf-tray{ visibility:hidden; display:flex; }
+.cf-stack.cf-stackdone .cf-spl{ opacity:0; } .cf-stack.cf-stackdone .cf-spl:last-child{ opacity:1; }
+.cf-stack .cf-tile.cf-in{ animation:vhPop .4s cubic-bezier(.34,1.56,.64,1) backwards; }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -6033,7 +6065,12 @@ body, button, input{ font-family:var(--font-hi); }
    "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
    "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
    "vo_g4_line": "assets/Audio/vo_g4_line.ogg",
+   "vo_g4_ok1": "assets/Audio/vo_g4_ok1.ogg",
+   "vo_g4_ok2": "assets/Audio/vo_g4_ok2.ogg",
    "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
+   "vo_g4_s1": "assets/Audio/vo_g4_s1.ogg",
+   "vo_g4_s2": "assets/Audio/vo_g4_s2.ogg",
+   "vo_g4_s3": "assets/Audio/vo_g4_s3.ogg",
    "vo_g5_e1_hint2": "assets/Audio/vo_g5_e1_hint2.ogg",
    "vo_g5_e1_ok": "assets/Audio/vo_g5_e1_ok.ogg",
    "vo_g5_e1_reveal": "assets/Audio/vo_g5_e1_reveal.ogg",
@@ -6099,7 +6136,7 @@ body, button, input{ font-family:var(--font-hi); }
    "vo_g1b_e1_reveal": "कुछ पूछने पर प्रश्नवाचक चिह्न लगता है। प्रश्नवाचक चिह्न को खाली जगह में लगाइए।",
    "vo_g1b_hint1": "फिर से पढ़िए। क्या यह वाक्य कुछ पूछ रहा है?",
    "vo_g1b_hint2": "सोचिए, इस वाक्य के अंत में कौन-सा चिह्न आएगा?",
-   "vo_g1b_line": "आप कहाँ रहते हो?",
+   "vo_g1b_line": "आप कहाँ रहते हैं?",
    "vo_g1b_prompt": "सही चिह्न पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g2_e1_hint2": "खिलौने के बाद एक और चीज़ का नाम आया है, मिठाइयाँ। नामों के बीच कौन-सा चिह्न लगता है?",
    "vo_g2_e1_ok": "शाबाश! चीज़ों के नामों के बीच अल्प विराम लगता है।",
@@ -6141,7 +6178,7 @@ body, button, input{ font-family:var(--font-hi); }
    "vo_g4_hint1": "फिर से पढ़िए। यह वाक्य कुछ पूछ रहा है, कोई बात बता रहा है, या नाम गिना रहा है?",
    "vo_g4_hint2": "सोचिए, इस खाली जगह में कौन-सा चिह्न आएगा?",
    "vo_g4_line": "कल बहुत बारिश हुई। यह बस कहाँ जाती है? मेरे पास आम, केले और अंगूर हैं।",
-   "vo_g4_prompt": "हर वाक्य को उसके सही चिह्न से मिलाइए। हर वाक्य पढ़िए, और सही चिह्न को खींचकर उसकी खाली जगह में लगाइए।",
+   "vo_g4_prompt": "चमकते वाक्य को पढ़िए, और उसके लिए सही चिह्न पर टैप कीजिए।",
    "vo_g5_e1_hint2": "पहले वाक्य को देखिए। रवि मेले में गया। यह वाक्य कुछ पूछ नहीं रहा, एक बात बता रहा है। इसके अंत में कौन-सा चिह्न आएगा?",
    "vo_g5_e1_ok": "शाबाश! बात बताने वाले वाक्य के अंत में पूर्ण विराम लगता है।",
    "vo_g5_e1_reveal": "गया के बाद वाले प्रश्नवाचक चिह्न पर टैप कीजिए, और पूर्ण विराम चुनिए।",
@@ -6177,6 +6214,11 @@ body, button, input{ font-family:var(--font-hi); }
    "vo_t2_line": "आप कहाँ जा रहे हैं?",
    "vo_t2_prompt": "अब देखिए, ग़लत चिह्न को कैसे सुधारते हैं।",
    "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
+   "vo_g4_s1": "कल बहुत बारिश हुई।",
+   "vo_g4_s2": "यह बस कहाँ जाती है?",
+   "vo_g4_s3": "मेरे पास आम, केले और अंगूर हैं।",
+   "vo_g4_ok1": "शाबाश!",
+   "vo_g4_ok2": "शाबाश!",
    "vo_pt_guided": "चलिए, साथ में करें!"
   },
   "image": {
@@ -6353,7 +6395,7 @@ body, button, input{ font-family:var(--font-hi); }
       "w": "रहते"
      },
      {
-      "w": "हो"
+      "w": "हैं"
      },
      {
       "err": "missing",
@@ -6371,7 +6413,7 @@ body, button, input{ font-family:var(--font-hi); }
     "compare": true,
     "para": false,
     "erase": false,
-    "before": "आप कहाँ रहते हो",
+    "before": "आप कहाँ रहते हैं",
     "line_audio": "vo_g1b_line",
     "img": "scn_kahan_rehte",
     "emoji": "🏠",
@@ -6460,7 +6502,7 @@ body, button, input{ font-family:var(--font-hi); }
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "हर वाक्य को उसके सही चिह्न से मिलाइए।",
+   "prompt_hi": "चमकते वाक्य के लिए सही चिह्न पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g4_prompt",
     "hint1": "vo_g4_hint1",
@@ -6488,7 +6530,7 @@ body, button, input{ font-family:var(--font-hi); }
       ],
       "hint2": "vo_g4_e1_hint2",
       "reveal": "vo_g4_e1_reveal",
-      "praise": "vo_g4_e1_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "br": true
@@ -6517,7 +6559,7 @@ body, button, input{ font-family:var(--font-hi); }
       ],
       "hint2": "vo_g4_e2_hint2",
       "reveal": "vo_g4_e2_reveal",
-      "praise": "vo_g4_e2_ok"
+      "praise": "vo_g4_ok2"
      },
      {
       "br": true
@@ -6540,7 +6582,7 @@ body, button, input{ font-family:var(--font-hi); }
       ],
       "hint2": "vo_g4_e3_hint2",
       "reveal": "vo_g4_e3_reveal",
-      "praise": "vo_g4_e3_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "w": "केले"
@@ -6566,13 +6608,20 @@ body, button, input{ font-family:var(--font-hi); }
     "before": "कल बहुत बारिश हुई यह बस कहाँ जाती है मेरे पास आम केले और अंगूर हैं।",
     "line_audio": "vo_g4_line",
     "rowcards": true,
-    "once": true,
+    "once": false,
     "tiles": [
      "?",
      ",",
      "।"
     ],
     "hint3_hand": true,
+    "tap_only": true,
+    "stack": true,
+    "stack_read": [
+     "vo_g4_s1",
+     "vo_g4_s2",
+     "vo_g4_s3"
+    ],
     "auto_next": true
    }
   },
@@ -6938,7 +6987,7 @@ body, button, input{ font-family:var(--font-hi); }
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=934c36587b12",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=47a7db611773",
     "auto_next": true
    }
   },
@@ -7523,7 +7572,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "e5998c3cd93f";
+var __AUDIO_V = "7e96ebc20cf3";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -20265,6 +20314,26 @@ if(document.fonts && document.fonts.load){
   const sfxWrongSoft = ()=> kPlay("sfx_k_wrong", .55);
   const sfxPopSoft = ()=> kPlay("sfx_k_pop", .5);
   const sfxSparkle = ()=> kPlay("sfx_k_sparkle", .5);
+  /* 2026-12-23 review «tap karne wala chihn aur sunne ka button keyboard/screen reader ke liye sahi button ki tarah
+     pehchane nahi ja rahe»: they get role=button, a Tab stop, a clear Hindi name, and Enter/Space press them */
+  const MARK_NAME = { "।": "पूर्ण विराम", "?": "प्रश्नवाचक चिह्न", ",": "अल्प विराम", "x": "चिह्न हटाइए" };
+  function asButton(el, label){
+    if(!el) return;
+    el.setAttribute("role", "button"); el.tabIndex = 0;
+    if(label) el.setAttribute("aria-label", label);
+  }
+  document.addEventListener("keydown", (e)=>{
+    if((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches('[role="button"]:not(button)')){
+      e.preventDefault(); e.target.click();
+    }
+  });
+  (function speakerKeys(){
+    const chip = document.getElementById("audioChip");
+    if(!chip){ return setTimeout(speakerKeys, 500); }
+    asButton(chip, "निर्देश फिर से सुनिए");
+    chip.removeAttribute("title");
+    const svg = chip.querySelector("svg"); if(svg){ svg.setAttribute("aria-hidden", "true"); svg.removeAttribute("aria-label"); }
+  })();
   let lastPointer = 0;
   window.addEventListener("pointerdown", ()=>{ lastPointer = Date.now(); }, true);
   function lockInput(host, on){
@@ -20549,6 +20618,7 @@ if(document.fonts && document.fonts.load){
   }
   /* drag the element itself (transform), or a tap if it never moved */
   function chDrag(el, can, onDrop, onTap, tapOnly){
+    el.addEventListener("keydown", (e)=>{ if((e.key === "Enter" || e.key === " ") && can()){ e.preventDefault(); onTap(); } });
     /* smooth drag (asked 2026-12-15): the pointer is captured (a finger that leaves the tile keeps dragging it), the move
        is drawn once per frame, a cancelled touch is handled, and a tile dropped nowhere glides back instead of jumping */
     el.addEventListener("pointerdown", (e)=>{
@@ -20613,6 +20683,10 @@ if(document.fonts && document.fonts.load){
       });
       wrap.appendChild(name); wrap.appendChild(pic); wrap.appendChild(eg);
       host.appendChild(wrap);
+      /* 2026-12-23 «T1 T1B T1C mein pehle aaye chihn upar jab bola hai, phir image, phir vakya»: the picture and the
+         sentence wait (their place kept, so nothing jumps) and come in one after the other */
+      pic.classList.add("cm-hide"); eg.classList.add("cm-hide");
+      const reveal = (el)=>{ if(!el.classList.contains("cm-hide")) return; el.classList.remove("cm-hide"); el.classList.add("cm-pop"); sfxPopSoft(); };
       /* 2026-12-15 «दूसरी बार न बोले»: the prompt already says «यह है <name>», so with name_at the name clip is not played again */
       const nameClip = typeof d.name_at === "number" ? null : clip(d.name_audio);
       const all = [A(slide, "prompt"), nameClip, clip(d.when_audio), clip(d.example_audio)].concat(d.tip_audio ? [clip(d.tip_audio)] : []).filter(Boolean);
@@ -20623,7 +20697,7 @@ if(document.fonts && document.fonts.load){
       const done = ()=>{
         if(finished || state.idx !== mine) return; finished = true;
         state.demoRunning = false;
-        name.classList.remove("cm-hide"); mks.forEach(m => m.classList.remove("cm-wait"));
+        name.classList.remove("cm-hide"); pic.classList.remove("cm-hide"); eg.classList.remove("cm-hide"); mks.forEach(m => m.classList.remove("cm-wait"));
         pic.classList.remove("is-on"); if(pic.playMotion) pic.playMotion();
         state.replayAudio = ()=> sayAll(all, ()=>{});
         navOn(slide, ()=> completeSlide(true));
@@ -20639,10 +20713,14 @@ if(document.fonts && document.fonts.load){
         pop();
         const afterName = (fn)=> nameClip ? say(nameClip, fn) : fn();
         afterName(()=>{ if(!alive()) return;
+          reveal(pic);
           pic.classList.add("is-on");
           say(clip(d.when_audio), ()=>{ if(!alive()) return;
             pic.classList.remove("is-on");
             if(pic.playMotion) pic.playMotion();
+            reveal(eg);
+            /* 2026-12-23 «pehle vakya aaye, thoda wait, phir uski VO»: the child sees the sentence before it is read */
+            setTimeout(()=>{ if(!alive()) return;
             sayWords(clip(d.example_audio), words, ()=>{ if(!alive()) return;
               let k = 0;
               const drop = ()=>{
@@ -20654,6 +20732,7 @@ if(document.fonts && document.fonts.load){
               };
               setTimeout(drop, 250);
             });
+            }, 800);
           });
         });
       });
@@ -20675,7 +20754,7 @@ if(document.fonts && document.fonts.load){
       const d = slide.data, U = d.units, tap = d.mode !== "drag", mine = state.idx;
       const nWords = U.filter(u => u.w !== undefined).length;
       const stage = chEl("div", "cf-stage" + (d.img ? " cf-has-scene" : "") + (d.para ? " cf-para" : "") + (tap ? " cf-tapmode" : " cf-dragmode")
-        + (d.dots === false ? " cf-nodots" : "") + (d.rowcards ? " cf-rows" : "") + (d.show_wrong ? " cf-showwrong" : "")
+        + (d.dots === false ? " cf-nodots" : "") + (d.rowcards ? " cf-rows" : "") + (d.stack ? " cf-stack" : "") + (d.show_wrong ? " cf-showwrong" : "")
         + (!d.para && !d.rowcards && nWords > 6 ? " cf-longline" : ""));
       stage.dataset.slide = slide.id;
       const scene = d.img ? stage.appendChild(chScene(d, "cf-scene", "cf-simg", "cf-semoji")) : null;
@@ -20738,6 +20817,58 @@ if(document.fonts && document.fonts.load){
         }
       });
       const tiles = [...tray.children];
+      /* 2026-12-23 G4 «stack» (asked «teen sentence aaye but ek active ho baki nahi, uske neeche teen option», like Bindu P3):
+         all three sentences show; only the first open one is lit, the others are pale and can't be touched; the three
+         marks । ? , sit right under the lit sentence. A right tap fills its gap, then the next sentence lights up and
+         the marks move under it. At the end the marks go away and the three sentences are read. */
+      const cardEls = [...cards.children];
+      /* asked «reference mai jaisa P3 mai ek overlay image»: one big picture on the left, the lit sentence's picture
+         on top (the others under it, faded out); the three sentences in one card on the right */
+      const picEls = [];
+      if(d.stack && d.pics){
+        const frame = chEl("div", "cf-stackpic"); frame.setAttribute("aria-hidden", "true");
+        d.pics.forEach(p => { const l = chEl("div", "cf-spl", imgOrEmoji(p.img, p.emoji, "cf-spimg", "cf-spemoji")); frame.appendChild(l); picEls.push(l); });
+        stage.insertBefore(frame, body);
+      }
+      const stackNext = ()=> cardEls.find(x => errs.some(er => !er.fixed && x.contains(er.spot)));
+      function stackOn(cd, pop){
+        /* like P3: a done sentence fades back, the lit one is dark, the ones still to come are not shown yet */
+        const at = cardEls.indexOf(cd);
+        cardEls.forEach((x, i)=>{ x.classList.toggle("is-on", i === at); x.classList.toggle("is-dim", !!cd && i < at); x.classList.toggle("is-todo", !!cd && i > at); });
+        if(!cd) return;
+        picEls.forEach((l, i)=> l.classList.toggle("is-on", i === at));
+        if(pop){ cd.classList.remove("cm-pop"); void cd.offsetWidth; cd.classList.add("cm-pop");
+                 tiles.forEach((t, i)=>{ t.classList.remove("cf-in"); void t.offsetWidth; t.style.animationDelay = (.15 + i * .15) + "s"; t.classList.add("cf-in");
+                                         setTimeout(()=>{ if(state.idx === mine && !finished) sfxPopSoft(); }, 150 + i * 150); }); }
+      }
+      function stackAdvance(){ const n = stackNext(); if(n) stackShow(n); }
+      if(d.stack) cardEls.forEach(x => x.classList.add("is-todo"));   // nothing shows until the prompt has been said
+      /* 2026-12-23 «vo_g4_prompt aaye, phir sentence aaye, VO aaye sentence ki, ek-ek word highlight, phir option»:
+         the sentence pops in, 0.8 s later its own clip (cut from the recorded vo_g4_line) reads it with the words
+         lighting one by one, then the three marks pop in. The screen is locked while it is read. */
+      function stackShow(cd, then){
+        if(!cd || finished || state.idx !== mine) return;
+        state.revealing = true; tray.classList.add("cf-wait");
+        stackOn(cd, false); cd.classList.remove("cm-pop"); void cd.offsetWidth; cd.classList.add("cm-pop"); sfxPopSoft();
+        const k = cardEls.indexOf(cd), src = clip((d.stack_read || [])[k]);
+        setTimeout(()=>{
+          if(finished || state.idx !== mine) return;
+          sayWords(src, words.filter(w => cd.contains(w)), ()=>{
+            if(finished || state.idx !== mine) return;
+            state.revealing = false; tray.classList.remove("cf-wait");
+            tiles.forEach((t, i)=>{ t.classList.remove("cf-in"); void t.offsetWidth; t.style.animationDelay = (.1 + i * .3) + "s"; t.classList.add("cf-in");
+                                    setTimeout(()=>{ if(state.idx === mine && !finished) sfxPopSoft(); }, 100 + i * 300); });
+            if(then) then();
+          });
+        }, 800);
+      }
+      tiles.forEach(t => t.setAttribute("aria-label", MARK_NAME[t.dataset.m] || t.dataset.m));
+      spots.forEach(sp => {
+        let w = sp.previousElementSibling; while(w && !w.classList.contains("cf-w")) w = w.previousElementSibling;
+        const after = w ? w.textContent + " के बाद" : "";
+        asButton(sp, sp.classList.contains("cf-m") ? (after ? after + ": " : "") + (MARK_NAME[sp.textContent.trim()] || sp.textContent.trim())
+                                                    : (after ? after + " " : "") + "खाली जगह");
+      });
       const cur = ()=> errs.find(x => !x.fixed);
       const wantOf = (e)=> e.kind === "extra" ? "x" : e.want;
       let active = null, reveal = null, sel = null, finished = false;
@@ -20760,7 +20891,7 @@ if(document.fonts && document.fonts.load){
         spots.forEach(s => s.classList.toggle("is-active", s === spot));
         const isMark = spot.classList.contains("cf-m");
         const opts = ["।", "?", ","].concat(isMark && d.erase ? ["x"] : []);
-        pal.innerHTML = opts.map(o => '<button type="button" class="cf-opt' + (o === "x" ? " cf-ox" : "") + '" data-m="' + o + '"><span>' +
+        pal.innerHTML = opts.map(o => '<button type="button" class="cf-opt' + (o === "x" ? " cf-ox" : "") + '" data-m="' + o + '" aria-label="' + MARK_NAME[o] + '"><span aria-hidden="true">' +
                                       (o === "x" ? "✕" : o) + "</span></button>").join("");
         pal.classList.add("show"); placePal(spot);
         /* 2026-12-23 checklist «options one by one + option SFX»: each choice pops in on its own, left to right, with a soft pop */
@@ -20782,6 +20913,7 @@ if(document.fonts && document.fonts.load){
         e.fixed = true;
         const s = e.spot;
         s.classList.remove("cf-glow", "is-active");
+        s.removeAttribute("role"); s.removeAttribute("tabindex"); s.removeAttribute("aria-label");   // fixed: no longer a button
         if(e.kind === "extra"){
           s.classList.add("cf-gone");
           setTimeout(()=>{ s.textContent = ""; s.className = "cf-gap"; }, 480);
@@ -20893,11 +21025,13 @@ if(document.fonts && document.fonts.load){
         applyFix(e); mood("happy");
         SwiftPAL.emit("chinh_fix_item", { slide_id: slide.id, kind: e.kind, mark: wantOf(e), first_try: hints.at(e) === 0 });
         sayLocked(host, silent ? null : clip(e.u.praise), ()=>{
+          if(d.stack && !finished && state.idx === mine && errs.some(x => !x.fixed)){ setTimeout(stackAdvance, 300); return; }
           if(finished || errs.some(x => !x.fixed) || state.idx !== mine) return;
           finished = true; state.locked = true; hints.stop();
           if(typeof stopNudge === "function") stopNudge();
           sfxCorrect(); if(typeof confettiCannon === "function") confettiCannon();
           mood("celebrate"); showDone();
+          if(d.stack){ stackOn(null); cardEls.forEach(cd => cd.classList.remove("is-on", "is-dim", "is-todo")); stage.classList.add("cf-stackdone"); }
           SwiftPAL.emit("chinh_fix_complete", { slide_id: slide.id, phase: slide.phase,
             first_try: hints.total() === 0, attempts: hints.total() + 1, latency_ms: Date.now() - state.slideStart });
           readLine(()=> setTimeout(()=> navOn(slide, ()=> completeSlide(hints.total() === 0)), 350));
@@ -20934,6 +21068,7 @@ if(document.fonts && document.fonts.load){
         tiles.forEach(t => chDrag(t, ()=> !busy() && !finished && !t.classList.contains("is-frozen") && !t.classList.contains("is-used"),
           (hit)=>{ const s = slotAt(hit); if(s && s._err && !s._err.fixed){ selTile(null); attempt(s._err, t.dataset.m, t); } },
           ()=>{ sfxTap();
+                if(d.stack){ selTile(null); attempt(cur(), t.dataset.m, t); return; }   // the marks answer the lit sentence
                 const o = open();
                 if(o.length === 1 && !(reveal && reveal !== o[0])){ selTile(null); attempt(o[0], t.dataset.m, t); return; }
                 hints.touch(); selTile(sel === t ? null : t); }, !!slide.data.tap_only));
@@ -20946,6 +21081,13 @@ if(document.fonts && document.fonts.load){
 
       /* listen before acting: the prompt plays with the screen locked */
       state.revealing = true;
+      if(d.stack){
+        let begun = false;
+        const begin = ()=>{ if(begun || state.idx !== mine) return; begun = true; tilesIn = true; stackShow(stackNext(), ()=> hints.arm()); };
+        say(A(slide, "prompt"), begin);
+        setTimeout(()=>{ if(!begun && !isPlaying) begin(); }, 16000);
+        return;
+      }
       say(A(slide, "prompt"), ()=>{ state.revealing = false; showTiles(); hints.arm(); });
       setTimeout(()=>{ if(state.revealing && !isPlaying && state.idx === mine){ state.revealing = false; showTiles(); hints.arm(); } }, 16000);
     }
