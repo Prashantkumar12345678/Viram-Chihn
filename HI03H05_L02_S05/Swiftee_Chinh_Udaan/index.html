@@ -118,6 +118,8 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 #progress{display:flex;gap:7px;padding:10px 13px}
 #progress i{width:clamp(11px,1.15cqw,18px);aspect-ratio:1;border-radius:50%;background:#c9dbe2}
 #progress i.on{background:#2f9e62}
+/* 2026-12-23 «isko bhi left mai kr do»: the dots go top-left, the star radar under them (it was all top-right) */
+@media(orientation:landscape){#instructions{position:absolute}#progress{margin-right:auto}}
 .btn.route-next,.btn.act-next{animation:next-step 1s ease-in-out infinite}
 @keyframes next-step{50%{transform:scale(1.09);box-shadow:0 0 0 7px #ffd36a99}}
 @media(prefers-reduced-motion:reduce){.btn.route-next,.btn.act-next{animation:none;outline:3px solid #e59b25}}
@@ -797,7 +799,7 @@ const SIDE_ROUTES = {
 };
 /* 2026-12-16 «door-door, bachchon ko udne ka mauka»: the scenes keep their own layout and LONG px of open flight are put in
    between two sentences, at these cuts (world px before stretching). spread() gives the final place of any x. */
-const LONG = 2800;   // 2026-12-22 «thoda aur space mile khelne ka»: longer flights between sentences (1400 → 2000 → 2800)
+const LONG = 4200;   // 2026-12-23 «question ka bich mai jada distance udaan lambi»: 1400 → 2000 → 2800 → 4200
 /* 2026-12-17 «title se ude to thodi door free space»: the village starts START px further on, so after the take-off
    there is open sky with a star trail before the first sentence */
 const START = { village: 3700, city: 2600 };   // the city too opens with free sky (2026-12-17 «same jab city mein jaye»)   // 2026-12-17 «thoda aur title se aage uda»: was 2400
@@ -964,7 +966,7 @@ function drawStars(view){
 function drawStarCount(){
   if(worldView || (mode!=='play' && mode!=='travel' && mode!=='finish')) return;
   ctx.save();
-  ctx.translate(VW-86,132);
+  ctx.translate(86,132);   // 2026-12-23 «iss radar ko left side kone mein karo jaise right side mein hai»: top-left, mirroring its old top-right place
   const size = 1+(reducedMotion ? 0 : starPop*.08);
   ctx.scale(size,size);
   rr(-59,-55,118,110,24,'#144958','#0a2d42',3);
@@ -1142,6 +1144,7 @@ function setButtons(){
 $('read-sentence').onclick = ()=>{
   if(readBoard && !busy && !speaking()) say((readBoard.filled ? 'full' : 'read') + readBoard.n);
 };
+let chosen = null, hoverMark = null;
 const markNames = {'।':'पूर्ण विराम','?':'प्रश्नवाचक चिह्न',',':'अल्प विराम'};
 for(const [mark,name] of Object.entries(markNames)){
   const button = document.createElement('button');
@@ -1152,18 +1155,26 @@ for(const [mark,name] of Object.entries(markNames)){
   button.setAttribute('aria-label',name);
   button.setAttribute('aria-pressed','false');
   button.onclick = ()=>{
-    if(busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
+    if(chosen || busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
     /* 2026-12-22 «VO pichli chalti rahti hai tap krna ka baad bhi»: a tap ends whatever was being said
        (on a slow connection the sentence could even begin after the tap) */
     voStop(); hoverT = -999; firstBoardRead = true;
-    acx(); sfx('tap', .5); rope = mark; heli.swingV += .3;
+    acx(); sfx('tap', .5);
     for(const item of $('pick').children){
       item.classList.toggle('sel',item===button);
       item.setAttribute('aria-pressed',String(item===button));
     }
-    setButtons();
-    swapOut(boardUnder());        // the wrong mark flies off by itself
-    doDrop();                     // 2026-12-17 «sahi par tap kare to neeche apne aap utar ke lag jaye»
+    /* 2026-12-23 «jab viram chihn choose kar rahe hai to highlight nahi ho rha»: the tapped mark lights up
+       and the others fade for a moment, then it goes down */
+    chosen = { m: mark, t: time };
+    setTimeout(()=>{
+      chosen = null;
+      if(mode !== 'play' || busy) return;
+      rope = mark; heli.swingV += .3;
+      setButtons();
+      swapOut(boardUnder());        // the wrong mark flies off by itself
+      doDrop();                     // 2026-12-17 «sahi par tap kare to neeche apne aap utar ke lag jaye»
+    }, reducedMotion ? 120 : 420);
   };
   $('pick').appendChild(button);
 }
@@ -1224,7 +1235,8 @@ function landed(f){
     const correctBoard = b;
     const want = correctBoard.want;
     const after = () => { busy = false; setButtons(); };
-    if(misses <= 2) tell('clue_' + NAME[want], after);
+    /* 2026-12-23 «maine alp viram choose kiya or vo prashnvachak ki pehchan bata raha hai»: the clue is about the mark the child chose */
+    if(misses <= 2) tell('clue_' + NAME[f.m], after);
     else { pickGlow(want); tell('hint3_city', after); }
   }
 }
@@ -2209,7 +2221,7 @@ function drawOpeningSwiftie(){
 
 /* 2026-12-17 «city mein uthane ke baad teeno option helicopter ke neeche lage dikhen»: । ? , hang under the hook */
 function choiceSpots(){
-  if(worldView || mode !== 'play' || busy || fall || hookAnim || rope) return [];
+  if(worldView || mode !== 'play' || busy || fall || hookAnim || rope){ hoverMark = null; return []; }
   const board = boardUnder();
   if(!canChoose(board)) return [];
   if(!worldView && (parkedBoard !== board || Math.abs(gapCenter(board) - heli.x) > 14)) return [];   // only once he has stopped over it
@@ -2228,9 +2240,18 @@ function drawChoices(){
     ctx.beginPath(); ctx.moveTo(hx,knot); ctx.lineTo(spot.x+sway,spot.y-32*spot.k);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5*spot.k; ctx.stroke();
     ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7*spot.k; ctx.stroke();
-    ctx.save(); ctx.globalAlpha *= spot.locked ? .35 : 1;
-    if(spot.glow){ ctx.shadowColor = '#ffcf4a'; ctx.shadowBlur = 26; }
-    markTile(spot.x+sway, spot.y, spot.m, (spot.glow ? 1.12 : 1)*spot.k);
+    const picked = chosen?.m === spot.m, hover = !chosen && !spot.locked && hoverMark === spot.m;
+    ctx.save(); ctx.globalAlpha *= spot.locked || (chosen && !picked) ? .35 : 1;
+    if(picked){
+      const pop = reducedMotion ? 1.2 : 1.2 + .1*Math.sin(clamp((time-chosen.t)/.42,0,1)*Math.PI);
+      ctx.shadowColor = '#ffcf4a'; ctx.shadowBlur = 34;
+      rr(spot.x+sway-40*pop*spot.k, spot.y-40*pop*spot.k, 80*pop*spot.k, 80*pop*spot.k, 17*pop*spot.k, '#ffd24a');
+      ctx.shadowBlur = 0;
+      markTile(spot.x+sway, spot.y, spot.m, pop*spot.k);
+    } else {
+      if(spot.glow || hover){ ctx.shadowColor = spot.glow ? '#ffcf4a' : '#ffffff'; ctx.shadowBlur = 26; }
+      markTile(spot.x+sway, spot.y, spot.m, (spot.glow ? 1.12 : hover ? 1.08 : 1)*spot.k);
+    }
     ctx.restore();
   }
 }
@@ -2241,6 +2262,13 @@ cv.addEventListener('pointerdown', e => {
   const wx = sx/view.zoom + view.left, wy = (sy-view.top)/view.zoom;
   const hit = spots.find(spot => !spot.locked && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
   if(hit){ e.preventDefault(); hit.button.click(); }
+});
+cv.addEventListener('pointermove', e => {   // a mouse over a mark: it lifts a little, the pointer becomes a hand
+  const spots = choiceSpots(), r = cv.getBoundingClientRect(), view = sideCamera();
+  const wx = ((e.clientX-r.left)/r.width*VW)/view.zoom + view.left, wy = ((e.clientY-r.top)/r.height*VH-view.top)/view.zoom;
+  const hit = spots.find(spot => !spot.locked && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
+  hoverMark = hit ? hit.m : null;
+  if(!worldView) cv.style.cursor = hit ? 'pointer' : '';
 });
 function drawMagnet(x, y){
   ctx.save(); ctx.translate(x, y); ctx.lineCap = 'butt';
