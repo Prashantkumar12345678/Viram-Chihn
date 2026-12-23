@@ -12,7 +12,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#8FD0F0;-webkit-user-select:none;user-select:none;touch-action:none}
 body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;color:#0B3D8C}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:size;overflow:hidden;background:#8fd0f0}
+#game{position:relative;width:100vw;height:100vh;height:100dvh;container-type:size;overflow:hidden;background:#8fd0f0;
+  --u:min(1cqw,1.7778cqh)}   /* 2026-12-23 «game ko bhi full screen» (as in Bindu): the game fills any screen; --u = 1% of a 16:9 width that fits */
 #flight-scene{position:absolute;inset:0;overflow:hidden}
 #cv,#flight-world{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flight-world{display:none;background:#9ed8ee url("assets/Art/bg_game_sky.webp") center/cover}
@@ -25,34 +26,34 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 #hud{position:absolute;z-index:2;top:15px;left:20px;right:20px;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
 #instructions{display:flex;align-items:center;gap:10px;max-width:74%;padding:7px 14px 7px 8px;border-radius:16px;
   color:#183e54;background:#fffaf0f5;box-shadow:0 3px 12px #214f5c24}
-#task,#msg{font-size:clamp(15px,1.6cqw,26px);line-height:1.22}
+#task,#msg{font-size:clamp(15px,calc(1.6*var(--u)),26px);line-height:1.22}
 #msg:not(:empty){color:#684828}
 #spk,#read-sentence{display:grid;place-items:center;border:0;padding:0;background:#256890;color:#fff;
   width:44px;height:44px;border-radius:12px;flex:none;pointer-events:auto;cursor:pointer}
 #spk svg,#read-sentence svg{width:24px;height:24px}
 #spk.playing{background:#164872}
 #progress{padding:9px 16px;border-radius:14px;background:#fffaf0f5;color:#183e54;white-space:nowrap;
-  font-size:clamp(15px,1.65cqw,27px)}
+  font-size:clamp(15px,calc(1.65*var(--u)),27px)}
 #controls{position:absolute;z-index:2;inset:auto 16px 13px;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
-#pad{display:grid;grid-template-columns:repeat(3,max(44px,4.65cqw));gap:6px}
+#pad{display:grid;grid-template-columns:repeat(3,max(44px,calc(4.65*var(--u))));gap:6px}
 #up{grid-column:2;grid-row:1}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
 #view-controls{display:none;gap:6px;margin-inline-end:auto}
 .world-view #view-controls{display:flex}
 .btn{pointer-events:auto;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #b7cddb;
-  border-radius:13px;color:#114666;background:#fffdf7;font:800 clamp(21px,2.2cqw,35px)/1 "Baloo 2",system-ui,sans-serif;
+  border-radius:13px;color:#114666;background:#fffdf7;font:800 clamp(21px,calc(2.2*var(--u)),35px)/1 "Baloo 2",system-ui,sans-serif;
   padding:0;cursor:pointer;box-shadow:0 3px 0 #6c95a770;touch-action:none;transition:transform .12s,opacity .2s}
 .btn.down,.btn:active{transform:translateY(2px)}
 .btn.route-next{color:#fff;background:#1c5f86;border-color:#bde3f5}
 .btn:disabled{opacity:.6;cursor:default}
 .btn:focus-visible,#spk:focus-visible,#read-sentence:focus-visible{outline:3px solid #114666;outline-offset:3px}
 #acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-#acts .big{width:clamp(120px,13cqw,208px);min-height:clamp(48px,5.15cqw,83px);
-  color:#463004;background:#ffd36a;border-color:#dfac43;font-size:clamp(20px,2.4cqw,37px)}
+#acts .big{width:clamp(120px,calc(13*var(--u)),208px);min-height:clamp(48px,calc(5.15*var(--u)),83px);
+  color:#463004;background:#ffd36a;border-color:#dfac43;font-size:clamp(20px,calc(2.4*var(--u)),37px)}
 #acts .big:disabled{background:#fff6dd;border-color:#e6cd93}
 #acts [hidden],#read-sentence[hidden]{display:none}
 #pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb;
   position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 2026-12-17: the marks hang under the helicopter now */
-#pick .btn{width:clamp(44px,4.4cqw,70px);color:#5d2b79}
+#pick .btn{width:clamp(44px,calc(4.4*var(--u)),70px);color:#5d2b79}
 #pick .btn.sel{border-color:#5d2b79;background:#f5e9fe}
 #pick .btn.glow{outline:3px solid #e59b25;outline-offset:1px}
 #readout{position:absolute;z-index:2;left:50%;bottom:17px;transform:translateX(-50%);pointer-events:none}
@@ -61,7 +62,7 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   #readout.in-flight:not([hidden]){display:flex;align-items:center;gap:8px;width:max-content;max-width:48%;
     padding:6px 8px 6px 12px;border:1px solid #d1a065;border-radius:14px;background:#fff2d7;color:#35291f}
   #readout.in-flight #sentence{position:static;width:auto;height:auto;overflow:visible;clip-path:none;
-    font-weight:800;font-size:clamp(14px,1.95cqw,30px);line-height:1.24}
+    font-weight:800;font-size:clamp(14px,calc(1.95*var(--u)),30px);line-height:1.24}
 }
 #end[hidden]{display:none}
 @media(max-width:840px) and (orientation:landscape){
@@ -92,31 +93,32 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   #game.opening #readout{display:none}
 }
 /* The title shares the opening flight's scene. */
-#flight-title{position:absolute;inset:4% 6% auto;   /* 2026-12-15 «title thoda upar» (was 12%) */
-  margin:0;text-align:center;font-size:4.1cqw;line-height:1.16;
+#flight-title{position:absolute;inset:max(4cqh,calc(100cqh - 52cqw)) 6% auto;   /* a tall screen: in the 16:9 scene, not in the extra sky */
+    /* 2026-12-15 «title thoda upar» (was 12%) */
+  margin:0;text-align:center;font-size:calc(4.1*var(--u));line-height:1.16;
   pointer-events:none;opacity:0;transform:translateY(2.4cqh) scale(.97);
   transition:opacity .55s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
-#flight-title img{display:block;width:min(32cqw,100%);height:auto;margin:auto;filter:drop-shadow(0 .6cqw .8cqw #1f4f7838)}
+#flight-title img{display:block;width:min(calc(32*var(--u)),100%);height:auto;margin:auto;filter:drop-shadow(0 calc(.6*var(--u)) calc(.8*var(--u)) #1f4f7838)}
 .title-visible #flight-title{opacity:1;transform:none}
 .title-exit #flight-title{opacity:0;transform:translateY(-4cqh) scale(1.025)}
 @media(prefers-reduced-motion:reduce){
   #flight-title{transition:none}
   #flight-title,.title-exit #flight-title{transform:none}
 }
-.card{position:relative;width:62cqw;padding:3cqw 4cqw 3.4cqw 4cqw;border-radius:3cqw;background:#FFFDF6;text-align:center;
-  box-shadow:0 1.4cqw 3.6cqw rgba(11,61,140,.3);border:.4cqw solid #fff;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
+.card{position:relative;width:calc(62*var(--u));padding:calc(3*var(--u)) calc(4*var(--u)) calc(3.4*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:#FFFDF6;text-align:center;
+  box-shadow:0 calc(1.4*var(--u)) calc(3.6*var(--u)) rgba(11,61,140,.3);border:calc(.4*var(--u)) solid #fff;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.card h1{margin:0 0 1.2cqw;font-size:5.2cqw;line-height:1.2;color:#0B3D8C}
+.card h1{margin:0 0 calc(1.2*var(--u));font-size:calc(5.2*var(--u));line-height:1.2;color:#0B3D8C}
 #end{position:absolute;inset:15cqh 0 auto;display:none;justify-content:center}
 #end.show{display:flex}
-#end .card{width:auto;padding:2cqw 4cqw}
-#end h1{font-size:3.6cqw;margin:0}
+#end .card{width:auto;padding:calc(2*var(--u)) calc(4*var(--u))}
+#end h1{font-size:calc(3.6*var(--u));margin:0}
 /* 2026-12-16 «only question dikhe»: the sentence is the only text in play. Cues stay for screen readers; the voice,
    the arrows and the pulsing button show the child what to do. Progress is dots. */
 #instructions{padding:0;background:none;box-shadow:none}
 #instructions>div,#end .card{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);animation:none}
 #progress{display:flex;gap:7px;padding:10px 13px}
-#progress i{width:clamp(11px,1.15cqw,18px);aspect-ratio:1;border-radius:50%;background:#c9dbe2}
+#progress i{width:clamp(11px,calc(1.15*var(--u)),18px);aspect-ratio:1;border-radius:50%;background:#c9dbe2}
 #progress i.on{background:#2f9e62}
 /* 2026-12-23 «isko bhi left mai kr do»: the dots go top-left, the star radar under them (it was all top-right) */
 @media(orientation:landscape){#instructions{position:absolute}#progress{margin-right:auto}}
@@ -127,7 +129,7 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 /* 2026-12-17: no speaker button top-left and no sentence strip at the bottom (the user: «ya sab nahi chahiye game mein») */
 #spk,#readout{display:none!important}
 /* 2026-12-22 «first question mein hand nudge se batao»: the lesson's hand, tapping, on the first sentence only */
-#tutorHand{position:absolute;left:0;top:0;z-index:30;width:max(54px,5cqw);pointer-events:none;transform-origin:39% 7%;
+#tutorHand{position:absolute;left:0;top:0;z-index:30;width:max(54px,calc(5*var(--u)));pointer-events:none;transform-origin:39% 7%;
   filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));transition:opacity .25s;opacity:0}
 #tutorHand.on{opacity:1}
 #tutorHand svg{display:block;width:100%;height:auto;animation:tutorTap 1.1s ease-in-out infinite;transform-origin:39% 7%}
@@ -588,13 +590,16 @@ const FlightWorld = (() => {
    Hints for every mark: 1 shake + «फिर से कोशिश कीजिए।» · 2 the clue for the mark · 3 the right board (village) or the right
    mark's button (city) glows, the others lock; no praise after a Hint-3 finish. No score, no timer.
    The lesson unlocks आगे on the swiftee:game_done message. */
-const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "दाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "अब चलिए, शहर की ओर!", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं"};
+const LINES = {"title": "Swiftee की उड़ान", "intro": "हेलो दोस्त! चलिए, गाँव के वाक्य पूरे करें।", "guide_fly": "दाएँ तीर दबाइए। स्विफ्टी को पहले वाक्य के पास ले जाइए।", "fly_next": "अगले वाक्य तक उड़िए।", "idle_tap": "सही चिह्न पर टैप कीजिए।", "rope_purn": "रस्सी पर पूर्ण विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_prashn": "रस्सी पर प्रश्नवाचक चिह्न आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "rope_alp": "रस्सी पर अल्प विराम आया। इसे सही वाक्य के ऊपर ले जाकर गिराइए।", "miss": "यहाँ कोई खाली जगह नहीं है। हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए।", "clue_purn": "पूर्ण विराम उस वाक्य के अंत में लगता है, जो कुछ बताता है।", "clue_prashn": "प्रश्नवाचक चिह्न उस वाक्य के अंत में लगता है, जो कुछ पूछता है।", "clue_alp": "अल्प विराम चीज़ों के नामों के बीच लगता है।", "hint3_city": "चमकता हुआ चिह्न चुनिए, और गिराइए दबाइए।", "ok": "शाबाश! चिह्न सही जगह गिरा।", "village_done": "अब चलिए, शहर की ओर!", "picked": "ग़लत चिह्न उठ गया! अब सही चिह्न चुनिए, और गिराइए दबाइए।", "no_wrong": "यहाँ कोई ग़लत चिह्न नहीं है। हेलिकॉप्टर को किसी वाक्य के ऊपर ले जाइए।", "finish": "सारे चिह्न सही जगह पहुँच गए!|Swiftee का हेलिकॉप्टर वापस उतर गया।", "full1": "गाय खेत में घास खाती है।", "read1": "गाय खेत में घास खाती है", "full2": "आपका घर कहाँ है?", "read2": "आपका घर कहाँ है", "full3": "नाव में कितने लोग बैठे हैं?", "read3": "नाव में कितने लोग बैठे हैं", "full4": "पानी में बतख, मछली और मेंढक हैं।", "read4": "पानी में बतख मछली और मेंढक हैं", "full7": "बस अड्डा कहाँ है?", "read7": "बस अड्डा कहाँ है", "full8": "शहर में बहुत ऊँची इमारतें हैं।", "read8": "शहर में बहुत ऊँची इमारतें हैं", "full9": "दुकान में कपड़े, जूते और खिलौने हैं।", "read9": "दुकान में कपड़े जूते और खिलौने हैं"};
 const VILLAGE = [{"n": 1, "gapAt": 5, "want": "।", "x": 640, "y": 500, "words": ["गाय", "खेत", "में", "घास", "खाती", "है"]}, {"n": 2, "gapAt": 3, "want": "?", "x": 1150, "y": 477, "words": ["आपका", "घर", "कहाँ", "है"]}, {"n": 3, "gapAt": 5, "want": "?", "x": 1640, "y": 500, "words": ["नाव", "में", "कितने", "लोग", "बैठे", "हैं"]}, {"n": 4, "gapAt": 2, "want": ",", "x": 2180, "y": 540, "words": ["पानी", "में", "बतख", "मछली", "और", "मेंढक", "हैं।"]}];
 const CITY = [{"n": 7, "gapAt": 3, "want": "?", "x": 640, "y": 500, "words": ["बस", "अड्डा", "कहाँ", "है"], "shown": "।"}, {"n": 8, "gapAt": 5, "want": "।", "x": 1260, "y": 540, "words": ["शहर", "में", "बहुत", "ऊँची", "इमारतें", "हैं"], "shown": "?"}, {"n": 9, "gapAt": 2, "want": ",", "x": 1900, "y": 500, "words": ["दुकान", "में", "कपड़े", "जूते", "और", "खिलौने", "हैं।"], "shown": "।"}];
 const NAME = { "।": "purn", "?": "prashn", ",": "alp" };
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
-const VW = 1600, VH = 900;
+/* 2026-12-23 «game ko bhi full screen mai karo jaise bindu wali file»: the world is 900 high; a screen wider than 16:9
+   sees more of it to the sides (VW grows), a taller one gets more sky on top (TOPX). Nothing is cut, no bars */
+let VW = 1600, TOPX = 0; const VH = 900;
+const introShift = () => awaitingPilot() ? (VW-1600)/2 : mode === 'takeoff' ? (VW-1600)/2*(1-ease(liftOff)) : 0;   // the title scene stays centred
 const FONT = '"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif';   // ChinhQ: only the ? (asked 2026-12-15)
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, k) => a + (b - a) * clamp(k, 0, 1);
@@ -890,7 +895,7 @@ const ZOOM_ANCHOR_Y = 535;
 let camX = 0, cameraZoom = 1, t0 = performance.now(), time = 0, sceneTime = 0, fade = 0, fadeDir = 0, onFade = null, hookAnim = null;
 function sideCamera(){
   const width = VW/cameraZoom;
-  const left = clamp(camX+(VW-width)/2,0,map.W-width);
+  const shift = introShift(), left = clamp(camX+(VW-width)/2-shift,-shift,map.W-width);
   const anchor = cameraZoom < 1 ? VH : ZOOM_ANCHOR_Y;
   const top = (1-cameraZoom)*anchor;
   return {left,width,top,zoom:cameraZoom};
@@ -966,7 +971,10 @@ function drawStars(view){
 function drawStarCount(){
   if(worldView || (mode!=='play' && mode!=='travel' && mode!=='finish')) return;
   ctx.save();
-  ctx.translate(86,132);   // 2026-12-23 «iss radar ko left side kone mein karo jaise right side mein hai»: top-left, mirroring its old top-right place
+  /* just under the progress dots, whatever the screen (on a small phone the dots keep their 11 px, the radar shrinks) */
+  const pr = $('progress').getBoundingClientRect(), cr = cv.getBoundingClientRect();
+  const under = pr.height ? (pr.bottom-cr.top)/cr.height*(VH+TOPX) + 62 : 0;
+  ctx.translate(86,Math.max(132,under)-TOPX);   // 2026-12-23 «iss radar ko left side kone mein karo jaise right side mein hai»: top-left, mirroring its old top-right place
   const size = 1+(reducedMotion ? 0 : starPop*.08);
   ctx.scale(size,size);
   rr(-59,-55,118,110,24,'#144958','#0a2d42',3);
@@ -1144,7 +1152,19 @@ function setButtons(){
 $('read-sentence').onclick = ()=>{
   if(readBoard && !busy && !speaking()) say((readBoard.filled ? 'full' : 'read') + readBoard.n);
 };
-let chosen = null, hoverMark = null;
+let chosen = null, hoverMark = null, tryLock = false, tileShake = null;
+/* 2026-12-23 «galat karta hai to option chala jaata hai helicopter se aur phir aata hai - aisa nahi hona chahiye»:
+   a wrong tap keeps every mark hanging; the tapped one wiggles, the board shakes, then the hint for this try
+   1st - nothing said · 2nd - the clue of the chosen mark · 3rd - the others lock, the right one glows, the hand points at it */
+function wrongTry(b, m){
+  b.shake = 1; sfx('wrong', .5); misses++;
+  tileShake = { m, t: time }; tryLock = true;
+  for(const option of $('pick').children){ option.classList.remove('sel'); option.setAttribute('aria-pressed','false'); }
+  const after = () => { tryLock = false; setButtons(); };
+  if(misses === 1){ showFeedback(''); setTimeout(after, 650); }
+  else if(misses === 2) tell('clue_' + NAME[m], after);
+  else { pickGlow(b.want); tell('hint3_city', after); }
+}
 const markNames = {'।':'पूर्ण विराम','?':'प्रश्नवाचक चिह्न',',':'अल्प विराम'};
 for(const [mark,name] of Object.entries(markNames)){
   const button = document.createElement('button');
@@ -1155,7 +1175,7 @@ for(const [mark,name] of Object.entries(markNames)){
   button.setAttribute('aria-label',name);
   button.setAttribute('aria-pressed','false');
   button.onclick = ()=>{
-    if(chosen || busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
+    if(chosen || tryLock || busy || mode !== 'play' || button.disabled || !canChoose(boardUnder())) return;
     /* 2026-12-22 «VO pichli chalti rahti hai tap krna ka baad bhi»: a tap ends whatever was being said
        (on a slow connection the sentence could even begin after the tap) */
     voStop(); hoverT = -999; firstBoardRead = true;
@@ -1170,6 +1190,8 @@ for(const [mark,name] of Object.entries(markNames)){
     setTimeout(()=>{
       chosen = null;
       if(mode !== 'play' || busy) return;
+      const b = boardUnder();
+      if(b && mark !== b.want){ wrongTry(b, mark); return; }   // 2026-12-23: a wrong mark stays on its rope, it does not go down and come back
       rope = mark; heli.swingV += .3;
       setButtons();
       swapOut(boardUnder());        // the wrong mark flies off by itself
@@ -1235,8 +1257,10 @@ function landed(f){
     const correctBoard = b;
     const want = correctBoard.want;
     const after = () => { busy = false; setButtons(); };
-    /* 2026-12-23 «maine alp viram choose kiya or vo prashnvachak ki pehchan bata raha hai»: the clue is about the mark the child chose */
-    if(misses <= 2) tell('clue_' + NAME[f.m], after);
+    /* 2026-12-23 «1st wrong attempt pai wiggle, koi VO nahi; 2nd mai jo viram chihn hai uski hi visheshta»:
+       1st - the board wiggles with the wrong sound, nothing said · 2nd - the clue of the mark the child chose · 3rd - the right mark glows */
+    if(misses === 1){ showFeedback(''); setTimeout(after, 650); }
+    else if(misses === 2) tell('clue_' + NAME[f.m], after);
     else { pickGlow(want); tell('hint3_city', after); }
   }
 }
@@ -1670,7 +1694,7 @@ function drawGround(view,from,stops){
 }
 const SHOW_CLOUDS = false;
 function drawSky(view,stops,clouds){
-  const top = -view.top/view.zoom-4;
+  const top = (-TOPX-view.top)/view.zoom-4;
   const sky = ctx.createLinearGradient(0,Math.min(0,top),0,700);
   stops.forEach(([at,tone])=>sky.addColorStop(at,tone));
   ctx.fillStyle = sky; ctx.fillRect(view.left-2,top,view.width+4,720-top);
@@ -1746,12 +1770,27 @@ function drawScenicLevel(view){
   if(entrance > 0 || !opening) (part === 'village' ? drawVillageScene : drawCityScene)(view);
   if(opening){
     ctx.save(); ctx.globalAlpha = 1-entrance;
-    ctx.drawImage(opening,view.left,-view.top/view.zoom,VW/view.zoom,VH/view.zoom);
+    drawOpeningBackdrop(opening,view);
     ctx.restore();
   }
   return true;
 }
 
+/* the title meadow keeps its 1600 x 900 place (the pad and Swiftee stand on it); a wider screen shows it mirrored at the
+   sides (a seamless join), a taller one its top row of sky stretched up */
+function drawOpeningBackdrop(image,view){
+  const z = view.zoom, top = (-TOPX-view.top)/z, x0 = view.left + introShift()/z, w = 1600/z, h = VH/z, y0 = -view.top/z;
+  const iw = image.naturalWidth, ih = image.naturalHeight;
+  for(let k = -2; k <= 2; k++){
+    const x = x0 + k*w;
+    if(x > view.left+view.width || x+w < view.left) continue;
+    ctx.save();
+    if(k % 2){ ctx.translate(x+w,0); ctx.scale(-1,1); ctx.drawImage(image,0,y0,w,h); }
+    else ctx.drawImage(image,x,y0,w,h);
+    ctx.restore();
+  }
+  if(TOPX > 0) ctx.drawImage(image,0,0,iw,2,view.left-2,top,view.width+4,y0-top+1);
+}
 function drawSkyAndFar(){
   const city = part === 'city';
   if(!city && meadowBackdrop.naturalWidth){
@@ -2220,7 +2259,17 @@ function drawOpeningSwiftie(){
 }
 
 /* 2026-12-17 «city mein uthane ke baad teeno option helicopter ke neeche lage dikhen»: । ? , hang under the hook */
+/* 2026-12-23 «Options one by one + Option SFX + click SFX»: each mark drops in on its own, left to right, in time with its pop
+   (optionSoundTick: 120 ms + 150 ms a mark); appear goes 0 → 1, a mark can be tapped once it is in */
+let optionsAt = null;
 function choiceSpots(){
+  const spots = choiceSpotsNow();
+  if(!spots.length){ optionsAt = null; return spots; }
+  if(optionsAt === null) optionsAt = time;
+  spots.forEach((spot,i)=>{ spot.appear = reducedMotion ? 1 : clamp((time-optionsAt-(.12+i*.15))/.2,0,1); });
+  return spots;
+}
+function choiceSpotsNow(){
   if(worldView || mode !== 'play' || busy || fall || hookAnim || rope){ hoverMark = null; return []; }
   const board = boardUnder();
   if(!canChoose(board)) return [];
@@ -2236,10 +2285,16 @@ function drawChoices(){
   const spots = choiceSpots(); if(!spots.length) return;
   const hx = heli.x, knot = flightDrawY() + 86/sideCamera().zoom;   // the middle of the skid
   for(const [i,spot] of spots.entries()){                            // 2026-12-17: a rope only while the three marks show
-    const sway = reducedMotion ? 0 : Math.sin(time*2.4+i*1.3)*3*spot.k;
-    ctx.beginPath(); ctx.moveTo(hx,knot); ctx.lineTo(spot.x+sway,spot.y-32*spot.k);
+    if(spot.appear <= 0) continue;
+    const pop = 1 + .25*Math.sin(spot.appear*Math.PI)*(1-spot.appear*.4);   // a little overshoot as it lands
+    const drop = -40*spot.k*(1-spot.appear);                                // it slides down its rope into place
+    let sway = reducedMotion ? 0 : Math.sin(time*2.4+i*1.3)*3*spot.k;
+    if(tileShake?.m === spot.m && time - tileShake.t < .5){ const k = (time - tileShake.t)/.5; sway += Math.sin(k*Math.PI*6)*12*spot.k*(1-k); }   // the wrong mark wiggles
+    ctx.beginPath(); ctx.moveTo(hx,knot); ctx.lineTo(spot.x+sway,spot.y+drop-32*spot.k*pop);
     ctx.strokeStyle = '#725033'; ctx.lineWidth = 5*spot.k; ctx.stroke();
     ctx.strokeStyle = '#cda06b'; ctx.lineWidth = 1.7*spot.k; ctx.stroke();
+    ctx.save(); ctx.globalAlpha *= Math.min(1, spot.appear*1.6);
+    ctx.translate(spot.x, spot.y + drop); ctx.scale(pop, pop); ctx.translate(-spot.x, -spot.y);
     const picked = chosen?.m === spot.m, hover = !chosen && !spot.locked && hoverMark === spot.m;
     ctx.save(); ctx.globalAlpha *= spot.locked || (chosen && !picked) ? .35 : 1;
     if(picked){
@@ -2253,20 +2308,21 @@ function drawChoices(){
       markTile(spot.x+sway, spot.y, spot.m, (spot.glow ? 1.12 : hover ? 1.08 : 1)*spot.k);
     }
     ctx.restore();
+    ctx.restore();
   }
 }
 cv.addEventListener('pointerdown', e => {
   const spots = choiceSpots(); if(!spots.length) return;
   const r = cv.getBoundingClientRect(), view = sideCamera();
-  const sx = (e.clientX-r.left)/r.width*VW, sy = (e.clientY-r.top)/r.height*VH;
+  const sx = (e.clientX-r.left)/r.width*VW, sy = (e.clientY-r.top)/r.height*(VH+TOPX)-TOPX;
   const wx = sx/view.zoom + view.left, wy = (sy-view.top)/view.zoom;
-  const hit = spots.find(spot => !spot.locked && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
+  const hit = spots.find(spot => !spot.locked && spot.appear >= 1 && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
   if(hit){ e.preventDefault(); hit.button.click(); }
 });
 cv.addEventListener('pointermove', e => {   // a mouse over a mark: it lifts a little, the pointer becomes a hand
   const spots = choiceSpots(), r = cv.getBoundingClientRect(), view = sideCamera();
-  const wx = ((e.clientX-r.left)/r.width*VW)/view.zoom + view.left, wy = ((e.clientY-r.top)/r.height*VH-view.top)/view.zoom;
-  const hit = spots.find(spot => !spot.locked && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
+  const wx = ((e.clientX-r.left)/r.width*VW)/view.zoom + view.left, wy = ((e.clientY-r.top)/r.height*(VH+TOPX)-TOPX-view.top)/view.zoom;
+  const hit = spots.find(spot => !spot.locked && spot.appear >= 1 && Math.abs(spot.x-wx) < 46*spot.k && Math.abs(spot.y-wy) < 46*spot.k);
   hoverMark = hit ? hit.m : null;
   if(!worldView) cv.style.cursor = hit ? 'pointer' : '';
 });
@@ -2451,7 +2507,7 @@ function drawDeliveryCheck(board){
 }
 function draw(dt){
   if (worldView && !awaitingPilot() && mode !== 'takeoff') { drawPerspective(dt); return; }
-  const s = cv.width / VW; ctx.setTransform(s, 0, 0, s, 0, 0);
+  const s = cv.width / VW; ctx.setTransform(s, 0, 0, s, 0, TOPX*s);
   const view = sideCamera();
   ctx.save();
   ctx.translate(0,view.top); ctx.scale(view.zoom,view.zoom); ctx.translate(-view.left,0);
@@ -2467,7 +2523,7 @@ function draw(dt){
       // Follow the helicopter to the park, with the clearing centered under the pad.
       const width = view.width + 440;
       const height = width*park.naturalHeight/park.naturalWidth;
-      ctx.beginPath(); ctx.rect(view.left,-view.top/view.zoom,view.width,VH/view.zoom); ctx.clip();
+      ctx.beginPath(); ctx.rect(view.left,(-TOPX-view.top)/view.zoom,view.width,(VH+TOPX)/view.zoom); ctx.clip();
       ctx.drawImage(park,map.pad-width/2,CITY_LANDING_Y-height*(CITY_LANDING_Y/VH),width,height);
       helipad(map.pad,cityPadY(),86);
       ctx.restore();
@@ -2499,7 +2555,7 @@ function draw(dt){
   if(toss) { ctx.save(); ctx.translate(toss.x, toss.y); ctx.rotate(toss.r); markTile(0, 0, toss.m, .8); ctx.restore(); }
   ctx.restore();
   drawEdgeArrow(); drawStarCount();
-  if(fade){ ctx.fillStyle = 'rgba(255,255,255,' + fade + ')'; ctx.fillRect(0, 0, VW, VH); }
+  if(fade){ ctx.fillStyle = 'rgba(255,255,255,' + fade + ')'; ctx.fillRect(0, -TOPX, VW, VH+TOPX); }
 }
 /* Bridge the existing question state to the perspective camera and screen-space text. */
 function solidAt(x,z){
@@ -2636,7 +2692,10 @@ function drawPerspective(dt){
   if(fade){ ctx.fillStyle='rgba(255,255,255,'+fade+')'; ctx.fillRect(0,0,VW,VH); }
 }
 
-function resize(){ const r = $('flight-scene').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+function resize(){ const r = $('flight-scene').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  const a = r.width / Math.max(1, r.height);
+  if(a >= 16/9){ VW = Math.round(VH*a); TOPX = 0; } else { VW = 1600; TOPX = Math.round(1600/a - VH); }
+}
 addEventListener('resize', resize);
 
 /* ---------- 2026-12-22 «game mai first question mai handnuge sa batoo bacha ko ki kasa krna hai»: first sentence only ----------
@@ -2672,7 +2731,7 @@ function tutorHandTick(dt){
     if(spot){
       if(!tutorPicked || tutorIdle > 5){
         const r = cv.getBoundingClientRect(), v = sideCamera();
-        tutorPoint(r.left + (spot.x-v.left)*v.zoom/VW*r.width, r.top + (spot.y*v.zoom+v.top + 10*spot.k*v.zoom)/VH*r.height);
+        tutorPoint(r.left + (spot.x-v.left)*v.zoom/VW*r.width, r.top + (spot.y*v.zoom+v.top + 10*spot.k*v.zoom + TOPX)/(VH+TOPX)*r.height);
         on = true;
       }
     } else if(!parkedBoard && !keys.right && Math.abs(heli.vx) < 40 && (!tutorFlew || tutorIdle > 5)){
@@ -2680,9 +2739,35 @@ function tutorHandTick(dt){
       if(b.width){ tutorPoint(b.left + b.width/2, b.top + b.height*.45, true); on = true; }
     }
   }
+  /* 2026-12-23 «3rd hint mai other inactive ho bss shi wala pai handnudge aajyaa»: after the third wrong try the
+     other marks are locked (pickGlow) and the hand taps the glowing right one, on every sentence */
+  if(!on && mode === 'play' && !worldView && !busy && !chosen){
+    const spot = choiceSpots().find(s => s.glow && !s.locked);
+    if(spot){
+      const r = cv.getBoundingClientRect(), v = sideCamera();
+      tutorPoint(r.left + (spot.x-v.left)*v.zoom/VW*r.width, r.top + (spot.y*v.zoom+v.top + 10*spot.k*v.zoom + TOPX)/(VH+TOPX)*r.height);
+      on = true;
+    }
+  }
   tutorHand.classList.toggle('on', on);
 }
-function frame(now){ const dt = Math.min(.05, (now - t0) / 1000); t0 = now; update(dt); draw(dt); tutorHandTick(dt); optionSoundTick(); requestAnimationFrame(frame); }
+/* 2026-12-23 «inactivity pai game mai bhi VO aaye 12 mai»: 12 s with no key, no tap and no voice -
+   away from a sentence «अगले वाक्य तक उड़िए।», stopped over one with its marks showing «सही चिह्न पर टैप कीजिए।».
+   The count starts again after the voice ends, so it comes every ~12 s for as long as the child waits */
+let idleNudgeT = 0;
+addEventListener('keydown', () => { idleNudgeT = 0; }, true);
+addEventListener('pointerdown', () => { idleNudgeT = 0; }, true);
+function idleNudgeTick(dt){
+  const flying = keys.left || keys.right || keys.up || keys.down;
+  if(worldView || mode !== 'play' || busy || fall || hookAnim || chosen || tryLock || flying || speaking()){ idleNudgeT = 0; return; }
+  idleNudgeT += dt;
+  if(idleNudgeT < 12) return;
+  idleNudgeT = 0;
+  if(choiceSpots().length) tell('idle_tap');
+  else if(firstDelivery()) tell('guide_fly');   // before the first sentence: «दाएँ तीर दबाइए…»
+  else tell('fly_next');
+}
+function frame(now){ const dt = Math.min(.05, (now - t0) / 1000); t0 = now; update(dt); draw(dt); tutorHandTick(dt); optionSoundTick(); idleNudgeTick(dt); requestAnimationFrame(frame); }
 resize(); relayout(); setButtons(); progress();
 (document.fonts && document.fonts.load ? document.fonts.load('800 36px "Baloo 2"', 'अआ।') : Promise.resolve()).then(() => relayout()).catch(() => {});
 if(document.fonts) document.fonts.ready.then(relayout);

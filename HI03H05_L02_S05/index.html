@@ -5470,6 +5470,10 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
   display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; font:inherit; transition:transform .15s; }
 .cf-opt span{ font-family:var(--font-hi); font-weight:800; font-size:54px; line-height:1; color:var(--ch-navy); pointer-events:none; }
 .cf-opt:hover{ transform:translateY(-3px); }
+/* 2026-12-23 checklist «options one by one + option SFX»: the palette's choices pop in one by one (delays set in chinh_modules.js);
+   the drag tiles wait, hidden, until the prompt has been said, then pop in one by one */
+.cf-opt{ animation:vhPop .3s cubic-bezier(.34,1.56,.64,1) backwards; }
+.cf-tray.cf-wait .cf-tile{ visibility:hidden; animation:none; }
 /* solved */
 .cf-ok{ position:absolute; top:-16px; right:-16px; width:46px; height:46px; border-radius:50%; background:var(--correct,#00B132); color:#fff;
   font:800 28px/1 sans-serif; display:none; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,120,40,.3); }
@@ -5595,7 +5599,7 @@ body:has(#stage.vh-jeep) .stage-wrap{
   78%,to{ opacity:0; }
 }
 @media (prefers-reduced-motion:reduce){
-  .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-pal.show, .ch-spark,
+  .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-opt, .cf-pal.show, .ch-spark,
   #sgHero.vh-landing .vh-in :is(.vh-ld-bird,.vh-ld-tag),
   #sgHero.vh-landing .vh-in .vh-ld-bird::before,
   #sgHero.vh-landing .vh-in .vh-ld-bird::after{ animation:none !important; }
@@ -6934,7 +6938,7 @@ body, button, input{ font-family:var(--font-hi); }
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=4803a74e0900",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=934c36587b12",
     "auto_next": true
    }
   },
@@ -20684,7 +20688,7 @@ if(document.fonts && document.fonts.load){
       body.appendChild(cards);
       /* no crossed-out «before» line under the sentence on any screen (asked 2026-12-08 «ya nhi chahciya kisi bhi screen mai») */
       stage.appendChild(body);
-      const tray = chEl("div", "cf-tray");
+      const tray = chEl("div", "cf-tray" + (tap ? "" : " cf-wait"));   // 2026-12-23: the tiles come in after the prompt, one by one
       if(!tap) (d.tiles || ["।", "?", ","]).forEach(m => { const t = chEl("button", "cf-tile", '<span>' + m + "</span>"); t.type = "button"; t.dataset.m = m; tray.appendChild(t); });
       if(!tap) stage.appendChild(tray);
       const pal = chEl("div", "cf-pal"); stage.appendChild(pal);
@@ -20759,6 +20763,17 @@ if(document.fonts && document.fonts.load){
         pal.innerHTML = opts.map(o => '<button type="button" class="cf-opt' + (o === "x" ? " cf-ox" : "") + '" data-m="' + o + '"><span>' +
                                       (o === "x" ? "✕" : o) + "</span></button>").join("");
         pal.classList.add("show"); placePal(spot);
+        /* 2026-12-23 checklist «options one by one + option SFX»: each choice pops in on its own, left to right, with a soft pop */
+        [...pal.children].forEach((b, i)=>{
+          b.style.animationDelay = (.12 + i * .15) + "s";
+          setTimeout(()=>{ if(b.isConnected && pal.classList.contains("show") && active === spot) sfxPopSoft(); }, 120 + i * 150);
+        });
+      }
+      let tilesIn = false;
+      function showTiles(){
+        if(tap || tilesIn || state.idx !== mine) return; tilesIn = true;
+        tray.classList.remove("cf-wait");
+        tiles.forEach((t, i)=>{ t.style.animationDelay = (.1 + i * .3) + "s"; setTimeout(()=>{ if(state.idx === mine) sfxPopSoft(); }, 100 + i * 300); });
       }
       function closePal(){ active = null; pal.classList.remove("show"); spots.forEach(s => s.classList.remove("is-active")); }
       function unfreeze(){ stage.querySelectorAll(".is-frozen").forEach(x => x.classList.remove("is-frozen"));
@@ -20909,6 +20924,7 @@ if(document.fonts && document.fonts.load){
         pal.addEventListener("click", (ev)=>{
           const b = ev.target.closest(".cf-opt");
           if(!b || busy() || !active || !active._err) return;
+          sfxTap();                                       // 2026-12-23 checklist «option click SFX»
           attempt(active._err, b.dataset.m, b);
         });
       } else {
@@ -20930,8 +20946,8 @@ if(document.fonts && document.fonts.load){
 
       /* listen before acting: the prompt plays with the screen locked */
       state.revealing = true;
-      say(A(slide, "prompt"), ()=>{ state.revealing = false; hints.arm(); });
-      setTimeout(()=>{ if(state.revealing && !isPlaying && state.idx === mine){ state.revealing = false; hints.arm(); } }, 16000);
+      say(A(slide, "prompt"), ()=>{ state.revealing = false; showTiles(); hints.arm(); });
+      setTimeout(()=>{ if(state.revealing && !isPlaying && state.idx === mine){ state.revealing = false; showTiles(); hints.arm(); } }, 16000);
     }
   };
 
