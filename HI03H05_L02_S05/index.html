@@ -5849,6 +5849,22 @@ body, button, input{ font-family:var(--font-hi); }
 /* 2026-12-24 play button waits for the title */
 #startGate.vt-hold .sg-btn{visibility:hidden !important}
 
+/* [HI03] QA 2026-12-14 BUG_01 (from बिन्दु): title speaker greys Play until its line is over */
+body.hi03-coverspk #sgBtn.lt-play-shown{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+
+/* 2026-12-24 title speaker stays grey from the greeting until the last name is said (no blue blink in the gaps) */
+body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:grayscale(.75); }
+
+/* 2026-12-24 sound blocked after refresh: only the background until the first tap */
+#startGate.vt-locked .sg-btn, #startGate.vt-locked .sg-title, #startGate.vt-locked .sg-acell{ visibility:hidden !important; }   /* the scene stays */
+/* sound blocked: Swiftee and a softly pulsing speaker invite the first tap, which starts the greeting and the cover */
+#startGate.vt-locked .sg-vo{ opacity:1 !important; filter:none !important; pointer-events:auto !important; animation:vtSpkPulse 1.3s ease-in-out infinite !important; }
+@keyframes vtSpkPulse{ 0%,100%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(255,214,64,0)); } 50%{ transform:scale(1.14); filter:drop-shadow(0 0 14px rgba(255,214,64,.95)); } }
+
+/* 2026-12-24 correct answer chosen: it shines, the wrong options go grey and cannot be pressed */
+.cf-opt.cf-off, .cf-tile.cf-off, .cf-stack .cf-tile.cf-in.cf-off{ opacity:.35 !important; filter:grayscale(.9) !important; pointer-events:none !important; transition:opacity .25s ease, filter .25s ease; }
+.cf-opt.cf-picked, .cf-tile.cf-picked{ box-shadow:0 0 0 4px #3DBE6B, 0 0 18px rgba(61,190,107,.75) !important; pointer-events:none !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_logo.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-tree.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet-flight.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal-flight.webp?v=9aa266ebae8f1168a70c0d64"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold-flight.webp?v=9aa266ebae8f1168a70c0d64"><style id="swcKitCss">
@@ -7284,6 +7300,14 @@ function _fitSkyHole(){
     if(on) lastOn = now;
     const busy = on || (lastOn && now - lastOn < 1200);   // 1.2 s bridges the pause between a line and the mic nudge
     if(document.body && document.body.classList.contains("hi03-vo") !== !!busy) document.body.classList.toggle("hi03-vo", !!busy);
+    /* [HI03] QA 2026-12-14 BUG_01 (from बिन्दु @bb20184): title speaker - Play stays grey from the tap until the replayed line has ended */
+    if(window.__hi03CoverSpk){
+      if(on) window.__hi03CoverHeard = true;
+      const wait = !window.__hi03CoverHeard && now - window.__hi03CoverSpk < 6000;
+      if(!(wait || on || (window.__hi03CoverHeard && lastOn && now - lastOn < 600)) || !document.body.classList.contains("is-start"))
+        window.__hi03CoverSpk = 0;
+    }
+    if(document.body) document.body.classList.toggle("hi03-coverspk", !!window.__hi03CoverSpk);
     /* [HI03] user 2026-12-09 «baki screen mai pehle next button aata hai gray, VO khatam hone se pehle»: आगे is marked
        once it has been shown in colour (no voice line on); until then a line keeps it hidden, not grey. A new page
        starts it unmarked again (the button is made inactive on every mount). */
@@ -21101,14 +21125,25 @@ if(document.fonts && document.fonts.load){
         idle: ()=> pulseIdle(cards)
       });
 
-      function fix(e){
-        closePal();
+      /* 2026-12-24 «correct select ho jaye to incorrect grey out»: the chosen option shines, the others go grey and
+         cannot be pressed while the praise plays; then the box closes / the tray goes as before */
+      function greyOut(picked){
+        const set = tap ? [...pal.querySelectorAll(".cf-opt")] : tiles;
+        set.forEach(x => { x.classList.toggle("cf-picked", x === picked); x.classList.toggle("cf-off", x !== picked); });
+      }
+      function ungrey(){ stage.querySelectorAll(".cf-picked, .cf-off").forEach(x => x.classList.remove("cf-picked", "cf-off")); }
+      function fix(e, target){
+        const isOpt = !!(target && target.classList && (target.classList.contains("cf-opt") || target.classList.contains("cf-tile")));
+        if(isOpt) greyOut(target);
+        if(isOpt && tap && pal.classList.contains("show")){ active = null; spots.forEach(s => s.classList.remove("is-active")); }   /* box stays open, greyed */
+        else closePal();
         if(typeof stopNudge === "function") stopNudge();
         const silent = hints.revealed(e);
         if(reveal === e){ reveal = null; unfreeze(); }
         applyFix(e); mood("happy");
         SwiftPAL.emit("chinh_fix_item", { slide_id: slide.id, kind: e.kind, mark: wantOf(e), first_try: hints.at(e) === 0 });
         sayLocked(host, silent ? null : clip(e.u.praise), ()=>{
+          if(isOpt){ if(tap) closePal(); ungrey(); }
           if(d.stack && !finished && state.idx === mine && errs.some(x => !x.fixed)){ setTimeout(stackAdvance, 300); return; }
           if(finished || errs.some(x => !x.fixed) || state.idx !== mine) return;
           finished = true; state.locked = true; hints.stop();
@@ -21126,7 +21161,7 @@ if(document.fonts && document.fonts.load){
         hints.touch();
         if(e.kind === "extra" ? m === "x" : m === e.want){
           if(d.once && target && target.classList && target.classList.contains("cf-tile")) target.classList.add("is-used");
-          fix(e);
+          fix(e, target);
         }
         else hints.wrong(e, target);
       }
@@ -21251,6 +21286,11 @@ if(document.fonts && document.fonts.load){
     if(sgb) ["pointerdown", "click", "keydown"].forEach(ev => sgb.addEventListener(ev, ()=>{ started = true; queuedReplay = false; }, true));
     const isLanding = ()=>!started && gate && !gate.classList.contains("hidden") && document.body.classList.contains("is-start");
     let greetingPlayed = false, running = false, reciting = false, queuedReplay = false, namesFailsafe = 0;
+    /* 2026-12-24 «speaker ek second ke liye blue hota hai next VO ke beech»: from the greeting until the last name is
+       said, the speaker stays grey and cannot be pressed - also in the short gaps between the lines */
+    let holdFailsafe = 0;
+    const spkHold = (on)=>{ document.body.classList.toggle("vh-spk-hold", !!on); clearTimeout(holdFailsafe);
+      if(on) holdFailsafe = setTimeout(()=> document.body.classList.remove("vh-spk-hold"), 30000); };
     /* Play may come up now: drop the hold and nudge the button so the engine's «Play appears» watcher (and its pop) runs */
     const releasePlay = ()=>{ clearTimeout(namesFailsafe);
       if(!document.body.classList.contains("vh-names")) return;
@@ -21277,6 +21317,7 @@ if(document.fonts && document.fonts.load){
           el.classList.add("vh-complete");
           running = false;
           reciting = false;
+          if(!queuedReplay) spkHold(false);
           if(queuedReplay){ queuedReplay = false; run(true); }
           else if(withVoice || !greetingPlayed) releasePlay();
           return;
@@ -21312,8 +21353,8 @@ if(document.fonts && document.fonts.load){
       if(vo.classList.contains("playing") && !document.getElementById("sgBtn").classList.contains("lt-play-shown")
          && hero.cells.some(x => x.audio)){ document.body.classList.add("vh-names"); clearTimeout(namesFailsafe);
         namesFailsafe = setTimeout(releasePlay, 30000); }
-      if(vo.classList.contains("playing")) greetingPlayed = true;
-      else if(greetingPlayed){ greetingPlayed = false; setTimeout(()=>run(true), 140); }
+      if(vo.classList.contains("playing")){ greetingPlayed = true; if(isLanding() && hero.cells.some(x => x.audio)) spkHold(true); }
+      else if(greetingPlayed){ greetingPlayed = false; setTimeout(()=>{ run(true); if(!running) spkHold(false); }, 140); }
     }).observe(vo, {attributes:true, attributeFilter:["class"]});
 
     const waitLoaded = (n)=>{
@@ -21321,9 +21362,10 @@ if(document.fonts && document.fonts.load){
         /* the birds wait for their names (the greeting is followed by run(true)); only if no voice has started
            at all - sound blocked - do they come in silently, so the branch is never left empty */
         const silentAfter = hero.cells.some(x => x.audio) ? 15000 : 900;
-        setTimeout(()=>{
+        (function silent(ms){ setTimeout(()=>{
+          if(window.__vtLockedWait){ silent(1000); return; }   /* sound blocked: the birds wait for the first tap and their names */
           if(!running && !greetingPlayed && !cells[0].classList.contains("vh-in")) run(false);
-        }, silentAfter);
+        }, ms); })(silentAfter);
       } else setTimeout(()=>waitLoaded(n + 1), 100);
     };
     waitLoaded(0);
@@ -21423,7 +21465,8 @@ if(document.fonts && document.fonts.load){
     const gateEl = document.getElementById("startGate");
     if(gateEl) gateEl.classList.add("vt-hold");
     const release = ()=>{ if(gateEl) gateEl.classList.remove("vt-hold"); };
-    setTimeout(release, 20000);   /* failsafe */
+    let lockedWait = false, tapAt = 0;
+    (function failsafe(){ setTimeout(()=>{ if(lockedWait) failsafe(); else release(); }, 20000); })();
     const drop = ()=>{ t.classList.remove("vt-pre"); t.classList.add("vt-drop"); };
     const go = ()=>{
       measure();
@@ -21441,14 +21484,43 @@ if(document.fonts && document.fonts.load){
       if(!gate || gate.classList.contains("hidden")){ gone = true; drop(); go(); return; }     /* left the cover: just show it */
       const shown = document.body.classList.contains("loaded");
       if(shown && sounding()){ gone = true; setTimeout(drop, SAY_AT - 1700); setTimeout(go, SAY_AT);   /* banner lands ~1 s before the words (asked 2026-12-24) */ return; }
-      /* sound locked (refresh, no tap yet): the engine shows ▶ at once and the greeting waits for a tap,
-         so don't wait for the VO; the title comes now, then ▶ */
+      /* sound locked (refresh, no tap yet): the engine shows ▶ at once and the greeting waits for a tap */
       const btn = document.getElementById("sgBtn");
       if(shown && !sounding() && btn && !btn.disabled && !btn.classList.contains("sg-waiting") && !document.body.classList.contains("vh-names")){
         if(!wait.lockedAt) wait.lockedAt = Date.now();
-        else if(Date.now() - wait.lockedAt > 400){ gone = true; dropThenType(); return; }
+        else if(Date.now() - wait.lockedAt > 400 && !lockedWait && !tapAt){
+          /* 2026-12-24 «refresh ke baad bina tap ke kuch na dikhe»: sound is blocked until the first tap, so the cover
+             shows only its background; the tap starts the greeting, and banner, title, birds and ▶ come with it */
+          lockedWait = true; window.__vtLockedWait = true; if(gateEl) gateEl.classList.add("vt-locked");
+          btn.classList.remove("lt-play-shown", "idle-pulse");   /* ▶ has not really been seen: it comes up again after the greeting and names */
+          const onTap = (e)=>{ ["pointerdown", "keydown"].forEach(ev => window.removeEventListener(ev, onTap, true));
+            /* the engine's own first-tap handler already starts the greeting: a tap on the pulsing speaker must not start it twice */
+            if(e && e.target && e.target.closest && e.target.closest("#sgVo")){
+              const eat = (c)=>{ if(c.target.closest && c.target.closest("#sgVo")){ c.stopImmediatePropagation(); c.preventDefault(); } window.removeEventListener("click", eat, true); };
+              window.addEventListener("click", eat, true); setTimeout(()=> window.removeEventListener("click", eat, true), 1500); }
+            setTimeout(()=>{ lockedWait = false; window.__vtLockedWait = false; tapAt = Date.now();
+              if(gateEl) gateEl.classList.remove("vt-locked"); }, 0);
+            /* the engine's «Play appears» watcher has already run once and stopped, so ▶ is brought up here, the same
+               way (held for the greeting and names, then shown with its pop) */
+            let held = false;
+            const stop = ()=>{ ob.disconnect(); bodyOb.disconnect(); };
+            const chk = ()=>{
+              if(btn.classList.contains("lt-play-shown")){ stop(); return; }
+              const waiting = btn.disabled || btn.classList.contains("sg-waiting") || document.body.classList.contains("vh-names");
+              if(waiting){ held = true; return; }
+              if(!held) return;
+              stop(); btn.classList.add("lt-play-shown");
+              if(typeof playSfx === "function" && document.body.classList.contains("is-start")) playSfx("sfx_pop"); };
+            const ob = new MutationObserver(chk), bodyOb = new MutationObserver(chk);
+            ob.observe(btn, { attributes:true, attributeFilter:["class", "disabled"] });
+            bodyOb.observe(document.body, { attributes:true, attributeFilter:["class"] });   /* vh-names ending */
+            setTimeout(chk, 0); };
+          ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, onTap, true));
+        }
       } else wait.lockedAt = 0;
-      if(Date.now() - t0 > 14000){ gone = true; dropThenType(); return; }
+      if(lockedWait){ setTimeout(wait, 50); return; }
+      if(tapAt && !sounding() && Date.now() - tapAt > 3000){ gone = true; dropThenType(); return; }   /* tapped, still no voice */
+      if(!tapAt && Date.now() - t0 > 14000){ gone = true; dropThenType(); return; }
       setTimeout(wait, 50);
     })();
   }
@@ -24096,6 +24168,8 @@ function boot(){
      the speaker keeps its normal look (no grey), and an explicit replay after that still replays at once. */
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(typeof window.landingTrainReady === "function" && !window.__ltReady) return;
+    /* [HI03] QA 2026-12-14 BUG_01: the title's speaker greys the Play button until its line is over */
+    window.__hi03CoverSpk = performance.now(); window.__hi03CoverHeard = false;
     playLanding(true); };   /* true = an explicit replay never waits for the train */
   // ---- [engine JS] r4/P2 boot loader: loader.gif until assets warm, then it dismisses ITSELF into
   // the landing (NO tap gate). DUAL auto-dismiss (window 'load' OR a 2.5s watchdog — never strand the
@@ -24111,8 +24185,10 @@ function boot(){
     const go = ()=>{
       bl.classList.add("done");                  // NOW start the fade (after the brand beat)
       document.body.classList.add("loaded");     // starts the .sg-acell pop chain
-      playLanding();
-      setTimeout(()=> bl.remove(), 450);
+      /* [2026-12-24] the greeting waits until the loader is gone and the cover has painted (two frames),
+         then ~500 ms, so it never starts behind the loading screen */
+      setTimeout(()=>{ bl.remove();
+        requestAnimationFrame(()=> requestAnimationFrame(()=> setTimeout(playLanding, 500))); }, 450);
     };
     /* [r128] NO TAP SCREEN. r122 held the loading screen behind a pulsing hand when the browser was
        holding sound back; Yasir: "why does a hand nudge come on the loading screen, please remove it".
@@ -24152,7 +24228,9 @@ function boot(){
     setTimeout(ready, 2500);   // watchdog: never strand the child on the loader
   })();
   // landing VO best-effort on first interaction too (some browsers block autoplay pre-gesture)
-  window.addEventListener("pointerdown", function once(e){ window.removeEventListener("pointerdown", once);
+  window.addEventListener("pointerdown", function once(e){
+    if(document.getElementById("bootLoader")) return;   /* [2026-12-24] no greeting while the loader is still up; stay armed */
+    window.removeEventListener("pointerdown", once);
     /* [30m] THE LANDING GREETING MUST NOT RESTART ON THE FIRST TAP (Yasir: "the landing VO does not
        seem fine"). This listener exists ONLY as an autoplay-policy fallback: if the browser refused
        the greeting on load, the first real user gesture is our chance to start it. But it fired
@@ -24183,7 +24261,7 @@ function boot(){
     if(_landingPlayedOk) return;                                                              /* (b) */
     if(_greetDeferred) return;   /* [S05] the deferred greeting owns this tap: whistle first, then the greeting */
     if(typeof window.landingTrainReady === "function" && !window.__ltReady) return;           /* (c) */
-    playLanding(); }, { once:true });
+    playLanding(); });
 
   /* [r84] THE NEXT ARROW'S SOUND, ON THE BUTTON ITSELF. Every mechanic re-assigns navBtn.onclick,
      so the sound is a listener on the element that no assignment can overwrite - on the in-lesson
