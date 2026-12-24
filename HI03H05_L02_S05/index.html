@@ -5869,6 +5869,11 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    Only the text fill changes; the gold rim, banner and typewriter stay as they are. */
 #startGate.vh-lesson-cover .sg-title .hi03-tw:nth-of-type(1),
 #startGate.vh-lesson-cover .sg-title .hi03-tw:nth-of-type(2){ --vt-g:linear-gradient(180deg,#2F6AD0 0%,#0B3D8C 45%,#072A6A 100%); }
+/* White outline round the navy title (asked 2026-12-24: «outline text ki white») instead of the gold rim + extrusion */
+#startGate.vh-lesson-cover .sg-title .hi03-tw{
+  filter:drop-shadow(2.2px 0 0 #fff) drop-shadow(-2.2px 0 0 #fff) drop-shadow(0 2.2px 0 #fff) drop-shadow(0 -2.2px 0 #fff)
+         drop-shadow(0 4px 5px rgba(7,42,106,.30)) !important;
+}
 
 /* == TRAIN STYLES :: END == */
 </style>
