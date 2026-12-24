@@ -1764,16 +1764,41 @@ function drawCityScene(view){
     ctx.save(); ctx.shadowColor='#ffd76a'; ctx.shadowBlur=30; ell(x,620,14,16,'#ffe9a8'); ctx.restore();
   }
 }
+/* 2026-12-24 «game mein jaate hi scene badal jaata hai, aisa nahi hona chahiye»: no cross-fade any more. The title
+   meadow stays put in the world after the take-off and slides away to the left as the helicopter flies on; its far
+   right edge melts into the village, so the village comes in from the right instead of fading over the whole screen. */
+let openingAnchor = null, openingEdge = null;
 function drawScenicLevel(view){
-  const entrance = boardEntrance();
-  const opening = entrance < 1 ? art('meadow_takeoff') : null;
-  if(entrance > 0 || !opening) (part === 'village' ? drawVillageScene : drawCityScene)(view);
-  if(opening){
-    ctx.save(); ctx.globalAlpha = 1-entrance;
-    drawOpeningBackdrop(opening,view);
-    ctx.restore();
-  }
+  const opening = part === 'village' ? art('meadow_takeoff') : null;
+  const titleScene = awaitingPilot() || mode === 'takeoff';
+  if(!opening){ (part === 'village' ? drawVillageScene : drawCityScene)(view); return true; }
+  if(titleScene) openingAnchor = 0;          /* the title meadow lives at world x 0..1600, where the pad and Swiftee stand */
+  drawVillageScene(view);
+  if(openingAnchor !== null) drawOpeningWorld(opening,view);
   return true;
+}
+/* after the take-off: 1600 x VH world px from openingAnchor (mirrored copies to the left, one melting copy to the right) */
+function drawOpeningWorld(image,view){
+  const w = 1600, x0 = openingAnchor, iw = image.naturalWidth, ih = image.naturalHeight;
+  if(!openingEdge && iw){
+    const c = document.createElement('canvas'); c.width = iw; c.height = ih;
+    const g = c.getContext('2d'); g.translate(iw,0); g.scale(-1,1); g.drawImage(image,0,0); g.setTransform(1,0,0,1,0,0);
+    const m = g.createLinearGradient(0,0,iw,0); m.addColorStop(0,'#000'); m.addColorStop(.35,'#000'); m.addColorStop(1,'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0,0,iw,ih);
+    openingEdge = c;
+  }
+  const top = (-TOPX-view.top)/view.zoom;
+  for(let k = -2; k <= 1; k++){
+    const x = x0 + k*w;
+    if(x > view.left+view.width || x+w < view.left) continue;
+    if(k === 1){ if(openingEdge) ctx.drawImage(openingEdge,x-1.5,0,w+1.5,VH); continue; }   /* 1.5px overlap: no hairline seam */
+    ctx.save();
+    if(k % 2){ ctx.translate(x+w,0); ctx.scale(-1,1); ctx.drawImage(image,0,0,w,VH); }
+    else ctx.drawImage(image,x,0,w,VH);
+    ctx.restore();
+    if(top < 0) ctx.drawImage(image,0,0,iw,2,x-1,top,w+2,1-top);   /* zoomed out: the sky above the picture */
+  }
+  if(top < 0 && openingEdge && x0+w < view.left+view.width && x0+2*w > view.left) ctx.drawImage(openingEdge,0,0,iw,2,x0+w-1,top,w+2,1-top);
 }
 
 /* the title meadow keeps its 1600 x 900 place (the pad and Swiftee stand on it); a wider screen shows it mirrored at the
@@ -1871,12 +1896,15 @@ function drawVillage(painted){
   /* 2026-12-18 «bat ball wagairah nahi chahiye»: the playing children stay, their gear goes */
   ctx.restore();
   const padA = padAlpha();
-  if(entrance > 0 && padA > 0){
+  if(openingAnchor !== null && !awaitingPilot()){   /* the meadow pad stays on the meadow after the take-off (no H pad swap) */
+    const pad = art('helipad_meadow');
+    if(pad) put('helipad_meadow',INTRO_PAD.x,INTRO_PAD.y+37,INTRO_PAD.width*pad.naturalHeight/pad.naturalWidth);
+  } else if(entrance > 0 && padA > 0){
     ctx.save(); ctx.globalAlpha *= entrance * padA;
     helipad(map.pad,INTRO_PAD.y);
     ctx.restore();
   }
-  if(entrance < 1 && padA > 0){
+  if(!(openingAnchor !== null && !awaitingPilot()) && entrance < 1 && padA > 0){
     ctx.save(); ctx.globalAlpha *= (1-entrance) * padA;
     const pad = art('helipad_meadow');
     if(pad) put('helipad_meadow',map.pad,INTRO_PAD.y+37,INTRO_PAD.width*pad.naturalHeight/pad.naturalWidth);
