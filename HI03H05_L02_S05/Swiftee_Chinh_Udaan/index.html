@@ -110,6 +110,41 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   box-shadow:0 7px 0 #8a4300,0 12px 14px rgba(110,50,0,.3),inset 0 -6px 9px rgba(150,70,0,.28),inset 0 3px 0 rgba(255,255,255,.4)}
 #pad .btn.route-next.down,#pad .btn.route-next:active{
   box-shadow:0 2px 0 #8a4300,0 4px 6px rgba(110,50,0,.25),inset 0 -4px 7px rgba(150,70,0,.28)}
+/* 2026-12-30 «ya buttons asaa kr do, color hai ya, screencrop krka mt lagna» (reference screenshot): flat round buttons
+   drawn in CSS - a dark teal face like the radar, a thick light-cyan ring with a soft glow, a thin dark outline, and a big
+   white rounded triangle (SVG) in the middle; pressing shrinks it a little. The first-question pulse keeps its gold face */
+#pad .btn{border:none;color:transparent;text-shadow:none;font-size:0;
+  background:radial-gradient(circle at 50% 40%,#2a6f84 0%,#1d5668 60%,#163f4e 100%);
+  box-shadow:0 0 0 calc(var(--pb)*.075) #b9eef8,0 0 0 calc(var(--pb)*.075 + 3px) #123744,0 0 14px calc(var(--pb)*.075 + 3px) rgba(160,235,250,.45),inset 0 0 10px rgba(0,0,0,.35)}
+#pad .btn::before{content:"";position:absolute;inset:0;width:auto;height:auto;left:0;top:0;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M34 18 Q26 13 26 23 L26 77 Q26 87 34 82 L80 55 Q88 50 80 45 Z' fill='%23fff'/%3E%3C/svg%3E") center/80% 80% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,30,40,.45))}
+#pad #right::before{background-position:56% 50%}
+#pad #left::before{transform:rotate(180deg);background-position:56% 50%}
+#pad #up::before{transform:rotate(-90deg);background-position:56% 50%}
+#pad #down::before{transform:rotate(90deg);background-position:56% 50%}
+#pad .btn.down,#pad .btn:active{transform:scale(.93);
+  box-shadow:0 0 0 calc(var(--pb)*.075) #9fe2f0,0 0 0 calc(var(--pb)*.075 + 3px) #123744,0 0 8px calc(var(--pb)*.075 + 3px) rgba(160,235,250,.35),inset 0 0 14px rgba(0,0,0,.5)}
+#pad .btn.route-next{border:none;background:radial-gradient(circle at 50% 40%,#ffcf4d 0%,#f5a40f 60%,#d98200 100%);
+  box-shadow:0 0 0 calc(var(--pb)*.075) #fff1b8,0 0 0 calc(var(--pb)*.075 + 3px) #7a4200,0 0 16px calc(var(--pb)*.075 + 3px) rgba(255,210,90,.6),inset 0 0 10px rgba(120,60,0,.3)}
+#pad .btn.route-next.down,#pad .btn.route-next:active{
+  box-shadow:0 0 0 calc(var(--pb)*.075) #ffe69a,0 0 0 calc(var(--pb)*.075 + 3px) #7a4200,inset 0 0 14px rgba(120,60,0,.45)}
+#pad .btn:disabled{filter:grayscale(.5);opacity:.6}
+/* 2026-12-30 «ya loo buttons image» (Crisp four-directional buttons with cyan rings): each button is now the user's own
+   picture (cut out one by one as a circle, so the stray glow specks of the sheet stay out): assets/Art/btn_left/right/up/down.
+   The picture sits a little larger than the tap area so its cyan ring and glow show round it. Pressing shrinks it a
+   little and darkens it; the first-question pulse turns the same picture gold */
+#pad .btn,#pad .btn.route-next,#pad .btn.down,#pad .btn:active,#pad .btn.route-next.down,#pad .btn.route-next:active{
+  background:none;border:none;box-shadow:none}
+#pad .btn::before,#pad #left::before,#pad #right::before,#pad #up::before,#pad #down::before{content:"";position:absolute;
+  inset:-9%;width:auto;height:auto;left:-9%;top:-9%;border-radius:50%;transform:none;filter:none;
+  background:center/100% 100% no-repeat}
+#pad #left::before{background-image:url("assets/Art/btn_left.webp")}
+#pad #right::before{background-image:url("assets/Art/btn_right.webp")}
+#pad #up::before{background-image:url("assets/Art/btn_up.webp")}
+#pad #down::before{background-image:url("assets/Art/btn_down.webp")}
+#pad .btn.down,#pad .btn:active{transform:scale(.93)}
+#pad #left.down::before,#pad #right.down::before,#pad #up.down::before,#pad #down.down::before,#pad #left:active::before,#pad #right:active::before,#pad #up:active::before,#pad #down:active::before{filter:brightness(.88)}
+#pad #left.route-next::before,#pad #right.route-next::before,#pad #up.route-next::before,#pad #down.route-next::before{filter:hue-rotate(200deg) saturate(1.5) brightness(1.45)}
 #pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb;
   position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 2026-12-17: the marks hang under the helicopter now */
 #pick .btn{width:clamp(44px,calc(4.4*var(--u)),70px);color:#5d2b79}
@@ -816,7 +851,7 @@ function rotorOn(on){
    Drop-in art: every finished sprite in assets/Art is listed here by make_game.py (the names are the rows of
    Asset_Prompts_HI03H05_L02_S05.xlsx, sheet «Game Art»). A listed sprite REPLACES the shape drawn in code; a missing
    one leaves the drawn shape, so the game always plays. */
-const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "city_park_landing", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "heli_swiftee_pilot", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_climb_down", "swiftee_climb_up", "swiftee_intro_walk", "swiftee_ladder_climb", "swiftee_pilot_greeting", "swiftee_pilot_intro", "swiftee_pilot_rope", "swiftee_pilot_talk_front", "swiftee_pilot_walk_cycle", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
+const ART_FILES = ["arcade_city", "arcade_river", "arcade_school", "arcade_village", "bg_city_skyline", "bg_game_sky", "bg_village_hills", "bird_fly_sheet", "boat", "boat_sheet", "btn_down", "btn_left", "btn_right", "btn_up", "building_1", "building_2", "building_3", "building_4", "bus", "bus_stop", "city_delivery_route", "city_flight_panorama", "city_flight_panorama_open", "city_flight_panorama_rail_route", "city_flight_panorama_shop_landing", "city_flight_panorama_v2", "city_park_landing", "cloud", "countryside_route", "cow", "cow_sheet", "duck", "duck_sheet", "flight_children_catch_sheet", "flight_duck_swim_sheet", "flight_fish_jump_sheet", "flight_frog_hop_sheet", "flight_playing_children", "flight_pond_cues", "flight_sports_gear", "haystack", "heli_intro_empty", "heli_swiftee", "heli_swiftee_cheer_sheet", "heli_swiftee_pilot", "helipad", "helipad_meadow", "house_1", "house_2", "house_3", "kisan_sheet", "meadow_takeoff", "school", "shop", "station", "stop_boat", "stop_buildings", "stop_bus", "stop_field", "stop_house", "stop_playground", "stop_pond", "stop_shop", "stop_sports", "stop_station", "swiftee_climb_down", "swiftee_climb_up", "swiftee_intro_walk", "swiftee_ladder_climb", "swiftee_pilot_greeting", "swiftee_pilot_intro", "swiftee_pilot_rope", "swiftee_pilot_talk_front", "swiftee_pilot_walk_cycle", "title_sticker", "title_swiftee_udaan", "title_wordmark", "train", "tree", "village_delivery_route", "village_flight_panorama", "village_flight_panorama_aligned", "village_flight_panorama_open", "well"];
 const AUDIO_FILES = ["bgm_chinh_udaan", "sfx_gm_rotor"];
 const ART = {};
 const artNames = new Set(ART_FILES);
