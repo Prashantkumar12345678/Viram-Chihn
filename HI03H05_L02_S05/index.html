@@ -4891,7 +4891,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=9aa266ebae8f147b7492461b") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=9aa266ebae8f79e7c0c545e1") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4911,7 +4911,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=9aa266ebae8f147b7492461b") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=9aa266ebae8f79e7c0c545e1") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5511,55 +5511,52 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #stage.vh-jeep{ width:100%; height:100%; transform:none; }
 
-/* Courtyard cover, with punctuation boards tied to the painted branch. */
+/* Courtyard cover, with board centers matched to the illustrated scene. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-higher-branch.webp?v=9aa266ebae8f147b7492461b") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-empty-branch.webp?v=9aa266ebae8f79e7c0c545e1") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
 #startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:40px; font-size:88px !important; }   /* 68 -> 88 (asked 2026-12-15) */
-#startGate.vh-lesson-cover .sg-btn{ bottom:12px; width:140px; height:140px; }   /* 140 = बिन्दु (asked 2026-12-15) */
+#startGate.vh-lesson-cover .sg-btn{ bottom:12px; width:140px; height:140px; }
 #startGate.vh-lesson-cover #sgHero:not(.vh-landing){ visibility:hidden; }
 #startGate.vh-lesson-cover #sgHero.vh-landing{
   position:absolute; inset:0; display:block; margin:0; pointer-events:none;
 }
 #sgHero.vh-landing .sg-acell{
-  position:absolute; left:var(--tie-x); top:var(--tie-y); width:1px; height:1px;
+  position:absolute; inset:0;
   display:block; animation:none;
 }
-#sgHero.vh-landing .sg-acell:nth-child(1){
-  --tie-x:30%; --tie-y:37.4%;
-  --tag-ink:#56297b;
+/* Reveal just this board and its rope from the matching painted scene. */
+#sgHero.vh-landing .sg-acell::before{
+  content:""; position:absolute; inset:0;
+  background:url("assets/UI/landing-courtyard-raised-signs.webp?v=9aa266ebae8f79e7c0c545e1") center / 100% 100% no-repeat;
+  mask-image:radial-gradient(ellipse 9% 27% at var(--sign-x) 48%, #000 86%, transparent 100%);
 }
-#sgHero.vh-landing .sg-acell:nth-child(2){
-  --tie-x:50%; --tie-y:39%;
-  --tag-ink:#095665;
-}
-#sgHero.vh-landing .sg-acell:nth-child(3){
-  --tie-x:70%; --tie-y:38.5%;
-  --tag-ink:#713e05;
-}
+#sgHero.vh-landing .sg-acell:nth-child(1){ --sign-x:30.45%; --tag-ink:#451478; --glyph-offset:4px; }
+#sgHero.vh-landing .sg-acell:nth-child(2){ --sign-x:50.23%; --tag-ink:#122d70; --glyph-offset:-1px; }
+#sgHero.vh-landing .sg-acell:nth-child(3){ --sign-x:70.02%; --tag-ink:#821d24; --glyph-offset:-22px; }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
 #sgHero.vh-landing .vh-ld-tag{
-  position:absolute; top:0; left:-98px; width:196px; height:196px;
+  position:absolute; left:calc(var(--sign-x) - 70px); top:calc(54.4% - 70px); width:140px; height:140px;
+  display:grid; place-items:center;
   color:var(--tag-ink);
-  background:url("assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b") center / contain no-repeat;
-  filter:drop-shadow(1px 3px 3px #56371840);
 }
 #sgHero.vh-landing .vh-ld-glyph{
-  position:absolute; inset:21% 2% 4% 0;
-  display:grid; place-items:center;
-  font:800 72px/1 var(--font-hi);
+  font:800 86px/1 var(--font-hi);
+  -webkit-text-stroke:2px #fff7dc;
+  paint-order:stroke fill;
+  transform:translateY(var(--glyph-offset));
 }
-#sgHero.vh-landing .sg-acell:nth-child(3) .vh-ld-glyph{ transform:translateY(-13px); }
-#sgHero.vh-landing .vh-say .vh-ld-tag{ filter:drop-shadow(0 0 5px #ffe7a3) brightness(1.08); }
-#sgHero.vh-landing .vh-in .vh-ld-tag{ animation:vhBranchTag .35s both; }
+#sgHero.vh-landing .sg-acell:nth-child(3) .vh-ld-glyph{ font-size:116px; }
+#sgHero.vh-landing .vh-say .vh-ld-glyph{ filter:drop-shadow(0 0 5px #fff3bd); }
+#sgHero.vh-landing .sg-acell.vh-in{ animation:vhBranchTag .35s both; }
 @keyframes vhBranchTag{
   from{ opacity:0; }
   to{ opacity:1; }
 }
 @media (prefers-reduced-motion:reduce){
   .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-opt, .cf-pal.show, .ch-spark,
-  #sgHero.vh-landing .vh-in .vh-ld-tag{ animation:none !important; }
+  #sgHero.vh-landing .sg-acell.vh-in{ animation:none !important; }
 }
 
 /* a little air between a word and the mark after it - ? and , sat right on the word (asked 2026-12-08
@@ -5626,7 +5623,7 @@ body:has(#stage.vh-jeep){ background:#8FD0F0 !important; }
    startnew_bg_plain under a 50% white veil (asked 2026-12-15) */
 body:has(#stage.vh-sky){
   background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)),
-             url("assets/UI/startnew_bg_plain.webp?v=9aa266ebae8f147b7492461b") center 70% / cover no-repeat fixed !important; }
+             url("assets/UI/startnew_bg_plain.webp?v=9aa266ebae8f79e7c0c545e1") center 70% / cover no-repeat fixed !important; }
 #stage.vh-sky{ background:transparent !important; }
 /* [CHINH] Play stays out of sight while the mark names after the greeting are said (see releasePlay) */
 body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; animation:none !important; }
@@ -5734,7 +5731,7 @@ body, button, input{ font-family:var(--font-hi); }
 #startGate.vh-lesson-cover .sg-title{
   width:510px; height:145px; margin-top:16px; flex:0 0 auto; box-sizing:border-box; padding:8px 0 28px 14px;   /* 2026-12-24: the ि of «वि» and of «चि» rise into the banner's two top bumps (21.9% / 61.4%) */   /* text 6px lower in the banner (asked 2026-12-24); 600x170 -> 510x145: 15% smaller (asked 2026-12-24) */   /* text sits inside the cream, under the gold top line */
   display:flex; align-items:center; justify-content:center; gap:.45em; overflow:visible;
-  background:url("assets/UI/title_banner.webp?v=9aa266ebae8f147b7492461b") center / contain no-repeat;
+  background:url("assets/UI/title_banner.webp?v=9aa266ebae8f79e7c0c545e1") center / contain no-repeat;
   font-family:'Baloo 2','Noto Sans Devanagari',sans-serif !important; font-weight:800 !important;
   font-size:71px !important; line-height:1 !important; letter-spacing:0 !important;
   color:transparent !important; -webkit-text-stroke:0 !important; text-shadow:none !important;
@@ -5887,42 +5884,6 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    (vhPop, with a delay and «backwards» fill) must not run again - that replay hid it for a moment and popped it back */
 .cf-tile.ch-settled:not(.ch-shake), .cf-opt.ch-settled:not(.ch-shake), .cf-spot.ch-settled:not(.ch-shake){ animation:none !important; }
 
-/* 2026-12-30 «gaanth daal pe lipti lage, teeno ek height pe, board ek line mein»:
-   the three boards hang from one line (39.06%); the picture's own coil is masked off and a coil cut from the same
-   picture is laid across the branch at each tie point (branch centre measured in the cover picture: 38.8 / 40.8 /
-   40.6 %), a little taller than the branch so it reads as wrapped round it; the rope between coil and board is
-   stretched from the same picture's rope. Stage units: card 1229 x 646, board 196, picture 1254 px -> k .1563 */
-#sgHero.vh-landing .sg-acell:nth-child(1){ --tie-y:39.06%; --c:-1.7px;  --kh:20px; }
-#sgHero.vh-landing .sg-acell:nth-child(2){ --tie-y:39.06%; --c:11.3px;  --kh:24px; }
-#sgHero.vh-landing .sg-acell:nth-child(3){ --tie-y:39.06%; --c:10px;    --kh:26px; }
-#sgHero.vh-landing .vh-ld-tag{
-  -webkit-mask-image:linear-gradient(to bottom, transparent 11.4%, #000 13%);
-          mask-image:linear-gradient(to bottom, transparent 11.4%, #000 13%);
-}
-#sgHero.vh-landing .sg-acell::before, #sgHero.vh-landing .sg-acell::after{
-  content:""; position:absolute; pointer-events:none;
-  background-image:url("assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b"); background-repeat:no-repeat;
-}
-/* the coil: picture cols 560-690, rows 20-125 (20.3 x 16.4 units at k .1563), scaled to --kh tall */
-#sgHero.vh-landing .sg-acell::after{
-  --s:calc(var(--kh) / 16.4px);
-  width:calc(20.3px * var(--s)); height:var(--kh);
-  left:calc(-10.15px * var(--s) - .3px * var(--s)); top:calc(var(--c) - var(--kh) / 2);
-  background-size:calc(196px * var(--s)) calc(196px * var(--s));
-  background-position:calc(-87.5px * var(--s)) calc(-3.1px * var(--s));
-  filter:drop-shadow(0 2px 1.5px #3b230f66); z-index:2;
-}
-/* the rope: picture rows 145-240 (cols 93.8-101.6 units, clean rope with no coil fuzz) stretched from the coil's foot to the mask line (row 143 = 22.35 units) */
-#sgHero.vh-landing .sg-acell::before{
-  --top:calc(var(--c) + var(--kh) / 2 - 2px); --len:calc(25.2px - var(--top));
-  width:8px; left:-4.3px; top:var(--top); height:max(0px, var(--len));
-  background-size:196px calc(196px * var(--len) / 14.85px);
-  background-position:-93.8px calc(-22.66px * var(--len) / 14.85px);
-  filter:drop-shadow(1px 3px 3px #56371840); z-index:1;
-}
-#sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:vhBranchTag .35s both; }
-@media (prefers-reduced-motion:reduce){ #sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:none !important; } }
-
 /* 2026-12-30 «T1B mai question mark likha hua aaye, jaise koi likhta hai» (pill only): a pen line writes the ? over the
    circle - the curve and the stem first, then the dot - and the real ? (same size and place as before) fades in as the
    line goes, so the finished pill looks exactly as it did */
@@ -5940,9 +5901,38 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
 @keyframes cmPenIn{ to{ opacity:1; } }
 @media (prefers-reduced-motion: reduce){ .cm-pen{ display:none; } .cm-ng.cm-write{ opacity:1; animation:none; } }
 
+/* 2026-12-30 «pehle likhta hai, phir ek dam se sign aa jaata hai - likha hua hi dikha do»: the pen-written ? stays for good;
+   the font's ? under it stays hidden, so nothing changes once the writing ends */
+.cm-pen{ animation:none; }
+.cm-ng.cm-write{ opacity:0; animation:none; }
+@media (prefers-reduced-motion: reduce){ .cm-pen{ display:block; } .cm-pen-line{ animation:none; stroke-dashoffset:0; } .cm-pen-dot{ animation:none; transform:none; } .cm-ng.cm-write{ opacity:0; } }
+
+/* 2026-12-30 «only a dot showed in the T1B circle»: once the writing time is over the ? is drawn in full whatever the
+   animation did (paused, skipped or never started) */
+.cm-pen.cm-pen-done .cm-pen-line{ animation:none; stroke-dashoffset:0; }
+.cm-pen.cm-pen-done .cm-pen-dot{ animation:none; transform:none; }
+
+/* 2026-12-30 «isko bhi gol kar do, aur sab sign question mark ka aisa hi kar do»: every ? in the lesson is now the T1B
+   pen-written ? (round ends, round dot) - a one-glyph font made by _tools/make_q_font.py, laid into the old Helvetica
+   Neue Bold ? box, so sizes and places stay as they were tuned (declared last: this face wins for U+003F) */
+@font-face{ font-family:"ChinhQ"; font-style:normal; font-weight:100 900; font-display:block; unicode-range:U+003F; size-adjust:100%;
+  src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMkkJRJ0AAAEoAAAAYGNtYXAADACSAAABkAAAADRnbHlmaqbqQwAAAcwAAANOaGVhZDEHpuYAAACsAAAANmhoZWEHcgEHAAAA5AAAACRobXR4BNgAggAAAYgAAAAIbG9jYQGnAAAAAAHEAAAABm1heHAABQGSAAABCAAAACBuYW1lrgQiUwAABRwAAABUcG9zdAAmAAAAAAVwAAAAJgABAAAAAQAAY9Cbx18PPPUAAwPoAAAAAOdasWQAAAAA51qxZACC//YCuANIAAEAAwACAAAAAAAAAAEAAAQ2/fQAAALkAIIALAK4AAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAZAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJsAyAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwCgAD8APwQ2/fQAAAQaAgwAAAAAAAAAAAAAAAAAAAAgAAAB9AAAAuQAggAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAAP///AAAAP////8IAAQAAAAAAAAAAAacAAAACAIL/9gK4A0gBXwGPAAATNT8jMzczMxczHyMVFQ8yFSMHFTEHFTEVMQcxFRUxBx0CBx0HDwcvBz0DNzU1Nzc1Pz01Nzc1Nz0FJzUvHCMnJysFBwcjDx0VBxUVDwcvBgEPCi8LPwsfChWCAQEBAgMDAwQEBAYFBgYHBwgHCQgJCQkJCgkKCgoKCwoKCwoLCgsLCgsKCgsKCgoKCgkKCQkJCQkJCAgIBwgHBwYGBgUFBQQEAwMCAgEBAQECAgMDBAMFBAUFBgUGBQYGBgYGBgYGBQYGBgUGBQUFBQUFBAQEAQIDAgIBAgECAQEBAQEBAQEBAgUHCwwOEBAQDw4MCggEAgEBAQEBAQECAQICAgICAwIDAwMDAwMEAwQDBAQDBAQEBgYGBgUGBQYFBQUFBQUEBAQEBAMEAwIDAgMCAQIBAQIBAQEBAQEBAQEBAQIBAgICAgIDAwMDAwMEBAQEBQQFBQUFBQYGBQYGBgYGBgUFBQUFBAUEBAMEAwQDAwMCAwIDAgICAgICAgECAQIBAQIFCAoNDhAQDxAODAoHBQFtAwQFBwcJCgsLDAwMDAsLCgkIBwUEAgEBAgQFBwgJCgsLDAwMDAsLCgkHBwUEAwIqDA0NDQwMDAwMCwsKCwoJCgkICAgHBwcGBQUFBQMEAwMCAgICAQEBAQIBAgIDAwMDBAQEBQUFBgYGBwcHCAgICQkJCQoKCgsKCwsKCwsLCwoLCgoJCQkJCAgHBwcHBgYGBQYFBQQFBAUEBAQDBAQDBAMEAwICAgICAgECAgEBAgEBAQEBAQEBAQEBAQIBAgECAwICAwMDEBAODAoIBAICBQcKDQ4PEAUEBQUFBAUFBQUFBQUFBQUFBQUFBQQFBQQFBAQFBAQEAwQEBAMEAwUFBQQEBAQEBAMEBAMEAwMDBAMDAwMDAgMDAgMCAwICAgMCAgMDAwMEAwQDAwMCAwMCAwICAwICAwICAgICAwICAQICAgECAQECAQEBAQEBAgEBAgECAgICAgIDAgMCAwMDBAMEBAUEBQYFBgcGCAcKEA8ODAoHBQECBQcLDA8P/iwMCwsKCQgHBQQCAQECBAUHCAkKCwsMDAwLDAoKCQgHBQQCAQECBAUHCAkKCgwLDAAAAAAABAA2AAEAAAAAAAEABgAAAAEAAAAAAAIABAAGAAMAAQQJAAEADAAKAAMAAQQJAAIACAAWQ2hpbmhRQm9sZABDAGgAaQBuAGgAUQBCAG8AbABkAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACIAAA==) format("truetype"); }
+
+/* 2026-12-30 «question mark kahin bada, kahin upar, kahin neeche, kahin mota, kahin patla - sahi se align nahi»: the ?
+   font (v2) is now drawn to Baloo 2's own measures (on the base line, top just above the head line, Baloo's stroke),
+   so it lines up with the words by itself. Every older per-screen fix for the old ? (sizes 43 px / .77em / -1px, nudges
+   of 2 / 3 / 5 / 6 px) is undone here: one rule everywhere */
+.is-q, .cm-nmark .cm-ng.is-q, .cm-eg .cm-mk.is-q, .cf-line .cf-m.is-q{ top:0; }
+.cm-eg .cm-mk.is-q, .cf-line .cf-m.is-q{ font-size:1em; }
+.cf-line .cf-m.is-q{ line-height:inherit; }
+
+/* 2026-12-30 (v3 ? font has its own space before it): inside a tappable ? box the left padding is 4 px less, so the ? stays
+   centred in its box and the word-to-? distance does not grow; the box keeps its place (margin unchanged) */
+.cf-tapmode .cf-line .cf-m.cf-spot.is-q:not(.cf-fixed){ padding-left:5px; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-higher-branch.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f79e7c0c545e1"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-empty-branch.webp?v=9aa266ebae8f79e7c0c545e1"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-raised-signs.webp?v=9aa266ebae8f79e7c0c545e1"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -7164,7 +7154,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=4e8203db9f38",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=32a609e5e9ca",
     "auto_next": true
    }
   },
@@ -7761,7 +7751,7 @@ var __AUDIO_V = "d50ef853617f";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "9aa266ebae8f147b7492461b";
+var __IMG_V = "9aa266ebae8f79e7c0c545e1";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20905,9 +20895,12 @@ if(document.fonts && document.fonts.load){
           const pen = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           pen.setAttribute("viewBox", "0 0 100 100"); pen.setAttribute("class", "cm-pen"); pen.setAttribute("aria-hidden", "true");
           pen.innerHTML = '<path class="cm-pen-line" pathLength="1" d="M33 35 C33 24 40 19.3 48.5 19.3 C57 19.3 63.75 24 63.75 31.5 C63.75 39 57 42 52 46 C48.5 49 47.75 51 47.75 55"/>' +
-                          '<rect class="cm-pen-dot" x="41" y="64.5" width="13.5" height="13.5" rx="1.5"/>';
+                          '<circle class="cm-pen-dot" cx="47.75" cy="71" r="7"/>';
           nmark.parentNode.appendChild(pen);
-          setTimeout(()=>{ pen.remove(); }, 2200);
+          /* 2026-12-30 «ya to likha hua hi dikha do»: the written ? stays; no swap to the font's ? afterwards */
+          /* 2026-12-30 (screenshot: only a dot left in the circle): the finished ? must not depend on the CSS animation
+             running - when the writing time is over the full line and the dot are set for good */
+          setTimeout(()=> pen.classList.add("cm-pen-done"), 1450);
         } else nmark.classList.add("cm-draw");
         sfxPopSoft(); };
       const showName = ()=>{ if(!ntxt.classList.contains("cm-tw")) return; ntxt.classList.remove("cm-tw"); ntxt.classList.add("cm-tw-in");
