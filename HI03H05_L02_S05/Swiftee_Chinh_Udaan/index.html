@@ -1531,7 +1531,7 @@ const START_LEVEL = new URLSearchParams(location.search).get('level');
 function jumpToLevel(place){
   introStarted = true; voStop();
   mode = 'play'; liftOff = 1; boardingTime = WALK_TIME + CLIMB_TIME + CLOSE_TIME;
-  heli.landed = false; heli.y = 250; heli.vx = heli.vy = 0;
+  heli.landed = false; heli.y = START_FLY_Y; heli.vx = heli.vy = 0;
   flightTitle.hidden = true;
   $('game').classList.remove('opening','title-visible','title-exit');
   if(place === 'city'){
@@ -2314,9 +2314,18 @@ function drawBoard(b,target){
 function markTile(x,y,m,s=1){
   rr(x-32*s,y-32*s,64*s,64*s,13*s,'#a66c41','#67442e',3);
   rr(x-27*s,y-27*s,54*s,54*s,9*s,'#fff0c7');
-  ctx.fillStyle='#582567'; ctx.font='800 '+(48*s)+'px '+FONT;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText(m,x,y+(m===','?-5:4)*s);
+  ctx.fillStyle='#582567';
+  if(m==='?'){
+    /* 2026-12-30 «question mark touch ho raha hai box mein»: the round ? (taller, with space before it) is drawn a
+       little smaller and centred on its own ink, so it sits in the middle of the tile with room all round */
+    ctx.font='800 '+(44*s)+'px '+FONT; ctx.textAlign='left'; ctx.textBaseline='alphabetic';   // «44 karo» (2026-12-30)
+    const mt=ctx.measureText('?'), L=mt.actualBoundingBoxLeft, R=mt.actualBoundingBoxRight, A=mt.actualBoundingBoxAscent, D=mt.actualBoundingBoxDescent;
+    ctx.fillText('?', x-(R-L)/2, y-(D-A)/2 + 1*s);   // «sign ko neeche karo» then «2px upar karo»: 1 px below the centre
+  } else {
+    ctx.font='800 '+(48*s)+'px '+FONT;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(m,x,y+(m===','?-5:4)*s);
+  }
   ctx.textAlign='left'; ctx.textBaseline='alphabetic';
 }
 function drawTailRotor(x,y,size){
