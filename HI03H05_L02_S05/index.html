@@ -4891,7 +4891,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=9aa266ebae8f443fb55d1379") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=9aa266ebae8f147b7492461b") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4911,7 +4911,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=9aa266ebae8f443fb55d1379") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=9aa266ebae8f147b7492461b") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5511,9 +5511,9 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #stage.vh-jeep{ width:100%; height:100%; transform:none; }
 
-/* Courtyard cover, with the birds anchored to the painted branch. */
+/* Courtyard cover, with punctuation boards tied to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=9aa266ebae8f443fb55d1379") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-higher-branch.webp?v=9aa266ebae8f147b7492461b") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
 #startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:40px; font-size:88px !important; }   /* 68 -> 88 (asked 2026-12-15) */
@@ -5523,88 +5523,43 @@ body:has(#stage.vh-jeep) .stage-wrap{
   position:absolute; inset:0; display:block; margin:0; pointer-events:none;
 }
 #sgHero.vh-landing .sg-acell{
-  position:absolute; left:var(--perch-x); top:var(--perch-y); width:1px; height:1px;
+  position:absolute; left:var(--tie-x); top:var(--tie-y); width:1px; height:1px;
   display:block; animation:none;
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
-  --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
-  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=9aa266ebae8f443fb55d1379");
-  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=9aa266ebae8f443fb55d1379");
-  --tag-ink:#56297b; --tag-edge:#c09ae3;
+  --tie-x:30%; --tie-y:37.4%;
+  --tag-ink:#56297b;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
-  --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
-  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=9aa266ebae8f443fb55d1379");
-  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=9aa266ebae8f443fb55d1379");
-  --tag-ink:#095665; --tag-edge:#85c9ca;
+  --tie-x:50%; --tie-y:39%;
+  --tag-ink:#095665;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
-  --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
-  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=9aa266ebae8f443fb55d1379");
-  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=9aa266ebae8f443fb55d1379");
-  --tag-ink:#713e05; --tag-edge:#e9b765;
+  --tie-x:70%; --tie-y:38.5%;
+  --tag-ink:#713e05;
 }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
-#sgHero.vh-landing .vh-ld-bird{
-  position:absolute; width:174px; height:169px; left:-87px; bottom:-6px;
-  transform-origin:50% 94%;
-  filter:drop-shadow(0 4px 3px #2e312229);
-}
-#sgHero.vh-landing .vh-ld-bird::before,
-#sgHero.vh-landing .vh-ld-bird::after{ content:""; position:absolute; }
-#sgHero.vh-landing .vh-ld-bird::before{
-  inset:0; background:var(--bird-art) center bottom / contain no-repeat;
-}
-#sgHero.vh-landing .vh-ld-bird::after{
-  inset:0 -23px; opacity:0; background:var(--bird-flight) left bottom / 200% 100% no-repeat;
-}
 #sgHero.vh-landing .vh-ld-tag{
-  position:absolute; top:40px; left:-113px; width:226px; min-height:100px;   /* bigger name boxes (asked 2026-12-15) */
-  display:grid; justify-items:center; align-content:center; gap:2px;
-  border-radius:19px; border:3px solid var(--tag-edge);
-  color:var(--tag-ink); background:linear-gradient(#fffbee,#fff0ce);
-  box-shadow:0 5px 9px #55442135,inset 0 0 0 2px #fffbee;
-  transform-origin:50% -18px;
+  position:absolute; top:0; left:-98px; width:196px; height:196px;
+  color:var(--tag-ink);
+  background:url("assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b") center / contain no-repeat;
+  filter:drop-shadow(1px 3px 3px #56371840);
 }
-#sgHero.vh-landing .vh-ld-tag::before{
-  content:""; position:absolute; top:-31px; left:calc(50% - 4px); width:8px; height:30px;
-  border-radius:8px;
-  background:repeating-linear-gradient(132deg,#8f6136 0 3px,#ca9a5d 3px 6px);
-  box-shadow:1px 1px 2px #4d2d2380;
+#sgHero.vh-landing .vh-ld-glyph{
+  position:absolute; inset:21% 2% 4% 0;
+  display:grid; place-items:center;
+  font:800 72px/1 var(--font-hi);
 }
-#sgHero.vh-landing .vh-ld-glyph{ font:800 60px/.9 var(--font-hi); }
-#sgHero.vh-landing .vh-ld-word{ font:800 31px/1.15 var(--font-hi); white-space:nowrap; }   /* 23 -> 31 (asked 2026-12-15) */
-#sgHero.vh-landing .vh-say .vh-ld-tag{ background:#fff4cf; box-shadow:0 0 0 4px #fff1b5c0,0 5px 9px #55442135; }
-#sgHero.vh-landing .vh-in .vh-ld-bird{ animation:vhGlideToBranch .6s both; }
-#sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:vhShowPerched .6s steps(1,end) both; }
-#sgHero.vh-landing .vh-in .vh-ld-bird::after{ animation:vhFlapToBranch .6s steps(1,end) both; }
-#sgHero.vh-landing .vh-in .vh-ld-tag{ animation:vhBranchTag .35s .54s both; }
-@keyframes vhGlideToBranch{
-  0%{ opacity:0; transform:translate(var(--flight-dx),-82px) rotate(var(--tilt)) scale(.8); }
-  30%{ opacity:1; }
-  72%{ transform:translate(0,-13px) rotate(calc(var(--tilt) * -.35)); }
-  88%{ transform:translateY(1px) scaleY(.96); }
-  100%{ transform:none; }
-}
+#sgHero.vh-landing .sg-acell:nth-child(3) .vh-ld-glyph{ transform:translateY(-13px); }
+#sgHero.vh-landing .vh-say .vh-ld-tag{ filter:drop-shadow(0 0 5px #ffe7a3) brightness(1.08); }
+#sgHero.vh-landing .vh-in .vh-ld-tag{ animation:vhBranchTag .35s both; }
 @keyframes vhBranchTag{
-  0%{ opacity:0; transform:scale(.86) rotate(-8deg); }
-  70%{ opacity:1; transform:rotate(3deg); }
-  100%{ opacity:1; transform:none; }
-}
-@keyframes vhShowPerched{
   from{ opacity:0; }
-  78%,to{ opacity:1; }
-}
-@keyframes vhFlapToBranch{
-  0%,36%,70%{ opacity:1; background-position:left bottom; }
-  18%,53%{ opacity:1; background-position:right bottom; }
-  78%,to{ opacity:0; }
+  to{ opacity:1; }
 }
 @media (prefers-reduced-motion:reduce){
   .tr-idlecue, .cm-pop, .cm-mk.cm-drop, .cf-drop, .cf-tile, .cf-opt, .cf-pal.show, .ch-spark,
-  #sgHero.vh-landing .vh-in :is(.vh-ld-bird,.vh-ld-tag),
-  #sgHero.vh-landing .vh-in .vh-ld-bird::before,
-  #sgHero.vh-landing .vh-in .vh-ld-bird::after{ animation:none !important; }
+  #sgHero.vh-landing .vh-in .vh-ld-tag{ animation:none !important; }
 }
 
 /* a little air between a word and the mark after it - ? and , sat right on the word (asked 2026-12-08
@@ -5671,7 +5626,7 @@ body:has(#stage.vh-jeep){ background:#8FD0F0 !important; }
    startnew_bg_plain under a 50% white veil (asked 2026-12-15) */
 body:has(#stage.vh-sky){
   background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)),
-             url("assets/UI/startnew_bg_plain.webp?v=9aa266ebae8f443fb55d1379") center 70% / cover no-repeat fixed !important; }
+             url("assets/UI/startnew_bg_plain.webp?v=9aa266ebae8f147b7492461b") center 70% / cover no-repeat fixed !important; }
 #stage.vh-sky{ background:transparent !important; }
 /* [CHINH] Play stays out of sight while the mark names after the greeting are said (see releasePlay) */
 body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; animation:none !important; }
@@ -5719,10 +5674,6 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    Baloo face declared later in the page); every other character is not in ChinhQ and falls through to Baloo 2 */
 :root{ --font-hi:"ChinhQ","Baloo 2","Noto Sans Devanagari",system-ui,sans-serif !important; }
 body, button, input{ font-family:var(--font-hi); }
-/* the ? on the title screen's first name box sat against the box's top edge (its font sits higher than Baloo):
-   give it its own line box and a little room above (asked 2026-12-15 «ya bahut upar chipka hua hai») */
-#sgHero.vh-landing .sg-acell:nth-child(1) .vh-ld-glyph{ font-size:54px; line-height:1.05; padding-top:10px; }
-
 /* G5: the picture the same size as every other screen (asked 2026-12-15 «is screen ki image sahi nahi kari»);
    the paragraph a little smaller so picture + card still fit side by side */
 .cf-stage.cf-has-scene.cf-para:not(.cf-rows){ grid-template-columns:440px auto !important; column-gap:30px !important; }
@@ -5783,7 +5734,7 @@ body, button, input{ font-family:var(--font-hi); }
 #startGate.vh-lesson-cover .sg-title{
   width:510px; height:145px; margin-top:16px; flex:0 0 auto; box-sizing:border-box; padding:8px 0 28px 14px;   /* 2026-12-24: the ि of «वि» and of «चि» rise into the banner's two top bumps (21.9% / 61.4%) */   /* text 6px lower in the banner (asked 2026-12-24); 600x170 -> 510x145: 15% smaller (asked 2026-12-24) */   /* text sits inside the cream, under the gold top line */
   display:flex; align-items:center; justify-content:center; gap:.45em; overflow:visible;
-  background:url("assets/UI/title_banner.webp?v=9aa266ebae8f443fb55d1379") center / contain no-repeat;
+  background:url("assets/UI/title_banner.webp?v=9aa266ebae8f147b7492461b") center / contain no-repeat;
   font-family:'Baloo 2','Noto Sans Devanagari',sans-serif !important; font-weight:800 !important;
   font-size:71px !important; line-height:1 !important; letter-spacing:0 !important;
   color:transparent !important; -webkit-text-stroke:0 !important; text-shadow:none !important;
@@ -5875,9 +5826,106 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
          drop-shadow(0 4px 5px rgba(7,42,106,.30)) !important;
 }
 
+/* T1 T1B T1C (2026-12-30): the pill's mark draws itself (top to bottom) on «यह है …»; the name's text waits, its place
+   kept so the pill never jumps, and slides in when the rule starts */
+.cm-ng{ display:inline-block; }
+.cm-ng.cm-draw{ animation:cmDraw .8s ease-in-out .3s both; }
+@keyframes cmDraw{ from{ clip-path:inset(-10% -20% 110% -20%); } to{ clip-path:inset(-10% -20% -10% -20%); } }
+.cm-ntxt.cm-tw{ opacity:0; transform:translateX(-14px); }
+.cm-ntxt.cm-tw-in{ animation:cmTxtIn .45s ease-out both; }
+@keyframes cmTxtIn{ from{ opacity:0; transform:translateX(-14px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .cm-ng.cm-draw, .cm-ntxt.cm-tw-in{ animation:none; } }
+/* 2026-12-30 «isko thoda bada karo … sign circle center mai, text aaye tab right mai»: the pill ~20% bigger; it comes as
+   the circle alone (centred), and opens to the right when the name's text comes, the circle sliding to its place */
+.cm-name{ gap:16px; padding:6px 34px 6px 8px; transition:padding .5s ease, gap .5s ease; }
+.cm-nmark{ width:70px; height:70px; font-size:50px; }
+.cm-ntxt{ font-size:44px; display:inline-block; white-space:nowrap; overflow:hidden; max-width:460px;
+  transition:max-width .55s ease, opacity .35s ease .2s; }
+.cm-ntxt.cm-tw-done{ overflow:visible; }
+.cm-name:has(.cm-ntxt.cm-tw){ gap:0; padding:6px 8px; }
+.cm-ntxt.cm-tw{ max-width:0; opacity:0; transform:none; }
+.cm-ntxt.cm-tw-in{ animation:none; }
+@media (prefers-reduced-motion: reduce){ .cm-name, .cm-ntxt{ transition:none; } }
+/* 2026-12-30 «inko thoda uppar karo»: the picture and the sentence card a little higher (the pill stays where it is) */
+.cm-stage > .cm-pic{ margin-top:0; }
+/* 2026-12-30 «kitna pass, size same nahi … har page mein»: every mark that sits in a sentence (a plain mark, and a mark
+   once it is fixed) keeps the same 6 px from its word on every screen, as on T1/T1B/T1C; tappable boxes keep their gap */
+.cf-line .cf-m:not(.cf-spot), .cf-line .cf-m.cf-fixed, .cf-line .cf-tok .cf-m.cf-fixed, .cf-tapmode .cf-line .cf-m.cf-fixed{
+  margin-left:6px !important; padding:0 !important; min-width:0 !important; }
+/* 2026-12-30 «question mark size ab bhi chota hai»: the same ? face, drawn 30% larger so it stands as tall as the
+   Hindi letters beside it (declared last, so this face wins for U+003F) */
+@font-face{ font-family:"ChinhQ"; font-style:normal; font-weight:100 900; font-display:swap; unicode-range:U+003F; size-adjust:124%;   /* «2 px chota» (2026-12-30): 130 -> 124 */
+  src:local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Noto Sans Bold"), local("NotoSans-Bold"), local("Arial Bold"), local("Arial-BoldMT"); }
+/* 2026-12-30 «question mark 2 px neeche»: every mark box that holds a ? (tagged .is-q by chinh_modules) sits 2 px lower */
+.is-q{ position:relative; top:2px; }
+/* 2026-12-30 «sirf iska sign neeche karo»: the ? inside the T1B pill circle sits lower, centred in the circle */
+.cm-nmark .cm-ng.is-q{ top:6px; }
+/* 2026-12-30 «cut kyu hai»: the larger ? rises above its little box, and the draw clip (kept after the animation)
+   cut its top; the clip now has room on every side, so nothing is ever cut */
+@keyframes cmDraw{ from{ clip-path:inset(-60% -60% 160% -60%); } to{ clip-path:inset(-60% -60% -60% -60%); } }
+/* 2026-12-30 «ya 1 px chota and only sign 1 px neeche»: the ? at the end of the T1/T1B/T1C example sentence */
+.cm-eg .cm-mk.is-q{ font-size:calc(1em - 1px); top:3px; }
+/* 2026-12-30 «44 karo, 1 px neeche; pehle upar aata hai phir neeche - jahan aaya wahi rahe»: the example ? at 44 px,
+   1 px lower; and a mark that comes into a sentence (T1/T1B/T1C, a fixed mark on the G screens) now appears IN its
+   place - a soft grow from smaller, no fall from above, no spring past its line - so it never moves up or down */
+.cm-eg .cm-mk.is-q{ font-size:44px; top:4px; }
+@keyframes chSettle{ 0%{ transform:scale(.55); opacity:0; } 100%{ transform:none; opacity:1; } }
+.cm-mk.cm-drop, .cf-m.cf-drop{ animation:chSettle .38s ease-out both !important; }
+/* 2026-12-30 «jhatka ab bhi lagta hai sign mein»: the grow was centred on the mark's box, not on the drawn ?, so the
+   glyph seemed to slide. The mark now only fades in where it stands - no size change, no movement at all */
+@keyframes chSettle{ 0%{ opacity:0; } 100%{ opacity:1; } }
+.cm-mk.cm-drop, .cf-m.cf-drop{ animation:chSettle .35s ease-out both !important; transform:none !important; }
+/* 2026-12-30 «question mark 1 px chhota aur 1 px neeche - sentence ke saath align nahi lag raha» */
+.cm-eg .cm-mk.is-q{ font-size:43px; top:5px; }
+
+/* 2026-12-30 «question mark abhi bada hai and sentence sa uppar lag raha hai» (G3B and the other fix screens):
+   the ? in a fix sentence is ~23% smaller, its bottom on the words' base line, its top just above the head line;
+   line-height keeps the tap box the same height as before */
+.cf-line .cf-m.is-q{ font-size:.77em; line-height:1.82; top:3px; }
+
+/* 2026-12-30 «jab glt krta hai option gayab hoka phir aata hai»: once an option/tile/spot has been shaken its entrance pop
+   (vhPop, with a delay and «backwards» fill) must not run again - that replay hid it for a moment and popped it back */
+.cf-tile.ch-settled:not(.ch-shake), .cf-opt.ch-settled:not(.ch-shake), .cf-spot.ch-settled:not(.ch-shake){ animation:none !important; }
+
+/* 2026-12-30 «gaanth daal pe lipti lage, teeno ek height pe, board ek line mein»:
+   the three boards hang from one line (39.06%); the picture's own coil is masked off and a coil cut from the same
+   picture is laid across the branch at each tie point (branch centre measured in the cover picture: 38.8 / 40.8 /
+   40.6 %), a little taller than the branch so it reads as wrapped round it; the rope between coil and board is
+   stretched from the same picture's rope. Stage units: card 1229 x 646, board 196, picture 1254 px -> k .1563 */
+#sgHero.vh-landing .sg-acell:nth-child(1){ --tie-y:39.06%; --c:-1.7px;  --kh:20px; }
+#sgHero.vh-landing .sg-acell:nth-child(2){ --tie-y:39.06%; --c:11.3px;  --kh:24px; }
+#sgHero.vh-landing .sg-acell:nth-child(3){ --tie-y:39.06%; --c:10px;    --kh:26px; }
+#sgHero.vh-landing .vh-ld-tag{
+  -webkit-mask-image:linear-gradient(to bottom, transparent 11.4%, #000 13%);
+          mask-image:linear-gradient(to bottom, transparent 11.4%, #000 13%);
+}
+#sgHero.vh-landing .sg-acell::before, #sgHero.vh-landing .sg-acell::after{
+  content:""; position:absolute; pointer-events:none;
+  background-image:url("assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b"); background-repeat:no-repeat;
+}
+/* the coil: picture cols 560-690, rows 20-125 (20.3 x 16.4 units at k .1563), scaled to --kh tall */
+#sgHero.vh-landing .sg-acell::after{
+  --s:calc(var(--kh) / 16.4px);
+  width:calc(20.3px * var(--s)); height:var(--kh);
+  left:calc(-10.15px * var(--s) - .3px * var(--s)); top:calc(var(--c) - var(--kh) / 2);
+  background-size:calc(196px * var(--s)) calc(196px * var(--s));
+  background-position:calc(-87.5px * var(--s)) calc(-3.1px * var(--s));
+  filter:drop-shadow(0 2px 1.5px #3b230f66); z-index:2;
+}
+/* the rope: picture rows 145-240 (cols 93.8-101.6 units, clean rope with no coil fuzz) stretched from the coil's foot to the mask line (row 143 = 22.35 units) */
+#sgHero.vh-landing .sg-acell::before{
+  --top:calc(var(--c) + var(--kh) / 2 - 2px); --len:calc(25.2px - var(--top));
+  width:8px; left:-4.3px; top:var(--top); height:max(0px, var(--len));
+  background-size:196px calc(196px * var(--len) / 14.85px);
+  background-position:-93.8px calc(-22.66px * var(--len) / 14.85px);
+  filter:drop-shadow(1px 3px 3px #56371840); z-index:1;
+}
+#sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:vhBranchTag .35s both; }
+@media (prefers-reduced-motion:reduce){ #sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:none !important; } }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-tree.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-violet-flight.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-teal-flight.webp?v=9aa266ebae8f443fb55d1379"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-gold-flight.webp?v=9aa266ebae8f443fb55d1379"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-higher-branch.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6770,6 +6818,8 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
        1
       ],
       "demo_a": "vo_t2_e1a",
+      "hand_at": 7.2,
+      "glow_at": 5.85,
       "demo_b": "vo_t2_e1b"
      }
     ],
@@ -6824,7 +6874,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g3_e1_hint2",
       "reveal": "vo_g3_e1_reveal",
-      "praise": "vo_g3_e1_ok"
+      "praise": "vo_g4_ok1"
      }
     ],
     "mode": "tap",
@@ -6876,7 +6926,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g3b_e1_hint2",
       "reveal": "vo_g3b_e1_reveal",
-      "praise": "vo_g3b_e1_ok"
+      "praise": "vo_g4_ok2"
      }
     ],
     "mode": "tap",
@@ -6922,7 +6972,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g3c_e1_hint2",
       "reveal": "vo_g3c_e1_reveal",
-      "praise": "vo_g3c_e1_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "w": "सोनू",
@@ -7000,7 +7050,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g5_e1_hint2",
       "reveal": "vo_g5_e1_reveal",
-      "praise": "vo_g5_e1_ok"
+      "praise": "vo_g4_ok2"
      },
      {
       "br": true
@@ -7021,7 +7071,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g5_e2_hint2",
       "reveal": "vo_g5_e2_reveal",
-      "praise": "vo_g5_e2_ok"
+      "praise": "vo_g4_ok1"
      },
      {
       "w": "पीले"
@@ -7068,7 +7118,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       ],
       "hint2": "vo_g5_e3_hint2",
       "reveal": "vo_g5_e3_reveal",
-      "praise": "vo_g5_e3_ok"
+      "praise": "vo_g4_ok2"
      }
     ],
     "mode": "tap",
@@ -7097,7 +7147,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=ac159e83a6fc",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=ab06bb6e3363",
     "auto_next": true
    }
   },
@@ -7694,7 +7744,7 @@ var __AUDIO_V = "d50ef853617f";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "9aa266ebae8f443fb55d1379";
+var __IMG_V = "9aa266ebae8f147b7492461b";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20676,7 +20726,7 @@ if(document.fonts && document.fonts.load){
   /* ================================================================ CHINH helpers */
   const chEl = (tag, cls, html)=>{ const e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; };
   const chK = (el)=>{ const r = el.getBoundingClientRect(); return (r.width / (el.offsetWidth || 1)) || 1; };
-  function chShake(el){ if(!el) return; el.classList.remove("ch-shake"); void el.offsetWidth; el.classList.add("ch-shake");
+  function chShake(el){ if(!el) return; el.classList.remove("ch-shake"); void el.offsetWidth; el.classList.add("ch-shake", "ch-settled");   /* 2026-12-30 «glt pai option gayab hoke phir aata hai»: ch-settled stops the entrance pop replaying after the shake */
     setTimeout(()=> el.classList.remove("ch-shake"), 420); }
   const mood = (m)=>{ if(typeof setSwMood === "function") setSwMood(m); };
   /* the reference's «right answer lands» sparkle (SENTENCE_TAP's .st-spark) */
@@ -20784,7 +20834,7 @@ if(document.fonts && document.fonts.load){
     mount(host, slide){
       const d = slide.data, mine = state.idx;
       const wrap = chEl("div", "cm-stage");
-      const name = chEl("div", "cm-name cm-hide", '<span class="cm-nmark">' + d.mark + '</span><span class="cm-ntxt">' + d.name + "</span>");
+      const name = chEl("div", "cm-name cm-hide", '<span class="cm-nmark"><span class="cm-ng">' + d.mark + '</span></span><span class="cm-ntxt">' + d.name + "</span>");
       const pic = chScene(d, "cm-pic", "cm-img", "cm-emoji", true);
       const eg = chEl("div", "cm-eg" + (d.example.length > 26 ? " cm-long" : ""));
       const words = [], mks = [];
@@ -20816,6 +20866,7 @@ if(document.fonts && document.fonts.load){
         if(finished || state.idx !== mine) return; finished = true;
         state.demoRunning = false;
         name.classList.remove("cm-hide"); pic.classList.remove("cm-hide"); eg.classList.remove("cm-hide"); mks.forEach(m => m.classList.remove("cm-wait"));
+        ntxt.classList.remove("cm-tw"); ntxt.classList.add("cm-tw-done");
         pic.classList.remove("is-on"); if(pic.playMotion) pic.playMotion();
         state.replayAudio = ()=> sayAll(all, ()=>{});
         navOn(slide, ()=> completeSlide(true));
@@ -20823,19 +20874,32 @@ if(document.fonts && document.fonts.load){
       /* 2026-12-15 «jab bole 'yah hai prashnavachak chihn' tabhi sign aa jaye»: the pill pops while the prompt says
          «यह है …» (data.name_at: seconds into the prompt clip), not after the prompt has ended */
       let popped = false;
-      const pop = ()=>{ if(popped || !alive()) return; popped = true;
-        name.classList.remove("cm-hide"); name.classList.add("cm-pop"); sfxPopSoft(); };
+      /* 2026-12-30 «यह है पूर्ण विराम» -> the pill comes with only its mark, drawn stroke by stroke; the name's text
+         joins it when the rule (when_audio) starts; the picture and the sentence come after the rule */
+      const ntxt = name.querySelector(".cm-ntxt"), nmark = name.querySelector(".cm-ng");
+      ntxt.classList.add("cm-tw");
+      let popAt = 0;
+      const pop = ()=>{ if(popped || !alive()) return; popped = true; popAt = Date.now();
+        name.classList.remove("cm-hide"); name.classList.add("cm-pop"); nmark.classList.add("cm-draw"); sfxPopSoft(); };
+      const showName = ()=>{ if(!ntxt.classList.contains("cm-tw")) return; ntxt.classList.remove("cm-tw"); ntxt.classList.add("cm-tw-in");
+        setTimeout(()=> ntxt.classList.add("cm-tw-done"), 650); };
       if(typeof d.name_at === "number") setTimeout(pop, Math.round(d.name_at * 1000));
       say(A(slide, "prompt"), ()=>{
         if(!alive()) return;
         pop();
         const afterName = (fn)=> nameClip ? say(nameClip, fn) : fn();
+        /* 2026-12-30 «itna fast hota hai … ek dam sa»: a calm beat between every step - the mark is fully drawn and
+           rests ~1 s before the name's text comes; the rule starts once the text is in; after the rule the picture
+           comes, then the sentence, then its reading */
+        const wait = (ms, fn)=> setTimeout(()=>{ if(alive()) fn(); }, ms);
         afterName(()=>{ if(!alive()) return;
-          reveal(pic);
-          pic.classList.add("is-on");
-          say(clip(d.when_audio), ()=>{ if(!alive()) return;
-            pic.classList.remove("is-on");
+          wait(Math.max(0, popAt + 1100 + 1000 - Date.now()), ()=>{
+          showName();
+          wait(800, ()=> say(clip(d.when_audio), ()=>{ if(!alive()) return;
+            wait(900, ()=>{
+            reveal(pic);
             if(pic.playMotion) pic.playMotion();
+            wait(1200, ()=>{
             reveal(eg);
             /* 2026-12-23 «pehle vakya aaye, thoda wait, phir uski VO»: the child sees the sentence before it is read */
             setTimeout(()=>{ if(!alive()) return;
@@ -20850,7 +20914,10 @@ if(document.fonts && document.fonts.load){
               };
               setTimeout(drop, 250);
             });
-            }, 800);
+            }, 1300);
+            });
+            });
+          }));
           });
         });
       });
@@ -20956,7 +21023,7 @@ if(document.fonts && document.fonts.load){
         if(!cd) return;
         picEls.forEach((l, i)=> l.classList.toggle("is-on", i === at));
         if(pop){ cd.classList.remove("cm-pop"); void cd.offsetWidth; cd.classList.add("cm-pop");
-                 tiles.forEach((t, i)=>{ t.classList.remove("cf-in"); void t.offsetWidth; t.style.animationDelay = (.15 + i * .15) + "s"; t.classList.add("cf-in");
+                 tiles.forEach((t, i)=>{ t.classList.remove("cf-in", "ch-settled"); void t.offsetWidth; t.style.animationDelay = (.15 + i * .15) + "s"; t.classList.add("cf-in");
                                          setTimeout(()=>{ if(state.idx === mine && !finished) sfxPopSoft(); }, 150 + i * 150); }); }
       }
       function stackAdvance(){ const n = stackNext(); if(n) stackShow(n); }
@@ -20974,7 +21041,7 @@ if(document.fonts && document.fonts.load){
           sayWords(src, words.filter(w => cd.contains(w)), ()=>{
             if(finished || state.idx !== mine) return;
             state.revealing = false; tray.classList.remove("cf-wait");
-            tiles.forEach((t, i)=>{ t.classList.remove("cf-in"); void t.offsetWidth; t.style.animationDelay = (.1 + i * .3) + "s"; t.classList.add("cf-in");
+            tiles.forEach((t, i)=>{ t.classList.remove("cf-in", "ch-settled"); void t.offsetWidth; t.style.animationDelay = (.1 + i * .3) + "s"; t.classList.add("cf-in");
                                     setTimeout(()=>{ if(state.idx === mine && !finished) sfxPopSoft(); }, 100 + i * 300); });
             if(then) then();
           });
@@ -21056,7 +21123,7 @@ if(document.fonts && document.fonts.load){
           state.replayAudio = ()=> readLine(()=>{});
           navOn(slide, ()=> completeSlide(true));
         };
-        let k = 0;
+        let k = 0, waitingTap = false;
         const step = ()=>{
           if(!alive()) return;
           if(k >= errs.length){
@@ -21066,39 +21133,58 @@ if(document.fonts && document.fonts.load){
             return;
           }
           const e = errs[k++];
-          cueOn(e); e.spot.classList.add("cf-glow");
-          if(typeof pointNudgeAt === "function") pointNudgeAt(e.spot, true);
+          cueOn(e);
+          /* 2026-12-30 «jab VO mein aaya 'पूर्ण विराम' tabhi uska box highlight ho»: glow_at = seconds into demo_a */
+          if(typeof e.u.glow_at === "number") setTimeout(()=>{ if(alive() && !e.fixed) e.spot.classList.add("cf-glow"); }, Math.round(e.u.glow_at * 1000));
+          else e.spot.classList.add("cf-glow");
+          /* 2026-12-30 «jab bola 'ग़लत है' tab aaya handnudge, uske pehle nahi»: hand_at = seconds into demo_a */
+          let handShown = false;
+          const handIn = ()=>{ if(!alive() || handShown) return; handShown = true; if(typeof pointNudgeAt === "function") pointNudgeAt(e.spot, true); };
+          if(typeof e.u.hand_at === "number") setTimeout(handIn, Math.round(e.u.hand_at * 1000));
           /* a slow, readable demo (asked 2026-12-15 «abhi bahut tez ho raha hai»): the hand rests on the wrong mark,
              taps it, the same choice box as on G3 opens under the sentence, the hand moves down onto the right mark,
              rests there, taps it - and only then is the mark changed */
           const later = (ms, fn)=> setTimeout(()=>{ if(alive()) fn(); }, ms);
-          say(clip(e.u.demo_a), ()=>{
-            if(!alive()) return;
-            later(600, ()=>{
-              cueOff();
-              e.spot.classList.add("cf-pressed"); sfxTap();
-              later(220, ()=>{
-                e.spot.classList.remove("cf-pressed");
-                openPal(e.spot);
-                if(typeof stopNudge === "function") stopNudge();
-                const b = pal.querySelector('[data-m="' + wantOf(e) + '"]');
-                later(1100, ()=>{
-                  if(b){ b.classList.add("cf-glow"); if(typeof pointNudgeAt === "function") pointNudgeAt(b, true); }
-                  later(2300, ()=>{
-                    if(b){ b.classList.add("cf-pressed"); sfxTap(); }
-                    later(450, ()=>{
-                      if(typeof stopNudge === "function") stopNudge();
-                      closePal(); applyFix(e);
-                      later(700, ()=> say(clip(e.u.demo_b), ()=> setTimeout(step, 600)));
-                    });
-                  });
-                });
-              });
+          /* 2026-12-30 «handnudge aane par user tap kare, auto nahi»: the hand shows where to tap, the CHILD taps -
+             first the wrong mark (the choice box opens), then the right choice (the hand moves onto it); a wrong
+             choice only shakes. Nothing is tapped for the child. */
+          let stage2 = 0;   // 0 = waiting to tap the wrong mark, 1 = box open, waiting for the right choice, 2 = done
+          waitingTap = true;
+          const onSpot = (ev)=>{
+            if(!alive() || stage2 !== 0 || !handShown) return;   // a tap before the hand comes does nothing
+            if(ev) ev.stopPropagation();
+            stage2 = 1; cueOff();
+            e.spot.classList.add("cf-pressed"); sfxTap();
+            if(typeof stopNudge === "function") stopNudge();
+            later(220, ()=>{
+              e.spot.classList.remove("cf-pressed");
+              openPal(e.spot);
+              const b = pal.querySelector('[data-m="' + wantOf(e) + '"]');
+              later(700, ()=>{ if(b && stage2 === 1){ b.classList.add("cf-glow"); if(typeof pointNudgeAt === "function") pointNudgeAt(b, true); } });
             });
-          });
+          };
+          const onPal = (ev)=>{
+            const o = ev.target.closest(".cf-opt");
+            if(!o || !alive() || stage2 !== 1) return;
+            sfxTap();
+            if(o.dataset.m !== wantOf(e)){ chShake(o); return; }
+            stage2 = 2; waitingTap = false;
+            o.classList.add("cf-pressed");
+            if(typeof stopNudge === "function") stopNudge();
+            e.spot.removeEventListener("click", onSpot); pal.removeEventListener("click", onPal);
+            later(380, ()=>{
+              closePal(); applyFix(e);
+              later(700, ()=> say(clip(e.u.demo_b), ()=> setTimeout(step, 600)));
+            });
+          };
+          e.spot.addEventListener("click", onSpot);
+          pal.addEventListener("click", onPal);
+          /* if the hand has no set moment it comes as the line ends */
+          say(clip(e.u.demo_a), ()=>{ if(alive() && stage2 === 0 && typeof e.u.hand_at !== "number") handIn(); });
         };
         say(A(slide, "prompt"), step);
-        setTimeout(()=>{ if(state.idx === mine && state.demoRunning) end(); }, 70000);
+        /* the backstop never finishes the screen for a child who has not tapped yet */
+        (function backstop(){ setTimeout(()=>{ if(state.idx !== mine || !state.demoRunning) return; if(waitingTap){ backstop(); return; } end(); }, 70000); })();
         return;
       }
 
@@ -21262,7 +21348,7 @@ if(document.fonts && document.fonts.load){
       window.addEventListener("message", onMsg);
     }
   };
-  /* Each bird lands before its punctuation tag appears. */
+  /* Reveal each punctuation board with its spoken name. */
   function vhLandingLabels(){
     const hero = typeof CARD !== "undefined" ? CARD.landing_hero : null, el = document.getElementById("sgHero");
     if(!hero || hero.kind !== "concept_strip" || !el) return false;
@@ -21272,25 +21358,20 @@ if(document.fonts && document.fonts.load){
     const marks = ["?", "।", ","];
     cells.forEach((cell, i)=>{
       const {label} = hero.cells[i];
-      const bird = document.createElement("span");
-      bird.className = "vh-ld-bird";
-      bird.setAttribute("aria-hidden", "true");
       const tag = document.createElement("span");
       tag.className = "vh-ld-tag";
       const glyph = document.createElement("span");
       glyph.className = "vh-ld-glyph";
       glyph.textContent = marks[i];
-      const word = document.createElement("span");
-      word.className = "vh-ld-word";
-      word.textContent = label;
-      tag.append(glyph, word);
-      cell.replaceChildren(bird, tag);
+      tag.setAttribute("role", "img");
+      tag.setAttribute("aria-label", label);
+      tag.append(glyph);
+      cell.replaceChildren(tag);
     });
     el.classList.add("vh-landing");
     const gate = document.getElementById("startGate"), vo = document.getElementById("sgVo");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* once Play is pressed the birds are done: the cover may still be fading out (and a sound on the way out lit the
-       speaker), but nothing may fly in again (asked 2026-12-15 «play button tap karne par wapas bird and sfx start») */
+    /* Once Play is pressed, the fading cover must not replay its marks. */
     let started = false;
     const sgb = document.getElementById("sgBtn");
     if(sgb) ["pointerdown", "click", "keydown"].forEach(ev => sgb.addEventListener(ev, ()=>{ started = true; queuedReplay = false; }, true));
@@ -21317,8 +21398,7 @@ if(document.fonts && document.fonts.load){
       if(running){ if(withVoice) queuedReplay = true; return; }
       running = true;
       reciting = withVoice;
-      /* each bird flies in on its own name: a spoken round starts with an empty branch (asked 2026-12-15
-         «jab bola prashnavachak chihn tabhi uska pehla aaye chidiya udta hua, ek ek karke») */
+      /* Start the spoken round with an empty branch. */
       if(withVoice && hero.cells.some(x => x.audio)){ el.classList.remove("vh-complete");
         cells.forEach(cell => cell.classList.remove("vh-in", "vh-say")); void el.offsetWidth; }
       function step(i){
@@ -21335,8 +21415,6 @@ if(document.fonts && document.fonts.load){
         const cell = cells[i];
         cells.forEach(item=>item.classList.remove("vh-say"));
         cell.classList.add("vh-in");
-        /* the wing beats as the bird flies onto the branch (asked 2026-12-15 «birds aaye to udne ki sfx aani chahiye») */
-        kPlay("sfx_k_flap", .32);   // soft (asked 2026-12-15 «bahut tez hai, soft sa udne ka kids friendly»)
         if(!withVoice){
           setTimeout(()=>step(i + 1), reducedMotion ? 160 : 960);
           return;
@@ -21369,8 +21447,7 @@ if(document.fonts && document.fonts.load){
 
     const waitLoaded = (n)=>{
       if(document.body.classList.contains("loaded") || n > 60){
-        /* the birds wait for their names (the greeting is followed by run(true)); only if no voice has started
-           at all - sound blocked - do they come in silently, so the branch is never left empty */
+        /* If the greeting cannot start, reveal the symbols without audio. */
         const silentAfter = hero.cells.some(x => x.audio) ? 15000 : 900;
         (function silent(ms){ setTimeout(()=>{
           if(window.__vtLockedWait){ silent(1000); return; }   /* sound blocked: the birds wait for the first tap and their names */
@@ -21536,6 +21613,20 @@ if(document.fonts && document.fonts.load){
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ()=> setTimeout(fixTitle, 0)); else setTimeout(fixTitle, 0);
   window.addEventListener("load", fixTitle);
+})();
+
+/* 2026-12-30 «question mark 2 px neeche»: a font cannot move one glyph down, so every mark box whose text is a lone ?
+   (sentence marks, the T1B pill, choices, tiles) is tagged .is-q; a fixed mark that turns into ? is tagged as it changes */
+(function(){
+  const SEL = ".cf-m, .cm-mk, .cm-pm, .cm-ng, .cf-opt > span, .cf-tile > span";
+  /* only the mark's own text counts: the sparkles (✦ spans) added when a mark lands must not untag it - that made
+     the ? jump up while they shone and back down when they went */
+  const own = el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim();
+  const tag = ()=> document.querySelectorAll(SEL).forEach(el => el.classList.toggle("is-q", own(el) === "?"));
+  /* tagged in the same turn as the change (an observer runs before the next paint), so a mark never shows untagged
+     for a frame and then jumps 2 px */
+  const start = ()=>{ tag(); new MutationObserver(tag).observe(document.body, { childList:true, subtree:true, characterData:true }); };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
 /* == HI03 MODULES :: END == */

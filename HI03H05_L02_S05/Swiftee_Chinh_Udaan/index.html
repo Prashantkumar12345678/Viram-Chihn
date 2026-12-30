@@ -51,6 +51,65 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   color:#463004;background:#ffd36a;border-color:#dfac43;font-size:clamp(20px,calc(2.4*var(--u)),37px)}
 #acts .big:disabled{background:#fff6dd;border-color:#e6cd93}
 #acts [hidden],#read-sentence[hidden]{display:none}
+/* 2026-12-30 «controls aisa kar do, round aur thoda bada» (two-thumb tablet layout): ◀ ▶ bottom-left for the left
+   thumb, ▲ ▼ stacked bottom-right for the right thumb, so the child can go forward and up at the same time;
+   round buttons, about 25% bigger; the right-side actions sit above the ▲ ▼ column */
+#controls{--pb:max(56px,calc(5.8*var(--u)))}
+#pad{display:flex;gap:12px;align-items:flex-end}
+#pad .btn{width:var(--pb);height:var(--pb);border-radius:50%;font-size:calc(var(--pb)*.42)}
+#pad #up,#pad #down{position:absolute;right:0}
+#pad #down{bottom:0}
+#pad #up{bottom:calc(var(--pb) + 12px)}
+#acts{margin-right:calc(var(--pb) + 16px)}
+/* 2026-12-30 «bilkul neeche laga diya, itna side mein nahi; game button jaisa look»: the controls sit well inside the
+   corners (where a thumb rests, never under the screen edge), and look like game buttons - a glossy blue dome with a
+   white rim, a thick darker base that sinks when pressed, white arrows; the «go this way» button is gold */
+#controls{left:clamp(24px,4.5vw,64px);right:clamp(24px,4.5vw,64px);bottom:clamp(22px,5vh,48px)}
+#pad #up{bottom:calc(var(--pb) + 16px)}
+#pad .btn{color:#fff;border:3px solid #fff;
+  background:radial-gradient(circle at 50% 28%,#7cc8ff 0%,#2f8fe6 52%,#1b62b8 100%);
+  box-shadow:0 6px 0 #0e417f,0 11px 16px rgba(0,30,80,.35),inset 0 4px 0 rgba(255,255,255,.45),inset 0 -5px 8px rgba(0,30,90,.25);
+  text-shadow:0 2px 0 rgba(0,40,100,.55);transition:transform .08s,box-shadow .08s}
+#pad .btn.down,#pad .btn:active{transform:translateY(5px);
+  box-shadow:0 1px 0 #0e417f,0 4px 8px rgba(0,30,80,.3),inset 0 4px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,30,90,.25)}
+#pad .btn.route-next{color:#fff;border-color:#fff;
+  background:radial-gradient(circle at 50% 28%,#ffe58a 0%,#ffb81f 55%,#f08c00 100%);
+  box-shadow:0 6px 0 #b35d00,0 11px 16px rgba(120,60,0,.35),inset 0 4px 0 rgba(255,255,255,.5),inset 0 -5px 8px rgba(150,70,0,.25);
+  text-shadow:0 2px 0 rgba(140,70,0,.5)}
+#pad .btn.route-next.down,#pad .btn.route-next:active{box-shadow:0 1px 0 #b35d00,0 4px 8px rgba(120,60,0,.3),inset 0 4px 0 rgba(255,255,255,.4)}
+#pad .btn:disabled{filter:grayscale(.6);opacity:.6}
+/* 2026-12-30 «thoda bada, jagah jahan maine kiya (drawn boxes), proper 3D button»: ~15% bigger; ◀ ▶ a little in from
+   the left and higher, ▲ ▼ a little in from the right; each button is a raised dome: a dark outline, a deep base it
+   stands on (sinks into it when pressed), a glossy highlight on top, a white arrow with a dark edge */
+#controls{--pb:max(66px,calc(6.7*var(--u)));left:clamp(30px,6vw,96px);right:clamp(30px,6.5vw,104px);bottom:clamp(30px,8vh,80px)}
+#pad{gap:20px}
+#pad #up{bottom:calc(var(--pb) + 22px)}
+#acts{margin-right:calc(var(--pb) + 24px)}
+#pad .btn{position:relative;overflow:visible;border:4px solid #0b3f7a;
+  background:radial-gradient(circle at 50% 30%,#8fd3ff 0%,#3a9bf0 45%,#1d6ccc 78%,#16539f 100%);
+  box-shadow:0 9px 0 #0a3566,0 9px 0 4px #0b3f7a,0 16px 18px rgba(0,25,70,.4),inset 0 -7px 10px rgba(0,30,90,.35),inset 0 3px 0 rgba(255,255,255,.35);
+  color:#fff;text-shadow:0 3px 0 #0b3f7a,0 0 2px #0b3f7a;font-size:calc(var(--pb)*.44)}
+#pad .btn::before{content:"";position:absolute;left:18%;top:7%;width:64%;height:36%;border-radius:50%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#pad .btn.down,#pad .btn:active{transform:translateY(7px);
+  box-shadow:0 2px 0 #0a3566,0 2px 0 4px #0b3f7a,0 5px 8px rgba(0,25,70,.35),inset 0 -5px 8px rgba(0,30,90,.35),inset 0 3px 0 rgba(255,255,255,.3)}
+#pad .btn.route-next{border-color:#8a4300;
+  background:radial-gradient(circle at 50% 30%,#fff0a8 0%,#ffc53a 45%,#f59a0a 78%,#d77600 100%);
+  box-shadow:0 9px 0 #a04f00,0 9px 0 4px #8a4300,0 16px 18px rgba(110,50,0,.4),inset 0 -7px 10px rgba(150,70,0,.3),inset 0 3px 0 rgba(255,255,255,.4);
+  text-shadow:0 3px 0 #8a4300,0 0 2px #8a4300}
+#pad .btn.route-next.down,#pad .btn.route-next:active{
+  box-shadow:0 2px 0 #a04f00,0 2px 0 4px #8a4300,0 5px 8px rgba(110,50,0,.35),inset 0 -5px 8px rgba(150,70,0,.3)}
+/* 2026-12-30 «button sahi hai, neeche ka border kharab hai»: the base was the border PLUS a spread ring at an offset, so
+   the bottom showed a double crescent. Now the base is one solid band in the border's own colour, joined to it, with a
+   soft shadow under it - a clean 3D edge */
+#pad .btn{border:3px solid #0b3f7a;
+  box-shadow:0 7px 0 #0b3f7a,0 12px 14px rgba(0,25,70,.3),inset 0 -6px 9px rgba(0,30,90,.3),inset 0 3px 0 rgba(255,255,255,.35)}
+#pad .btn.down,#pad .btn:active{
+  box-shadow:0 2px 0 #0b3f7a,0 4px 6px rgba(0,25,70,.25),inset 0 -4px 7px rgba(0,30,90,.3),inset 0 3px 0 rgba(255,255,255,.3)}
+#pad .btn.route-next{border-color:#8a4300;
+  box-shadow:0 7px 0 #8a4300,0 12px 14px rgba(110,50,0,.3),inset 0 -6px 9px rgba(150,70,0,.28),inset 0 3px 0 rgba(255,255,255,.4)}
+#pad .btn.route-next.down,#pad .btn.route-next:active{
+  box-shadow:0 2px 0 #8a4300,0 4px 6px rgba(110,50,0,.25),inset 0 -4px 7px rgba(150,70,0,.28)}
 #pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb;
   position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 2026-12-17: the marks hang under the helicopter now */
 #pick .btn{width:clamp(44px,calc(4.4*var(--u)),70px);color:#5d2b79}
@@ -129,6 +188,9 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
   height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#9ccbe0 0 6px,transparent 6px 10px);transform:translateY(-50%)}
 #progress i{position:relative;z-index:1;background:#a8d4ec;box-shadow:0 0 0 2.5px #0c2c3b}
 #progress i.on,#progress i.now{background:#ffc21a;box-shadow:0 0 0 2.5px #0c2c3b,inset 0 -2px 0 #e39600}
+/* 2026-12-30 «2 question and 3 dots yellow kyu»: only a sentence that is DONE is yellow; the next one (under the
+   little helicopter) stays light, with a thin yellow ring so the child still sees where it is going */
+#progress i.now:not(.on){background:#a8d4ec;box-shadow:0 0 0 2.5px #0c2c3b,0 0 0 4.5px #ffc21a}
 #progress .pg-heli{position:absolute;z-index:2;width:clamp(26px,calc(3.7*var(--u)),46px);height:auto;top:0;left:0;
   transform:translate(-50%,-74%);transition:left .6s cubic-bezier(.34,1.3,.64,1);pointer-events:none;filter:drop-shadow(0 2px 0 #0a2d4266)}
 @media (prefers-reduced-motion: reduce){#progress .pg-heli{transition:none}}
@@ -970,6 +1032,23 @@ for(const [place,from] of [['village',1420],['city',420]]){                 // t
 /* 2026-12-18 «star ki position uske hisaab se, itna hi neeche aa sakta hai»: the paths were drawn for 140-345;
    the helicopter now stops at about 225, so the trails are lifted and stretched up into the higher sky */
 for(const place of Object.keys(STARS)) for(const star of STARS[place]) star.y = 225 - (345 - star.y)*1.4;
+/* 2026-12-30 «stars aisa laga ho» (the user's sketch): straight rows instead of waves - a high row, a middle row, a long
+   low row, stepping like stairs; one empty slot between rows, and rows that sit above / below each other keep about
+   two stars of sky between them (175 px apart, a star is 46 px). The same x slots as before, so nothing moves sideways. */
+{ const LEVEL = [-135, 40, 215], ROWS = [{lv:0,n:8},{lv:1,n:7},{lv:2,n:9},{lv:1,n:7}];   /* «kam se kam 7-8 ek line mein» (2026-12-30) */
+  for(const place of Object.keys(STARS)){
+    const xs = STARS[place].slice().sort((a,b)=>a.x-b.x), out = [];
+    let run = [];
+    const flush = ()=>{ let i = 0, r = 0;
+      while(i < run.length){ const row = ROWS[r++ % ROWS.length];
+        const n = run.length - i - row.n < 7 ? run.length - i : row.n;   // never a short row at the end: it joins this one
+        for(let j = 0; j < n && i < run.length; j++, i++) out.push({x:run[i].x, y:LEVEL[row.lv], got:0});
+        i++; }                                   // one empty slot between two rows
+      run = []; };
+    xs.forEach((s,i)=>{ if(run.length && s.x - run[run.length-1].x > 200) flush(); run.push(s); });
+    flush();
+    STARS[place] = out;
+  } }
 /* 2026-12-18 «village mein star bas aakhri sawaal tak»: none past the last sentence of a part (the city keeps its run to the landing) */
 { const last = Math.max(...MAPS.village.boards.map(b=>b.x + b.w/2));
   STARS.village = STARS.village.filter(star => star.x < last); }
@@ -1027,9 +1106,13 @@ function drawStarCount(){
   const pr = $('progress').getBoundingClientRect(), cr = cv.getBoundingClientRect();
   /* 2026-12-24 «exact same» as the reference picture: the radar box hangs right under the dots pill, centred on it,
      92% of its width, a small gap between */
-  const k = (VH+TOPX)/cr.height, pw = pr.width ? pr.width*k : 0, fit = pw ? clamp(pw*.92/118,.55,1.6) : 1;
-  const cx = pw ? (pr.left-cr.left+pr.width/2)*k : 86, cy = pr.height ? (pr.bottom-cr.top)*k + 10 + 55*fit : 132;
-  ctx.translate(cx,cy-TOPX);   // 2026-12-23 «iss radar ko left side kone mein karo»: top-left
+  const k = (VH+TOPX)/cr.height, pw = pr.width ? pr.width*k : 0; let fit = pw ? clamp(pw*.92/118,.55,1.6) : 1;
+  /* 2026-12-30 «radar right mai only»: the star radar sits in the top-RIGHT corner, level with the dots pill and as far
+     from the right edge as the pill is from the left; the dots stay top-left */
+  /* «radar thoda chota or uppar karo» (2026-12-30): 80% of the size, its top 6 px from the screen top */
+  fit *= .8;
+  const W = cr.width*k, cx = W - 6 - 59*fit - (pw ? (pr.left-cr.left)*k : 20), cy = 6 + 55*fit;
+  ctx.translate(cx,cy-TOPX);
   const size = fit*(1+(reducedMotion ? 0 : starPop*.08));
   ctx.scale(size,size);
   rr(-59,-55,118,110,24,'#1b4a5b','#0b2a38',3);
@@ -1157,7 +1240,7 @@ function setButtons(){
   const board = boardUnder(), goal = routeGoal(fitsSideView), repair = repairBoard();
   const first = firstDelivery(), guided = !!first && !worldView;
   const playing = mode === 'play', ready = playing && !busy && !fall && !hookAnim;
-  const direction = ready && !worldView && goal && (guided || !fitsSideView(goal)) && board !== goal ? (heli.x < goal.x ? 'right' : 'left') : null;
+  const direction = ready && !worldView && goal && guided && board !== goal   /* 2026-12-30 «sirf 1st question pai yellow pulse, baki mai bacha khud» */ ? (heli.x < goal.x ? 'right' : 'left') : null;
   const choosing = !!canChoose(board);
   const nextRead = fall?.b || hookAnim?.b || (busy && reaction && map.boards.find(b=>b.n===reaction.board)) || board || goal;
   const showInFlight = playing && !!nextRead && (!!worldView || !fitsSideView(nextRead));
@@ -1280,6 +1363,10 @@ function doDrop(){
     tell('miss');
     return;
   }
+  /* 2026-12-30 «galat karta hai, option jaa ke wapas aata hai - woh nahi aana chahiye»: a wrong mark never goes down
+     (also when it was picked away from the board and dropped here with Space / Shift): it wiggles on its rope, the
+     board shakes, and the same 1st / 2nd / 3rd try help follows */
+  if(b.want !== rope){ const m = rope; rope = null; setButtons(); wrongTry(b, m); return; }
   busy = true; setButtons();
   const right = b.want === rope;
   fall = { b, m: rope, t: 0, right, sx: ropeX(), sy: flightDrawY()+158/sideCamera().zoom, sz: heli.z };
