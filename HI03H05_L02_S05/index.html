@@ -5923,6 +5923,23 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
 #sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:vhBranchTag .35s both; }
 @media (prefers-reduced-motion:reduce){ #sgHero.vh-landing .vh-in::before, #sgHero.vh-landing .vh-in::after{ animation:none !important; } }
 
+/* 2026-12-30 «T1B mai question mark likha hua aaye, jaise koi likhta hai» (pill only): a pen line writes the ? over the
+   circle - the curve and the stem first, then the dot - and the real ? (same size and place as before) fades in as the
+   line goes, so the finished pill looks exactly as it did */
+.cm-nmark{ position:relative; }
+.cm-pen{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;
+  animation:cmPenOut .15s ease 1.48s forwards; }
+.cm-pen-line{ fill:none; stroke:#fff; stroke-width:12.5; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1; stroke-dashoffset:1; animation:cmPenWrite .8s cubic-bezier(.45,.05,.55,.95) .25s forwards; }
+.cm-pen-dot{ fill:#fff; transform-box:fill-box; transform-origin:center; transform:scale(0);
+  animation:cmPenDot .18s ease-out 1.12s forwards; }
+.cm-ng.cm-write{ opacity:0; animation:cmPenIn .15s ease 1.3s forwards; }
+@keyframes cmPenWrite{ to{ stroke-dashoffset:0; } }
+@keyframes cmPenDot{ to{ transform:scale(1); } }
+@keyframes cmPenOut{ to{ opacity:0; } }
+@keyframes cmPenIn{ to{ opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .cm-pen{ display:none; } .cm-ng.cm-write{ opacity:1; animation:none; } }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-higher-branch.webp?v=9aa266ebae8f147b7492461b"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-round-wood-sign.webp?v=9aa266ebae8f147b7492461b"><style id="swcKitCss">
@@ -7147,7 +7164,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=5936f267ea43",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=4e8203db9f38",
     "auto_next": true
    }
   },
@@ -20880,7 +20897,19 @@ if(document.fonts && document.fonts.load){
       ntxt.classList.add("cm-tw");
       let popAt = 0;
       const pop = ()=>{ if(popped || !alive()) return; popped = true; popAt = Date.now();
-        name.classList.remove("cm-hide"); name.classList.add("cm-pop"); nmark.classList.add("cm-draw"); sfxPopSoft(); };
+        name.classList.remove("cm-hide"); name.classList.add("cm-pop");
+        /* 2026-12-30 «T1B: question mark aaye to likha hua aaye, jaise koi likhta hai»: the ? in the pill is written
+           with a pen line (curve and stem, then the dot); the real ? takes over when the writing ends */
+        if(d.mark === "?"){
+          nmark.classList.add("cm-write");
+          const pen = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          pen.setAttribute("viewBox", "0 0 100 100"); pen.setAttribute("class", "cm-pen"); pen.setAttribute("aria-hidden", "true");
+          pen.innerHTML = '<path class="cm-pen-line" pathLength="1" d="M33 35 C33 24 40 19.3 48.5 19.3 C57 19.3 63.75 24 63.75 31.5 C63.75 39 57 42 52 46 C48.5 49 47.75 51 47.75 55"/>' +
+                          '<rect class="cm-pen-dot" x="41" y="64.5" width="13.5" height="13.5" rx="1.5"/>';
+          nmark.parentNode.appendChild(pen);
+          setTimeout(()=>{ pen.remove(); }, 2200);
+        } else nmark.classList.add("cm-draw");
+        sfxPopSoft(); };
       const showName = ()=>{ if(!ntxt.classList.contains("cm-tw")) return; ntxt.classList.remove("cm-tw"); ntxt.classList.add("cm-tw-in");
         setTimeout(()=> ntxt.classList.add("cm-tw-done"), 650); };
       if(typeof d.name_at === "number") setTimeout(pop, Math.round(d.name_at * 1000));
