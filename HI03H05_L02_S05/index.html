@@ -5935,6 +5935,16 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
 /* 2026-12-31 «only विराम text ko thoda sa right»: -7px -> -2px (only the first word) */
 #startGate.vh-lesson-cover .sg-title .hi03-tw:nth-of-type(1){ transform:translateX(-2px) !important; }
 
+/* 2026-12-31 review «punctuation marks normal font se chote»: «thoda hi bada, jada nahi» - every mark in a sentence
+   10% bigger; inline-block on the base line, so it grows upward from the line and never drops below it */
+.cf-line .cf-m, .cf-line .cf-m.is-q, .cm-eg .cm-mk, .cm-eg .cm-mk.is-q{ font-size:1.1em; }
+/* 2026-12-31 «sign bich mai aaye, upar neeche same»: the 10% bigger । grew only upward from the base line; it is moved
+   down by half that, so it sticks out the same above the head line and below the base line (size unchanged) */
+.cf-line .cf-m.is-d, .cm-eg .cm-mk.is-d{ position:relative; top:.025em; }
+/* same for ? («same», 2026-12-31): it is taller than the letters, so it is moved down until it sticks out equally above
+   the head line and below the base line (measured: 13 px over the top -> about 6 px over and under) */
+.cf-line .cf-m.is-q, .cm-eg .cm-mk.is-q{ position:relative; top:.118em; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner.webp?v=9aa266ebae8f9daa53ca60a6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-empty-branch.webp?v=9aa266ebae8f9daa53ca60a6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-courtyard-raised-signs.webp?v=9aa266ebae8f9daa53ca60a6"><style id="swcKitCss">
@@ -6321,21 +6331,21 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "vo_g3_hint1": "फिर से पढ़िए। कौन-सा चिह्न ग़लत लगा है?",
    "vo_g3_hint2": "सोचिए, यह वाक्य कुछ पूछ रहा है, या कोई बात बता रहा है?",
    "vo_g3_line": "क्या आप मेरे साथ खेलेंगे?",
-   "vo_g3_prompt": "वाक्य में एक चिह्न ग़लत है। ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
+   "vo_g3_prompt": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "vo_g3b_e1_hint2": "यह वाक्य कुछ पूछ नहीं रहा। यह एक बात बता रहा है। इसके अंत में कौन-सा चिह्न आएगा?",
    "vo_g3b_e1_ok": "शाबाश! मैं स्कूल पहुँच गया।",
    "vo_g3b_e1_reveal": "बात बताने वाले वाक्य के अंत में पूर्ण विराम लगता है। प्रश्नवाचक चिह्न पर टैप कीजिए, और पूर्ण विराम चुनिए।",
    "vo_g3b_hint1": "फिर से पढ़िए। क्या यह वाक्य कुछ पूछ रहा है?",
    "vo_g3b_hint2": "सोचिए, बात बताने वाले वाक्य के अंत में कौन-सा चिह्न आता है?",
    "vo_g3b_line": "मैं स्कूल पहुँच गया।",
-   "vo_g3b_prompt": "ग़लत चिह्न को सुधारिए। ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
+   "vo_g3b_prompt": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "vo_g3c_e1_hint2": "राहुल के बाद एक और नाम आया है, सोनू। नामों के बीच कौन-सा चिह्न लगता है?",
    "vo_g3c_e1_ok": "शाबाश! नामों के बीच अल्प विराम लगता है।",
    "vo_g3c_e1_reveal": "नामों के बीच अल्प विराम लगता है। राहुल के बाद वाले पूर्ण विराम पर टैप कीजिए, और अल्प विराम चुनिए।",
    "vo_g3c_hint1": "फिर से पढ़िए। नामों के बीच कौन-सा चिह्न लगा है?",
    "vo_g3c_hint2": "सोचिए, नामों के बीच कौन-सा चिह्न आता है?",
    "vo_g3c_line": "राहुल, सोनू और कोमल मेरे दोस्त हैं।",
-   "vo_g3c_prompt": "ग़लत चिह्न को सुधारिए। ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
+   "vo_g3c_prompt": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "vo_g4_e1_hint2": "यह वाक्य कुछ पूछ नहीं रहा। यह एक बात बता रहा है। बात पूरी होने पर कौन-सा चिह्न लगता है?",
    "vo_g4_e1_ok": "शाबाश! कल बहुत बारिश हुई।",
    "vo_g4_e1_reveal": "बात पूरी होने पर पूर्ण विराम लगता है। पूर्ण विराम को इस खाली जगह में लगाइए।",
@@ -6361,7 +6371,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "vo_g5_hint1": "फिर से पढ़िए। हर वाक्य का अंत और रंगों के नामों के बीच का चिह्न देखिए।",
    "vo_g5_hint2": "सोचिए, कौन-सा वाक्य कुछ पूछ रहा है, और नामों के बीच कौन-सा चिह्न आता है?",
    "vo_g5_line": "रवि मेले में गया। उसने लाल, पीले और नीले गुब्बारे देखे। एक गुब्बारा कितने का है?",
-   "vo_g5_prompt": "नीचे कुछ ग़लतियाँ हैं। उन्हें ढूँढकर सुधारिए। जहाँ चिह्न ग़लत है, उस चिह्न पर टैप कीजिए, और सही चिह्न चुनिए।",
+   "vo_g5_prompt": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "vo_game_prompt": "चलिए, Swiftee के साथ हेलिकॉप्टर उड़ाइए! हेलिकॉप्टर को सही वाक्य के ऊपर ले जाइए, और चिह्न गिराइए।",
    "vo_landing": "हेलो दोस्त! मैं हूँ स्विफ्टी। आज हम तीन विराम चिह्न पहचानेंगे, और वाक्यों में उनकी ग़लतियाँ सुधारेंगे।",
    "vo_name_alp": "अल्प विराम",
@@ -6853,7 +6863,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "ग़लत चिह्न पर टैप कीजिए और सही चिह्न चुनिए।",
+   "prompt_hi": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "audio": {
     "prompt": "vo_g3_prompt",
     "hint1": "vo_g3_hint1",
@@ -6908,7 +6918,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "ग़लत चिह्न को सुधारिए।",
+   "prompt_hi": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "audio": {
     "prompt": "vo_g3b_prompt",
     "hint1": "vo_g3b_hint1",
@@ -6962,7 +6972,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "ग़लत चिह्न को सुधारिए।",
+   "prompt_hi": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "audio": {
     "prompt": "vo_g3c_prompt",
     "hint1": "vo_g3c_hint1",
@@ -7033,7 +7043,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "phase": "guided",
    "eis": "enactive",
    "type": "CHINH_FIX",
-   "prompt_hi": "नीचे कुछ ग़लतियाँ हैं। उन्हें ढूँढकर सुधारिए।",
+   "prompt_hi": "ग़लत चिह्न पर टैप कीजिए, फिर सही चिह्न चुनिए।",
    "audio": {
     "prompt": "vo_g5_prompt",
     "hint1": "vo_g5_hint1",
@@ -7159,7 +7169,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
     "prompt": "vo_game_prompt"
    },
    "data": {
-    "src": "Swiftee_Chinh_Udaan/index.html?v=20c6c0aca13b",
+    "src": "Swiftee_Chinh_Udaan/index.html?v=a8512e6d6d94",
     "auto_next": true
    }
   },
@@ -7752,7 +7762,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "d50ef853617f";
+var __AUDIO_V = "cae364f6df39";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -21649,7 +21659,7 @@ if(document.fonts && document.fonts.load){
   /* only the mark's own text counts: the sparkles (✦ spans) added when a mark lands must not untag it - that made
      the ? jump up while they shone and back down when they went */
   const own = el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim();
-  const tag = ()=> document.querySelectorAll(SEL).forEach(el => el.classList.toggle("is-q", own(el) === "?"));
+  const tag = ()=> document.querySelectorAll(SEL).forEach(el => { const t = own(el); el.classList.toggle("is-q", t === "?"); el.classList.toggle("is-d", t === "।"); });   /* is-d: 2026-12-31 danda centred */
   /* tagged in the same turn as the change (an observer runs before the next paint), so a mark never shows untagged
      for a frame and then jumps 2 px */
   const start = ()=>{ tag(); new MutationObserver(tag).observe(document.body, { childList:true, subtree:true, characterData:true }); };

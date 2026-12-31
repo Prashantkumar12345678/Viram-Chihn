@@ -2302,7 +2302,11 @@ function drawBoard(b,target){
   if(mark){
     rr(gx,mid-GAPW/2,GAPW,GAPW,14,done?'#dff5e3':'#f5e9fe',done?'#2f9e62':'#8a5aa0',4);
     ctx.fillStyle=done?'#1d6b40':'#5f296b'; ctx.font='800 50px '+FONT; ctx.textAlign='center';
-    ctx.fillText(mark,gx+GAPW/2,mid+(mark===','?-6:4)); ctx.textAlign='left';
+    if(mark===','){ ctx.fillText(mark,gx+GAPW/2,mid-6); }
+    else {   /* 2026-12-31 «box mai uppar nicha gap»: ? and । centred in the box by their own ink, same gap above and below */
+      ctx.textBaseline='alphabetic'; const mt=ctx.measureText(mark), A=mt.actualBoundingBoxAscent, D=mt.actualBoundingBoxDescent;
+      ctx.fillText(mark,gx+GAPW/2,mid+(A-D)/2+1); ctx.textBaseline='middle'; }
+    ctx.textAlign='left';
   } else {
     ctx.save(); ctx.setLineDash([9,7]);
     if(target){ ctx.shadowColor='#ffb52e'; ctx.shadowBlur=18; }
