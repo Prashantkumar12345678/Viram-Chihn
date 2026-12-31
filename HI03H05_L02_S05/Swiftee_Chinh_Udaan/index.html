@@ -147,6 +147,11 @@ body{display:grid;place-items:center;font-family:"ChinhQ","Baloo 2","Noto Sans D
 #pad .btn.down,#pad .btn:active{transform:scale(.93)}
 #pad #left.down::before,#pad #right.down::before,#pad #up.down::before,#pad #down.down::before,#pad #left:active::before,#pad #right:active::before,#pad #up:active::before,#pad #down:active::before{filter:brightness(.88)}
 #pad #left.route-next::before,#pad #right.route-next::before,#pad #up.route-next::before,#pad #down.route-next::before{filter:hue-rotate(200deg) saturate(1.5) brightness(1.45)}
+/* 2026-12-31 «disable hone ke baad bhi clickable lag raha hai»: an arrow that is off is clearly grey and faded and does not
+   shrink when pressed */
+#pad .btn:disabled{opacity:.4;filter:none;cursor:not-allowed}   /* «itna nahi dikhe, aur gray» (2026-12-31) */
+#pad .btn:disabled:active,#pad .btn:disabled.down{transform:none}
+#pad #left:disabled::before,#pad #right:disabled::before,#pad #up:disabled::before,#pad #down:disabled::before{filter:grayscale(1)}
 #pick{display:flex;gap:7px;padding:5px;border-radius:14px;background:#fffaf0eb;
   position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 2026-12-17: the marks hang under the helicopter now */
 #pick .btn{width:clamp(44px,calc(4.4*var(--u)),70px);color:#5d2b79}
@@ -1016,6 +1021,7 @@ let misses = 0;
 let busy = false, fall = null, toss = null, hoverB = null, hoverT = 0;
 /* 2026-12-22 «jab helicopter sentence ka uppar aajyaa tab ruk jayaa tab option ayaa»: the board the helicopter has stopped over */
 let parkedBoard = null;
+let voHold = false, animHold = false, voHoldToken = 0;
 let reaction = null, firstBoardRead = false, hintedBoard = null;
 /* 2026-12-30 «agar main upar na karun to ye stars reh jaate hain - helicopter top se start ho»: after take-off (and at the
    start of the city) the helicopter flies at the height of the first, high row of stars (drawn at -135 = heli.y ~167
@@ -1280,20 +1286,23 @@ let readBoard = null, interfaceState = '';
 function setButtons(){
   const board = boardUnder(), goal = routeGoal(fitsSideView), repair = repairBoard();
   const first = firstDelivery(), guided = !!first && !worldView;
-  const playing = mode === 'play', ready = playing && !busy && !fall && !hookAnim;
-  const direction = ready && !worldView && goal && guided && board !== goal   /* 2026-12-30 «sirf 1st question pai yellow pulse, baki mai bacha khud» */ ? (heli.x < goal.x ? 'right' : 'left') : null;
+  const playing = mode === 'play', ready = playing && !busy && !fall && !hookAnim && !voHold;
+  /* 2026-12-31 «viram chihn ke option khulte hi controllers disable, pehle bachcha kare»: over an open sentence (the
+     marks hanging) the four arrows are off until the right mark is in */
+  const pickLock = playing && !worldView && (!!canChoose(board) || (!!parkedBoard && canChoose(parkedBoard)));
+  const direction = ready && !worldView && goal && guided && board !== goal   /* 2026-12-30 «sirf 1st question pai yellow pulse, baki mai bacha khud» */ && !pickLock ? (heli.x < goal.x ? 'right' : 'left') : null;
   const choosing = !!canChoose(board);
   const nextRead = fall?.b || hookAnim?.b || (busy && reaction && map.boards.find(b=>b.n===reaction.board)) || board || goal;
   const showInFlight = playing && !!nextRead && (!!worldView || !fitsSideView(nextRead));
   const signature = [mode,ready,busy,part,choosing,rope,repair?.n,hintedBoard?.n,board?.n,nextRead?.n,nextRead?.filled,nextRead?.removed,
-                     guided,direction,showInFlight,!!worldView].join('|');
+                     guided,direction,showInFlight,!!worldView,pickLock,voHold].join('|');
   if(signature === interfaceState) return;
   interfaceState = signature;
   readBoard = nextRead;
   const game = $('game');
   game.classList.toggle('playing-game',playing || mode === 'travel' || mode === 'finish');
   Object.keys(keys).forEach(id => {
-    const disabled = !ready;
+    const disabled = !ready || pickLock;
     $(id).disabled = disabled;
     $(id).classList.toggle('route-next',id === direction);
     if(disabled) { keys[id]=false; $(id).classList.remove('down'); }
@@ -1417,6 +1426,10 @@ function doDrop(){
   }
   sfx('drop', .5);
 }
+function advanceAfterCorrect(){
+  if(voHold || animHold || !busy) return;
+  busy = false; nextMark(); setButtons();
+}
 function landed(f){
   const b = f.b;
   if(f.right){
@@ -1430,9 +1443,15 @@ function landed(f){
       option.setAttribute('aria-pressed','false');
     }
     showFeedback('शाबाश!');
-    say('full' + b.n);
-    if(!activeBoards().length && part === 'city') say('ok',null,true);   // the village has its own शाबाश in village_done
-    if(!f.rappel) setTimeout(() => { busy = false; nextMark(); }, 720);
+    /* 2026-12-31 «jab tak us sentence ka VO complete na ho, helicopter wahi rahe, controllers ON na ho»: the next step
+       waits for both the drop animation and the spoken sentence (safety timer: never stuck on a voice that does not come) */
+    const token = ++voHoldToken; voHold = true; animHold = true;
+    const voDone = () => { if(token !== voHoldToken || !voHold) return; voHold = false; advanceAfterCorrect(); };
+    const cityLast = !activeBoards().length && part === 'city';
+    say('full' + b.n, cityLast ? null : voDone);
+    if(cityLast) say('ok', voDone, true);   // the village has its own शाबाश in village_done
+    setTimeout(voDone, 16000);
+    if(!f.rappel) setTimeout(() => { animHold = false; advanceAfterCorrect(); }, 720);
   } else {
     /* the mark bounces back up to the rope, the board shakes */
     b.shake = 1; sfx('wrong', .5);
@@ -1790,8 +1809,7 @@ function update(dt){
     }
     if(fall.t === 1){
       fall = null;
-      busy = false;
-      nextMark();
+      animHold = false; advanceAfterCorrect();
     }
   } else if(fall){
     fall.t += dt / .5;
